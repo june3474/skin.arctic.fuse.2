@@ -1,4 +1,5 @@
 1080i/script-skinvariables-generator-includes*.xml
+1080i/script-skinvariables-generator-textures-includes*.xml
 1080i/script-skinvariables-skinusers.xml
 1080i/script-skinshortcuts-includes.xml
 *.xcf
@@ -7,3 +8,9 @@ Thumbs.db
 *.sublime-snippet
 *.sublime-project
 *.sublime-workspace
+
+docs/
+# auto-generated files by skin-shortcuts
+1080i/script-skinshortcuts-includes.xml
+1080i/script-skinviewtypes-includes.xml
+
