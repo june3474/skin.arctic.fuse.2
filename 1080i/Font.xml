@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <fonts>
 
-    <fontset id="Default" unicode="false">
-        <include>Font_Default_Inter</include>
-    </fontset>
-
     <fontset id="Default (Unicode)" unicode="true">
         <include content="Font_Default_Inter">
             <param name="font_bold">resource://resource.font.robotocjksc/Inter-Unicode-Bold.ttf</param>
