@@ -1,4 +1,9 @@
 {
+    "_comment": [
+        "This file defines the shortcut catalog(available shortcuts) that can be selected in the shortcut editor.",
+        "The skin's default menu configurations are defined separately in shortcuts/skinvariables-shortcut-*.json.",
+        "The menus as actually edited by the user are stored in the Kodi profile, under addon_data/script.skinvariables/nodes/."
+    ],
     "icons": {
         "DefaultShortcut.png": "special://skin/extras/icons/shortcut.png",
         "Events.png": "special://skin/extras/icons/clipboard.png",
@@ -40,6 +45,7 @@
         "DefaultMusicRecentlyPlayed.png": "special://skin/extras/icons/recent.png",
         "DefaultAddonVideo.png": "special://skin/extras/icons/video-addons.png",
         "DefaultAddonMusic.png": "special://skin/extras/icons/songs.png",
+        "DefaultAddonPicture.png": "special://skin/extras/icons/camera.png",
         "DefaultAddonProgram.png": "special://skin/extras/icons/addons.png"
     },
     "grouping://shortcuts/": [
@@ -92,6 +98,14 @@
             "node": "music"
         },
         {
+            "name": "Pictures",
+            "path": "grouping://shortcuts/pictures/library/",
+            "icon": "special://skin/extras/icons/pictures.png",
+            "link": "false",
+            "node": "pictures",
+            "rule": "System.HasAddon(script.picturelib)"
+        },
+        {
             "name": "Add-ons",
             "path": "grouping://shortcuts/addons/",
             "icon": "special://skin/extras/icons/addon.png",
@@ -117,7 +131,6 @@
             "icon": "special://skin/extras/icons/hard-drive.png",
             "link": "false"
         },
-        "grouping://shortcuts/tmdbhelper/",
         {
             "name": "Miscellaneous",
             "path": "grouping://shortcuts/links/kodi/",
@@ -534,7 +547,6 @@
             "node": "programs",
             "link": "false"
         },
-        
         {
             "name": "File Sources",
             "path": "sources://files/",
@@ -550,53 +562,27 @@
             "link": "false"
         }
     ],
-    "grouping://shortcuts/tmdbhelper/": [
+    "grouping://shortcuts/pictures/library/": [
         {
-            "name": "SkinVariables Custom Filter",
-            "icon": "special://skin/extras/icons/filter.png",
+            "name": "Files",
+            "path": "sources://pictures/",
+            "icon": "special://skin/extras/icons/hard-drive.png",
             "link": "false",
-            "node": "videos",
-            "path": "plugin://script.skinvariables/?info=get_filter_files"
+            "node": "pictures"
         },
         {
-            "name": "TMDbHelper Nodes",
-            "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node",
-            "icon": "special://skin/extras/icons/plug.png",
+            "name": "Albums",
+            "path": "plugin://script.picturelib/v1/albums",
+            "icon": "special://skin/extras/icons/images.png",
             "link": "false",
-            "rule": "System.HasAddon(plugin.video.themoviedb.helper)",
-            "node": "videos"
+            "node": "pictures"
         },
         {
-            "name": "TMDbHelper Movies",
-            "path": "plugin://plugin.video.themoviedb.helper/?info=dir_movie",
-            "icon": "special://skin/extras/icons/plug.png",
+            "name": "Picture add-ons",
+            "path": "addons://sources/image/",
+            "icon": "special://skin/extras/icons/camera.png",
             "link": "false",
-            "rule": "System.HasAddon(plugin.video.themoviedb.helper)",
-            "node": "videos"
-        },
-        {
-            "name": "TMDbHelper TV Shows",
-            "path": "plugin://plugin.video.themoviedb.helper/?info=dir_tv",
-            "icon": "special://skin/extras/icons/plug.png",
-            "link": "false",
-            "rule": "System.HasAddon(plugin.video.themoviedb.helper)",
-            "node": "videos"
-        },
-        {
-            "name": "TMDbHelper Randomised",
-            "path": "plugin://plugin.video.themoviedb.helper/?info=dir_random",
-            "icon": "special://skin/extras/icons/plug.png",
-            "link": "false",
-            "rule": "System.HasAddon(plugin.video.themoviedb.helper)",
-            "node": "videos"
-        },
-        {
-            "name": "TMDbHelper All",
-            "path": "plugin://plugin.video.themoviedb.helper/",
-            "icon": "special://skin/extras/icons/plug.png",
-            "link": "false",
-            "rule": "System.HasAddon(plugin.video.themoviedb.helper)",
-            "node": "videos"
+            "node": "pictures"
         }
     ],
     "grouping://shortcuts/default/": [
@@ -629,6 +615,13 @@
             "node": "music"
         },
         {
+            "name": "Pictures",
+            "path": "grouping://shortcuts/default/pictures/",
+            "icon": "special://skin/extras/icons/folder.png",
+            "link": "false",
+            "node": "pictures"
+        },
+        {
             "name": "Live TV and PVR",
             "path": "grouping://shortcuts/default/livetv/",
             "icon": "special://skin/extras/icons/folder.png",
@@ -641,6 +634,20 @@
             "icon": "special://skin/extras/icons/folder.png",
             "link": "false",
             "node": "radioguide"
+        },
+        {
+            "name": "SkinVariables Custom Filter",
+            "icon": "special://skin/extras/icons/filter.png",
+            "link": "false",
+            "node": "videos",
+            "path": "plugin://script.skinvariables/?info=get_filter_files"
+        },
+        {
+            "name": "TMDB",
+            "path": "grouping://shortcuts/default/tmdbhelper/",
+            "icon": "special://skin/extras/icons/tmdb.png",
+            "link": "false",
+            "rule": "System.HasAddon(plugin.video.themoviedb.helper)"
         }
     ],
     "grouping://shortcuts/default/movies/": [
@@ -861,6 +868,64 @@
             "link": "false"
         }
     ],
+    "grouping://shortcuts/default/pictures/": [
+        {
+            "name": "PictureLib",
+            "path": "plugin://script.picturelib/v1/",
+            "icon": "special://skin/extras/icons/pictures.png",
+            "link": "false",
+            "node": "pictures"
+        },
+        {
+            "name": "Albums",
+            "path": "plugin://script.picturelib/v1/albums",
+            "icon": "special://skin/extras/icons/images.png",
+            "link": "false",
+            "node": "pictures"
+        },
+        {
+            "name": "Recently Added Albums",
+            "path": "plugin://script.picturelib/v1/albums?id=system.recently-added-albums&reload=$INFO[Window(Home).Property(PictureLib.LibraryVersion)]",
+            "icon": "special://skin/extras/icons/calendar-day.png",
+            "link": "false",
+            "node": "pictures"
+        },
+        {
+            "name": "Random Albums",
+            "path": "plugin://script.picturelib/v1/albums?id=system.random-albums&reload=$INFO[Window(Home).Property(PictureLib.LibraryVersion)]",
+            "icon": "special://skin/extras/icons/shuffle.png",
+            "link": "false",
+            "node": "pictures"
+        },
+        {
+            "name": "Folders",
+            "path": "plugin://script.picturelib/v1/folders",
+            "icon": "special://skin/extras/icons/folder.png",
+            "link": "false",
+            "node": "pictures"
+        },
+        {
+            "name": "Dates",
+            "path": "plugin://script.picturelib/v1/dates",
+            "icon": "special://skin/extras/icons/calendar.png",
+            "link": "false",
+            "node": "pictures"
+        },
+        {
+            "name": "Places",
+            "path": "plugin://script.picturelib/v1/places",
+            "icon": "special://skin/extras/icons/map-pin.png",
+            "link": "false",
+            "node": "pictures"
+        },
+        {
+            "name": "Picture Sources",
+            "path": "sources://pictures/",
+            "icon": "special://skin/extras/icons/hard-drive.png",
+            "link": "false",
+            "node": "pictures"
+        }
+    ],
     "grouping://shortcuts/default/livetv/": [
         {
             "name": "Last Played Channels",
@@ -968,6 +1033,48 @@
             "node": "radiotimers",
             "path": "pvr://timers/radio/timers",
             "link": "false"
+        }
+    ],
+    "grouping://shortcuts/default/tmdbhelper/": [
+        {
+            "name": "TMDbHelper Nodes",
+            "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node",
+            "icon": "special://skin/extras/icons/plug.png",
+            "link": "false",
+            "rule": "System.HasAddon(plugin.video.themoviedb.helper)",
+            "node": "videos"
+        },
+        {
+            "name": "TMDbHelper Movies",
+            "path": "plugin://plugin.video.themoviedb.helper/?info=dir_movie",
+            "icon": "special://skin/extras/icons/plug.png",
+            "link": "false",
+            "rule": "System.HasAddon(plugin.video.themoviedb.helper)",
+            "node": "videos"
+        },
+        {
+            "name": "TMDbHelper TV Shows",
+            "path": "plugin://plugin.video.themoviedb.helper/?info=dir_tv",
+            "icon": "special://skin/extras/icons/plug.png",
+            "link": "false",
+            "rule": "System.HasAddon(plugin.video.themoviedb.helper)",
+            "node": "videos"
+        },
+        {
+            "name": "TMDbHelper Randomised",
+            "path": "plugin://plugin.video.themoviedb.helper/?info=dir_random",
+            "icon": "special://skin/extras/icons/plug.png",
+            "link": "false",
+            "rule": "System.HasAddon(plugin.video.themoviedb.helper)",
+            "node": "videos"
+        },
+        {
+            "name": "TMDbHelper All",
+            "path": "plugin://plugin.video.themoviedb.helper/",
+            "icon": "special://skin/extras/icons/plug.png",
+            "link": "false",
+            "rule": "System.HasAddon(plugin.video.themoviedb.helper)",
+            "node": "videos"
         }
     ],
     "grouping://shortcuts/links/pvr/":[
@@ -1100,9 +1207,9 @@
             "link": "true"
         },
         {
-            "name": "Custom Hub 1106",
+            "name": "Pictures Hub",
             "path": "ActivateWindow(1106)",
-            "icon": "special://skin/extras/icons/diagram-project.png",
+            "icon": "special://skin/extras/icons/pictures.png",
             "link": "true"
         },
         {
