@@ -1472,35 +1472,35 @@
 
     <variable name="Label_Header_Main_1101">
         <value condition="!String.IsEmpty(Skin.String(Hub.1101.Label))">$INFO[Skin.String(Hub.1101.Label)]</value>
-        <value>$LOCALIZE[31026]</value>
+        <value>$LOCALIZE[342]</value>
     </variable>
     <variable name="Label_Header_Main_1102">
         <value condition="!String.IsEmpty(Skin.String(Hub.1102.Label))">$INFO[Skin.String(Hub.1102.Label)]</value>
-        <value>$LOCALIZE[31026]</value>
+        <value>$LOCALIZE[20343]</value>
     </variable>
     <variable name="Label_Header_Main_1103">
         <value condition="!String.IsEmpty(Skin.String(Hub.1103.Label))">$INFO[Skin.String(Hub.1103.Label)]</value>
-        <value>$LOCALIZE[31026]</value>
+        <value>$LOCALIZE[2]</value>
     </variable>
     <variable name="Label_Header_Main_1104">
         <value condition="!String.IsEmpty(Skin.String(Hub.1104.Label))">$INFO[Skin.String(Hub.1104.Label)]</value>
-        <value>$LOCALIZE[31026]</value>
+        <value>$LOCALIZE[31085]</value>
     </variable>
     <variable name="Label_Header_Main_1106">
         <value condition="!String.IsEmpty(Skin.String(Hub.1106.Label))">$INFO[Skin.String(Hub.1106.Label)]</value>
-        <value>$LOCALIZE[31026]</value>
+        <value>$LOCALIZE[1]</value>
     </variable>
     <variable name="Label_Header_Main_1107">
         <value condition="!String.IsEmpty(Skin.String(Hub.1107.Label))">$INFO[Skin.String(Hub.1107.Label)]</value>
-        <value>$LOCALIZE[31026]</value>
+        <value>$LOCALIZE[636]</value>
     </variable>
     <variable name="Label_Header_Main_1108">
         <value condition="!String.IsEmpty(Skin.String(Hub.1108.Label))">$INFO[Skin.String(Hub.1108.Label)]</value>
-        <value>$LOCALIZE[31026]</value>
+        <value>$LOCALIZE[636]</value>
     </variable>
     <variable name="Label_Header_Main_1109">
         <value condition="!String.IsEmpty(Skin.String(Hub.1109.Label))">$INFO[Skin.String(Hub.1109.Label)]</value>
-        <value>$LOCALIZE[31026]</value>
+        <value>$LOCALIZE[636]</value>
     </variable>
 
     <variable name="Label_Header_Main">
