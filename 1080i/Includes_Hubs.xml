@@ -621,6 +621,12 @@
                     <aspectratio>keep</aspectratio>
                     <visible>Control.HasFocus(308)</visible>
                 </control>
+                <control type="image">
+                    <texture colordiffuse="main_back">common/circle.png</texture>
+                    <aspectratio>keep</aspectratio>
+                    <visible>!Control.HasFocus(308)</visible>
+                    <visible>!Skin.HasSetting(Furniture.EnableClock)</visible>
+                </control>
                 <control type="button" id="308">
                     <texturenofocus />
                     <texturefocus />
@@ -641,7 +647,7 @@
                     <centertop>50%</centertop>
                     <centerleft>50%</centerleft>
                     <control type="image">
-                        <texture colordiffuse="main_fg_30">special://skin/extras/icons/bars.png</texture>
+                        <texture colordiffuse="main_fg_70">special://skin/extras/icons/bars.png</texture>
                         <bordersize>icon_home_bordersize</bordersize>
                         <visible>!Control.HasFocus(308)</visible>
                         <visible>!Skin.HasSetting(Furniture.EnableClock)</visible>

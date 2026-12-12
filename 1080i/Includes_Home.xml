@@ -303,6 +303,13 @@
                 <texture colordiffuse="$VAR[Layout_Home_Menu_Color_NF]">special://skin/extras/icons/bars.png</texture>
                 <bordersize>icon_home_bordersize</bordersize>
                 <visible>![Control.HasFocus($PARAM[id]) + !Window.IsVisible(1163)]</visible>
+                <visible>$EXP[Exp_HomeMenu_IsExpanded]</visible>
+            </control>
+            <control type="image">
+                <texture colordiffuse="main_fg_70">special://skin/extras/icons/bars.png</texture>
+                <bordersize>icon_home_bordersize</bordersize>
+                <visible>![Control.HasFocus($PARAM[id]) + !Window.IsVisible(1163)]</visible>
+                <visible>![$EXP[Exp_HomeMenu_IsExpanded]]</visible>
             </control>
             <control type="image">
                 <texture colordiffuse="$VAR[ColorSelected]">special://skin/extras/icons/bars.png</texture>
@@ -382,6 +389,16 @@
                     <centerright>100</centerright>
                     <visible>![$EXP[Exp_HomeMenu_IsExpanded]]</visible>
                 </control>
+            </control>
+            <control type="image">
+                <texture colordiffuse="main_back">common/circlebutton.png</texture>
+                <aspectratio>keep</aspectratio>
+                <height>160</height>
+                <width>160</width>
+                <centertop>50%</centertop>
+                <centerright>100</centerright>
+                <visible>![Control.HasFocus(308) + !Window.IsVisible(1163)]</visible>
+                <visible>![$EXP[Exp_HomeMenu_IsExpanded]]</visible>
             </control>
             <control type="group">
                 <width>40</width>
