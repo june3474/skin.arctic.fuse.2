@@ -146,6 +146,41 @@
         "spotlight_target": "music"
     },
     {
+        "label": "$LOCALIZE[1]",
+        "icon": "special://skin/extras/icons/pictures.png",
+        "path": "ActivateWindow(pictures)",
+        "condition": "System.HasAddon(script.picturelib) + System.AddonIsEnabled(script.picturelib)",
+        "target": "",
+        "widgets": [
+            {
+                "label": "Recently Added Albums",
+                "path": "plugin://script.picturelib/v1/albums?id=system.recently-added-albums&reload=$INFO[Window(Home).Property(PictureLib.LibraryVersion)]",
+                "widget_style": "Square",
+                "target": "pictures",
+                "guid": "guid-452cad39"
+            },
+            {
+                "label": "Albums by Years",
+                "path": "plugin://script.picturelib/v1/albums?id=system.albums-by-years&reload=$INFO[Window(Home).Property(PictureLib.LibraryVersion)]",
+                "widget_style": "Square",
+                "target": "pictures",
+                "guid": "guid-f3df8b0a"
+            },
+            {
+                "label": "All Albums",
+                "path": "plugin://script.picturelib/v1/albums?id=system.all-albums&reload=$INFO[Window(Home).Property(PictureLib.LibraryVersion)]",
+                "widget_style": "Square",
+                "target": "pictures",
+                "guid": "guid-2c816faf"
+            }
+        ],
+        "guid": "guid-6abc3dfa",
+        "spotlight_label": "Random Pictures",
+        "spotlight_path": "plugin://script.picturelib/v1/albums?id=system.random",
+        "spotlight_icon": "DefaultPicture.png",
+        "spotlight_target": "pictures"
+    },
+    {
         "label": "$LOCALIZE[31085]",
         "icon": "special://skin/extras/icons/livetv.png",
         "path": "ActivateWindow(TVGuide)",

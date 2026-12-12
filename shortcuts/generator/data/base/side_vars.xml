@@ -2,6 +2,7 @@
     <items menu="sidemenu">
         <item>
             <condition>{item_disabled}!=True</condition>
+            <condition>{item_condition}</condition>
             <template>generator/data/parts/basic_variable.xmltemplate</template>
             <value name="comments">Variables for Side Menu {item_label} focus</value>
             <value name="grouplist_item_x">$MATH[{item_x} + 100]</value>

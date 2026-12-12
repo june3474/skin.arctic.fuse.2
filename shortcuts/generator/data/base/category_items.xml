@@ -10,6 +10,7 @@
                 <datafile>generator/data/setup/property_window_id.xml</datafile>
                 <datafile>generator/data/setup/onclick_path.xml</datafile>
                 <condition>{item_disabled}!=True</condition>
+                <condition>{item_condition}</condition>
                 <value name="parts_visible">True</value>
                 <value name="parts_additional">
                     <template>

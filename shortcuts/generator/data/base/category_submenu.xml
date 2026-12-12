@@ -10,6 +10,7 @@
                 <datafile>generator/data/setup/submenu_row.xml</datafile>
                 <condition>{item_submenulist_path}==</condition>
                 <condition>{item_disabled}!=True</condition>
+                <condition>{item_condition}</condition>
                 <template>
                     <![CDATA[
                     <include content="Hub_Submenu_List">
@@ -75,6 +76,7 @@
                 <datafile>generator/data/setup/submenu_row.xml</datafile>
                 <condition>{item_submenulist_path}!=</condition>
                 <condition>{item_disabled}!=True</condition>
+                <condition>{item_condition}</condition>
             </item>
         </items>
     </value>

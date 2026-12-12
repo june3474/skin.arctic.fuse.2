@@ -44,6 +44,7 @@
                         <condition>{item_use_as_widget}==True</condition>
                         <condition>{item_submenulist_path}!=</condition>
                         <condition>{item_disabled}!=True</condition>
+                        <condition>{item_condition}</condition>
                     </item>
 
                     <item>
@@ -67,6 +68,7 @@
                         <condition>{item_use_as_widget}==True</condition>
                         <condition>{item_submenulist_path}==</condition>
                         <condition>{item_disabled}!=True</condition>
+                        <condition>{item_condition}</condition>
                     </item>
 
                     <item>
@@ -87,6 +89,7 @@
                         </value>
                         <condition>{item_use_as_widget}!=True</condition>
                         <condition>{item_disabled}!=True</condition>
+                        <condition>{item_condition}</condition>
                     </item>
                 </items>
             </value>

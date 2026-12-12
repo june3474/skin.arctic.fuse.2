@@ -8,6 +8,7 @@
                 <template>generator/data/parts/menu_item.xmltemplate</template>
                 <datafile>generator/data/setup/onclick_path.xml</datafile>
                 <condition>{item_disabled}!=True</condition>
+                <condition>{item_condition}</condition>
                 <rules name="widget_group_id">
                     <rule>
                         <condition>True</condition>

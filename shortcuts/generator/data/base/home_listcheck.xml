@@ -7,6 +7,7 @@
             <item>
                 <value name="comments">Sidemenu Widgets for {item} {item_x} {item_label}</value>
                 <condition>{item_disabled}!=True</condition>
+                <condition>{item_condition}</condition>
                 <template>generator/data/parts/basic_template.xmltemplate</template>
                 <value name="widget_category_visible">String.IsEqual(Container(300).ListItem.Property(guid),{item_guid}) | !Skin.HasSetting(Hub.Home.DisableMoveBetweenGroups)</value>
                 <value name="grouplist_item_x">$MATH[{item_x} + 100]</value>
