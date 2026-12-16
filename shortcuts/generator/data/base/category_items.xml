@@ -3,6 +3,7 @@
     <template>generator/data/parts/basic_include.xmltemplate</template>
     <condition>!Skin.HasSetting(Hub.{window_id}.DisableSubmenu)</condition>
     <value name="includes_name">skinvariables-{item}-staticitems</value>
+    <!-- spotlight_info1 / spotlight_info2: what a PictureLib category spotlight shows, read by Spotlight_Picture_Info1_Name/2 -->
     <value name="includes_part">
         <items menu="{item}">
             <item>
@@ -23,6 +24,8 @@
                         <property name="spotlight_path">{item_spotlight_path}</property>
                         <property name="spotlight_target">{item_spotlight_target}</property>
                         <property name="spotlight_label">{item_spotlight_label}</property>
+                        <property name="spotlight_info1">{item_spotlight_info1}</property>
+                        <property name="spotlight_info2">{item_spotlight_info2}</property>
                         <property name="use_as_widget">{item_use_as_widget}</property>
                         <label2>{parts_sublabel}</label2>
                         <onclick>Dialog.Close(1170,true)</onclick>

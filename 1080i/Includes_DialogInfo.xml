@@ -1399,12 +1399,16 @@
         <param name="role">$VAR[Label_DialogInfo_PlayButton]</param>
         <param name="icon">$VAR[Image_DialogInfo_PlayButton]</param>
         <param name="include_detailed_labels">false</param>
+        <!-- Shows or hides the button and its label group together (PicturerLib spotlight hides "More Information"). -->
+        <!-- A visible condition given as nested content reaches only the button, and the label group would still show. -->
+        <param name="visible">true</param>
         <definition>
             <control type="button" id="$PARAM[id]">
                 <width>$PARAM[width]</width>
                 <height>80</height>
                 <centertop>50%</centertop>
                 <texturenofocus />
+                <visible>$PARAM[visible]</visible>
                 <nested />
             </control>
 
@@ -1413,6 +1417,7 @@
                 <height>80</height>
                 <width>$PARAM[width]</width>
                 <centertop>50%</centertop>
+                <visible>$PARAM[visible]</visible>
                 <control type="group">
                     <left>-20</left>
                     <control type="group">

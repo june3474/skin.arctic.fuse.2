@@ -309,6 +309,44 @@
         <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),1109)">$INFO[Skin.String(Hub.1109.Spotlight.SortBy)]</value>
     </variable>
 
+    <!-- Info 1 and Info 2 rows of Edit spotlight: the picked name, or the default (Last Folder / None) if never set. -->
+    <!-- The defaults must match Label_Spotlight_Picture_Info1/2, which decide what the spotlight really shows. -->
+    <variable name="Label_Shortcut_HubSpotlight_Info1">
+        <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),Home) + !String.IsEmpty(Skin.String(Hub.Home.Spotlight.Info1))">$INFO[Skin.String(Hub.Home.Spotlight.Info1)]</value>
+        <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),1101) + !String.IsEmpty(Skin.String(Hub.1101.Spotlight.Info1))">$INFO[Skin.String(Hub.1101.Spotlight.Info1)]</value>
+        <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),1102) + !String.IsEmpty(Skin.String(Hub.1102.Spotlight.Info1))">$INFO[Skin.String(Hub.1102.Spotlight.Info1)]</value>
+        <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),1103) + !String.IsEmpty(Skin.String(Hub.1103.Spotlight.Info1))">$INFO[Skin.String(Hub.1103.Spotlight.Info1)]</value>
+        <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),1104) + !String.IsEmpty(Skin.String(Hub.1104.Spotlight.Info1))">$INFO[Skin.String(Hub.1104.Spotlight.Info1)]</value>
+        <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),1106) + !String.IsEmpty(Skin.String(Hub.1106.Spotlight.Info1))">$INFO[Skin.String(Hub.1106.Spotlight.Info1)]</value>
+        <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),1107) + !String.IsEmpty(Skin.String(Hub.1107.Spotlight.Info1))">$INFO[Skin.String(Hub.1107.Spotlight.Info1)]</value>
+        <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),1108) + !String.IsEmpty(Skin.String(Hub.1108.Spotlight.Info1))">$INFO[Skin.String(Hub.1108.Spotlight.Info1)]</value>
+        <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),1109) + !String.IsEmpty(Skin.String(Hub.1109.Spotlight.Info1))">$INFO[Skin.String(Hub.1109.Spotlight.Info1)]</value>
+        <value>Last Folder</value>
+    </variable>
+
+    <variable name="Label_Shortcut_HubSpotlight_Info2">
+        <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),Home) + !String.IsEmpty(Skin.String(Hub.Home.Spotlight.Info2))">$INFO[Skin.String(Hub.Home.Spotlight.Info2)]</value>
+        <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),1101) + !String.IsEmpty(Skin.String(Hub.1101.Spotlight.Info2))">$INFO[Skin.String(Hub.1101.Spotlight.Info2)]</value>
+        <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),1102) + !String.IsEmpty(Skin.String(Hub.1102.Spotlight.Info2))">$INFO[Skin.String(Hub.1102.Spotlight.Info2)]</value>
+        <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),1103) + !String.IsEmpty(Skin.String(Hub.1103.Spotlight.Info2))">$INFO[Skin.String(Hub.1103.Spotlight.Info2)]</value>
+        <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),1104) + !String.IsEmpty(Skin.String(Hub.1104.Spotlight.Info2))">$INFO[Skin.String(Hub.1104.Spotlight.Info2)]</value>
+        <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),1106) + !String.IsEmpty(Skin.String(Hub.1106.Spotlight.Info2))">$INFO[Skin.String(Hub.1106.Spotlight.Info2)]</value>
+        <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),1107) + !String.IsEmpty(Skin.String(Hub.1107.Spotlight.Info2))">$INFO[Skin.String(Hub.1107.Spotlight.Info2)]</value>
+        <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),1108) + !String.IsEmpty(Skin.String(Hub.1108.Spotlight.Info2))">$INFO[Skin.String(Hub.1108.Spotlight.Info2)]</value>
+        <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),1109) + !String.IsEmpty(Skin.String(Hub.1109.Spotlight.Info2))">$INFO[Skin.String(Hub.1109.Spotlight.Info2)]</value>
+        <value>None</value>
+    </variable>
+
+    <variable name="Label_Shortcut_CategorySpotlight_Info1">
+        <value condition="!String.IsEmpty(Container(300).ListItem.Property(spotlight_info1))">$INFO[Container(300).ListItem.Property(spotlight_info1)]</value>
+        <value>Last Folder</value>
+    </variable>
+
+    <variable name="Label_Shortcut_CategorySpotlight_Info2">
+        <value condition="!String.IsEmpty(Container(300).ListItem.Property(spotlight_info2))">$INFO[Container(300).ListItem.Property(spotlight_info2)]</value>
+        <value>None</value>
+    </variable>
+
     <variable name="Label_Shortcut_HubSpotlight_Fallback">
         <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),Home)">$INFO[Skin.String(Hub.Home.Spotlight.Fallback)]</value>
         <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),1101)">$INFO[Skin.String(Hub.1101.Spotlight.Fallback)]</value>

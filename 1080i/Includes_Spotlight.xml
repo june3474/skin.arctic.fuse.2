@@ -23,12 +23,169 @@
                 <param name="plotlabel">$VAR[Label_Plot_C301]</param>
                 <param name="container">Container(301).</param>
                 <param name="grouplistid">99952</param>
-                <param name="visible">Integer.IsEqual(Window.Property(TMDBHelper.WidgetContainer),301)</param>
+                <!-- Not for PictureLib pictures: Spotlight_Info_Picture below takes its place -->
+                <param name="visible">Integer.IsEqual(Window.Property(TMDBHelper.WidgetContainer),301) + !$EXP[Exp_Hubs_Spotlight_IsPicture]</param>
                 <param name="align">bottom</param>
                 <param name="titleautoheight">true</param>
                 <param name="adapative">true</param>
             </include>
+            <!-- Info panel for PictureLib pictures, on the right side of the screen -->
+            <include content="Spotlight_Info_Picture">
+                <param name="visible">Integer.IsEqual(Window.Property(TMDBHelper.WidgetContainer),301) + $EXP[Exp_Hubs_Spotlight_IsPicture]</param>
+            </include>
         </include>
+    </include>
+
+    <!-- PictureLib picture spotlight: which picture property each line shows (the Info 1 and Info 2 rows of Edit spotlight). -->
+    <!-- Same source order as the spotlight list (Hub_Controls): a category with its own spotlight path uses the category's -->
+    <!-- setting, anything else uses the global setting of the visible hub. The value is the name picked in the dialog, -->
+    <!-- empty if never set. Resolved here once, so the text variables below do not repeat the per hub conditions per value. -->
+    <variable name="Spotlight_Picture_Info1_Name">
+        <value condition="!String.IsEmpty(Container(300).ListItem.Property(spotlight_path))">$INFO[Container(300).ListItem.Property(spotlight_info1)]</value>
+        <value condition="$EXP[Exp_HomeHub_IsVisible]">$INFO[Skin.String(Hub.Home.Spotlight.Info1)]</value>
+        <value condition="$EXP[Exp_1101Hub_IsVisible]">$INFO[Skin.String(Hub.1101.Spotlight.Info1)]</value>
+        <value condition="$EXP[Exp_1102Hub_IsVisible]">$INFO[Skin.String(Hub.1102.Spotlight.Info1)]</value>
+        <value condition="$EXP[Exp_1103Hub_IsVisible]">$INFO[Skin.String(Hub.1103.Spotlight.Info1)]</value>
+        <value condition="$EXP[Exp_1104Hub_IsVisible]">$INFO[Skin.String(Hub.1104.Spotlight.Info1)]</value>
+        <value condition="$EXP[Exp_1106Hub_IsVisible]">$INFO[Skin.String(Hub.1106.Spotlight.Info1)]</value>
+        <value condition="$EXP[Exp_1107Hub_IsVisible]">$INFO[Skin.String(Hub.1107.Spotlight.Info1)]</value>
+        <value condition="$EXP[Exp_1108Hub_IsVisible]">$INFO[Skin.String(Hub.1108.Spotlight.Info1)]</value>
+        <value condition="$EXP[Exp_1109Hub_IsVisible]">$INFO[Skin.String(Hub.1109.Spotlight.Info1)]</value>
+    </variable>
+    <variable name="Spotlight_Picture_Info2_Name">
+        <value condition="!String.IsEmpty(Container(300).ListItem.Property(spotlight_path))">$INFO[Container(300).ListItem.Property(spotlight_info2)]</value>
+        <value condition="$EXP[Exp_HomeHub_IsVisible]">$INFO[Skin.String(Hub.Home.Spotlight.Info2)]</value>
+        <value condition="$EXP[Exp_1101Hub_IsVisible]">$INFO[Skin.String(Hub.1101.Spotlight.Info2)]</value>
+        <value condition="$EXP[Exp_1102Hub_IsVisible]">$INFO[Skin.String(Hub.1102.Spotlight.Info2)]</value>
+        <value condition="$EXP[Exp_1103Hub_IsVisible]">$INFO[Skin.String(Hub.1103.Spotlight.Info2)]</value>
+        <value condition="$EXP[Exp_1104Hub_IsVisible]">$INFO[Skin.String(Hub.1104.Spotlight.Info2)]</value>
+        <value condition="$EXP[Exp_1106Hub_IsVisible]">$INFO[Skin.String(Hub.1106.Spotlight.Info2)]</value>
+        <value condition="$EXP[Exp_1107Hub_IsVisible]">$INFO[Skin.String(Hub.1107.Spotlight.Info2)]</value>
+        <value condition="$EXP[Exp_1108Hub_IsVisible]">$INFO[Skin.String(Hub.1108.Spotlight.Info2)]</value>
+        <value condition="$EXP[Exp_1109Hub_IsVisible]">$INFO[Skin.String(Hub.1109.Spotlight.Info2)]</value>
+    </variable>
+
+    <!-- Text of the title line. 99961 holds the picked name (see Spotlight_Info_Picture). -->
+    <!-- The last value is both "Last Folder" and never set, because Last Folder is the default of Info 1. "None" shows nothing. -->
+    <variable name="Label_Spotlight_Picture_Info1">
+        <value condition="String.IsEqual(Control.GetLabel(99961),None)" />
+        <value condition="String.IsEqual(Control.GetLabel(99961),Year)">$INFO[Container(301).ListItem.Property(picturelib.year)]</value>
+        <value condition="String.IsEqual(Control.GetLabel(99961),Date)">$INFO[Container(301).ListItem.Property(picturelib.date)]</value>
+        <value condition="String.IsEqual(Control.GetLabel(99961),Country)">$INFO[Container(301).ListItem.Property(picturelib.country)]</value>
+        <value condition="String.IsEqual(Control.GetLabel(99961),City)">$INFO[Container(301).ListItem.Property(picturelib.city)]</value>
+        <value condition="String.IsEqual(Control.GetLabel(99961),1st Folder)">$INFO[Container(301).ListItem.Property(picturelib.folder1)]</value>
+        <value condition="String.IsEqual(Control.GetLabel(99961),2nd Folder)">$INFO[Container(301).ListItem.Property(picturelib.folder2)]</value>
+        <value condition="String.IsEqual(Control.GetLabel(99961),3rd Folder)">$INFO[Container(301).ListItem.Property(picturelib.folder3)]</value>
+        <value condition="String.IsEqual(Control.GetLabel(99961),4th Folder)">$INFO[Container(301).ListItem.Property(picturelib.folder4)]</value>
+        <value condition="String.IsEqual(Control.GetLabel(99961),5th Folder)">$INFO[Container(301).ListItem.Property(picturelib.folder5)]</value>
+        <value>$INFO[Container(301).ListItem.Property(picturelib.last_folder)]</value>
+    </variable>
+    <!-- Text of the second line. 99962 holds the picked name. None is the default of Info 2, so "None" and never set -->
+    <!-- match no value and show nothing. -->
+    <variable name="Label_Spotlight_Picture_Info2">
+        <value condition="String.IsEqual(Control.GetLabel(99962),Year)">$INFO[Container(301).ListItem.Property(picturelib.year)]</value>
+        <value condition="String.IsEqual(Control.GetLabel(99962),Date)">$INFO[Container(301).ListItem.Property(picturelib.date)]</value>
+        <value condition="String.IsEqual(Control.GetLabel(99962),Country)">$INFO[Container(301).ListItem.Property(picturelib.country)]</value>
+        <value condition="String.IsEqual(Control.GetLabel(99962),City)">$INFO[Container(301).ListItem.Property(picturelib.city)]</value>
+        <value condition="String.IsEqual(Control.GetLabel(99962),Last Folder)">$INFO[Container(301).ListItem.Property(picturelib.last_folder)]</value>
+        <value condition="String.IsEqual(Control.GetLabel(99962),1st Folder)">$INFO[Container(301).ListItem.Property(picturelib.folder1)]</value>
+        <value condition="String.IsEqual(Control.GetLabel(99962),2nd Folder)">$INFO[Container(301).ListItem.Property(picturelib.folder2)]</value>
+        <value condition="String.IsEqual(Control.GetLabel(99962),3rd Folder)">$INFO[Container(301).ListItem.Property(picturelib.folder3)]</value>
+        <value condition="String.IsEqual(Control.GetLabel(99962),4th Folder)">$INFO[Container(301).ListItem.Property(picturelib.folder4)]</value>
+        <value condition="String.IsEqual(Control.GetLabel(99962),5th Folder)">$INFO[Container(301).ListItem.Property(picturelib.folder5)]</value>
+    </variable>
+
+    <!-- Spotlight info panel for PictureLib pictures, used instead of Info_Panel. -->
+    <!-- Shows Info 1 as the title and Info 2 below it, right aligned at the right edge of the screen -->
+    <!-- (right margin = left margin of Info_Panel), because the file name and the picture details say little about a photo. -->
+    <!-- The background mask is mirrored to match (Background_Main_Overlay). -->
+    <!-- Keeps the vertical slots of Info_Panel (spotlight params), with the plot slot as a small fixed space. -->
+    <!-- The grouplist is bottom aligned, so top 65 moves the whole stack 65px below Info_Panel's. -->
+    <!-- The widgets below are separate controls, so moving this panel does not move them. -->
+    <include name="Spotlight_Info_Picture">
+        <param name="visible">true</param>
+        <definition>
+            <control type="group">
+                <!-- Full screen width: cancels the left (view_pad) of Info_Panel_Dimensions -->
+                <left>-80</left>
+                <width>1920</width>
+                <top>65</top>
+                <height>420</height>
+                <include content="Animation_ConditionalFade">
+                    <param name="condition">![$PARAM[visible]]</param>
+                </include>
+                <!-- Never seen (off screen): hold the names picked for Info 1 and Info 2, which the text variables -->
+                <!-- Label_Spotlight_Picture_Info1/2 compare with Control.GetLabel. -->
+                <control type="label" id="99961">
+                    <left>-4000</left>
+                    <width>1</width>
+                    <height>1</height>
+                    <label>$VAR[Spotlight_Picture_Info1_Name]</label>
+                </control>
+                <control type="label" id="99962">
+                    <left>-4000</left>
+                    <width>1</width>
+                    <height>1</height>
+                    <label>$VAR[Spotlight_Picture_Info2_Name]</label>
+                </control>
+                <control type="grouplist">
+                    <top>-20</top>
+                    <right>view_pad</right>
+                    <width>info_title_w</width>
+                    <hitrect x="0" y="0" w="0" h="0" />
+                    <orientation>vertical</orientation>
+                    <itemgap>0</itemgap>
+                    <!-- Bottom aligned like Info_Panel: the stack grows upwards when the title wraps to more lines -->
+                    <align>bottom</align>
+                    <control type="group" description="Avoid grouplist chop with spacer">
+                        <height>20</height>
+                    </control>
+
+                    <!-- Title: Info 1 (Last Folder by default), as Info_Title_Text with autoheight -->
+                    <control type="textbox">
+                        <top>-20</top>
+                        <width>info_title_w</width>
+                        <height max="160">auto</height>
+                        <label>$VAR[Label_Spotlight_Picture_Info1]</label>
+                        <textcolor>main_fg_100</textcolor>
+                        <font>font_title_main</font>
+                        <align>right</align>
+                        <aligny>top</aligny>
+                        <autoscroll>false</autoscroll>
+                    </control>
+                    <!-- Same buffer as Info_Title_Text -->
+                    <control type="group">
+                        <top>info_title_text_buffer_h</top>
+                        <height>5</height>
+                    </control>
+
+                    <!-- Info 2 (None by default), in place of the info line (size, colour, file size). Two font sizes up (font_main to font_head). -->
+                    <!-- Fixed height, so an empty line keeps its slot and the title does not move. -->
+                    <control type="label">
+                        <width>info_title_w</width>
+                        <height>50</height>
+                        <label>$VAR[Label_Spotlight_Picture_Info2]</label>
+                        <textcolor>main_fg_70</textcolor>
+                        <font>font_head</font>
+                        <align>right</align>
+                        <aligny>center</aligny>
+                    </control>
+
+                    <!-- Plot slot of Info_Panel. Pictures have no plot, so it is a fixed empty space, not Info_Panel_Textbox: -->
+                    <!-- that auto height textbox kept its max height (160) while its text had been empty since the window loaded, -->
+                    <!-- and collapsed only after an item with a plot had been shown, so the panel moved by about 150px. -->
+                    <!-- As the height increases, the text shifts down and vice versa -->
+                    <control type="group">
+                        <height>21</height>
+                    </control>
+                    <!-- Ratings slot of Info_Panel (empty): keeps the same bottom spacing -->
+                    <control type="group">
+                        <top>12</top>
+                        <height>40</height>
+                    </control>
+                </control>
+            </control>
+        </definition>
     </include>
 
     <include name="Spotlight_List">
@@ -170,6 +327,8 @@
                         <param name="name">$VAR[Label_Title_C301]</param>
                         <param name="role">$VAR[Label_FullscreenWidget_InfoButton]</param>
                         <param name="icon">$VAR[Image_FullscreenWidget_InfoButton]</param>
+                        <!-- Hidden for PictureLib pictures: they have no info dialog, Play is the only button. Other items keep it. -->
+                        <param name="visible">!$EXP[Exp_Hubs_Spotlight_IsPicture]</param>
 
                         <onclick condition="$EXP[Exp_Hubs_Spotlight_HasItems]">SetFocus(301)</onclick>
                         <onclick condition="$EXP[Exp_Hubs_Spotlight_HasItems]">$VAR[Action_FullscreenWidget_InfoButton]</onclick>

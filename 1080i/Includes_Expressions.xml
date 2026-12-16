@@ -119,6 +119,9 @@
 
     <expression name="Exp_Hubs_Spotlight_SlideDown">[Integer.IsEqual(Window.Property(TMDBHelper.WidgetContainer),301)]</expression>
     <expression name="Exp_Hubs_Spotlight_ShowButtons">[ControlGroup(310).HasFocus()]</expression>
+    <!-- The spotlight item is a PictureLib picture or clip: PictureLib gives every picture item a last_folder property, and other items do not have it. -->
+    <!-- Picks the picture info panel, the mirrored background mask and the picture buttons (Play starts a slideshow, no More Information). -->
+    <expression name="Exp_Hubs_Spotlight_IsPicture">[!String.IsEmpty(Container(301).ListItem.Property(picturelib.last_folder))]</expression>
 
     <expression name="Exp_Hubs_Categories_SlideDown">[String.IsEmpty(Window.Property(Slide.WidgetContainer))]</expression>
 

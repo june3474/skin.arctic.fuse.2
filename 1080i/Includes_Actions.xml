@@ -5,6 +5,10 @@
         <value condition="!$EXP[Exp_Hubs_Spotlight_HasItems] + Weather.IsFetched">ActivateWindow(weather)</value>
         <value condition="!$EXP[Exp_Hubs_Spotlight_HasItems]">SlideShow($VAR[Path_Spotlight_SlideShow_Content],beginslide=$ESCINFO[Container(99971).ListItem.PicturePath])</value>
 
+        <!-- PictureLib picture: "Start slideshow here". Plays the folder that holds the picture, beginning with this picture. -->
+        <!-- The folder, not the spotlight path: a random spotlight would list other pictures when Kodi asks for it again, and the slideshow would not start here. -->
+        <value condition="$EXP[Exp_Hubs_Spotlight_HasItems] + $EXP[Exp_Hubs_Spotlight_IsPicture]">SlideShow($ESCINFO[Container(301).ListItem.Path],beginslide=$ESCINFO[Container(301).ListItem.FileNameAndPath])</value>
+
         <!-- Play FileNameAndPath -->
         <value condition="!String.IsEmpty(Container(301).ListItem.FileNameAndPath) + !$EXP[Exp_IsFolder_C301] + !Container(301).ListItem.IsFolder">PlayMedia($ESCINFO[Container(301).ListItem.FileNameAndPath])</value>
 
