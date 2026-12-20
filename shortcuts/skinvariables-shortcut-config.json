@@ -1285,65 +1285,16 @@
     ],
     "grouping://shortcuts/widget/pictures/": [
         {
-            "name": "All albums",
-            "path": "plugin://script.picturelib/v1/albums?id=system.all-albums",
-            "icon": "special://skin/extras/icons/images.png",
-            "link": "false",
-            "node": "pictures"
-        },
-        {
             "name": "System albums",
             "path": "plugin://script.picturelib/v1/albums?id=system.system-albums",
-            "icon": "special://skin/extras/icons/images.png",
+            "icon": "special://skin/extras/icons/system-album.png",
             "link": "false",
             "node": "pictures"
         },
         {
             "name": "User albums",
             "path": "plugin://script.picturelib/v1/albums?id=system.user-albums",
-            "icon": "special://skin/extras/icons/images.png",
-            "link": "false",
-            "node": "pictures"
-        },
-        {
-            "name": "Recently added pictures",
-            "path": "plugin://script.picturelib/v1/albums?id=system.recently-added&reload=$INFO[Window(Home).Property(PictureLib.LibraryVersion)]",
-            "icon": "special://skin/extras/icons/calendar-day.png",
-            "link": "true",
-            "node": "pictures"
-        },
-        {
-            "name": "Recently added albums",
-            "path": "plugin://script.picturelib/v1/albums?id=system.recently-added-albums&reload=$INFO[Window(Home).Property(PictureLib.LibraryVersion)]",
-            "icon": "special://skin/extras/icons/calendar-day.png",
-            "link": "true",
-            "node": "pictures"
-        },
-        {
-            "name": "Pictures by folders",
-            "path": "plugin://script.picturelib/v1/folders",
-            "icon": "special://skin/extras/icons/folder.png",
-            "link": "true",
-            "node": "pictures"
-        },
-        {
-            "name": "Pictures by years",
-            "path": "plugin://script.picturelib/v1/dates",
-            "icon": "special://skin/extras/icons/calendar.png",
-            "link": "true",
-            "node": "pictures"
-        },
-        {
-            "name": "Pictures by places",
-            "path": "plugin://script.picturelib/v1/places",
-            "icon": "special://skin/extras/icons/map-pin.png",
-            "link": "true",
-            "node": "pictures"
-        },
-        {
-            "name": "Picture Sources",
-            "path": "sources://pictures/",
-            "icon": "special://skin/extras/icons/hard-drive.png",
+            "icon": "special://skin/extras/icons/user-album.png",
             "link": "false",
             "node": "pictures"
         }
