@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <fonts>
 
-    <fontset id="Default (Unicode)" unicode="true">
+    <!-- The Unicode fontset must keep the id "Default": Kodi resets lookandfeel.font to
+         "Default" on every skin switch and refills the font list from the skin that is still
+         loaded. If this skin has no "Default" fontset, Kodi switches the font to the first
+         fontset here. That triggers an extra ReloadSkin, which closes the "Keep this skin?"
+         dialog and reverts the switch, so changing to Estuary or any other skin fails. -->
+    <fontset id="Default" unicode="true">
         <include content="Font_Default_Inter">
             <param name="font_bold">resource://resource.font.robotocjksc/Inter-Unicode-Bold.ttf</param>
             <param name="font_regular">resource://resource.font.robotocjksc/Inter-Unicode-Regular.ttf</param>
