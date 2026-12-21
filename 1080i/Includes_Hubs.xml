@@ -627,6 +627,14 @@
                     <visible>!Control.HasFocus(308)</visible>
                     <visible>!Skin.HasSetting(Furniture.EnableClock)</visible>
                 </control>
+                <!-- 1px white outline of the background circle while the button has no focus, drawn over its
+                     edge. menu-outline.png is the 1px pill outline with 40px round ends: at 80 x 80 with border 40
+                     only its four corners are drawn, unscaled, which make a full circle. -->
+                <control type="image">
+                    <texture colordiffuse="ffffffff" border="40">common/menu-outline.png</texture>
+                    <visible>!Control.HasFocus(308)</visible>
+                    <visible>!Skin.HasSetting(Furniture.EnableClock)</visible>
+                </control>
                 <control type="button" id="308">
                     <texturenofocus />
                     <texturefocus />
