@@ -252,7 +252,12 @@
         <!-- PictureLib picture spotlight: the info panel sits bottom right (Spotlight_Info_Picture), so the same mask is mirrored to darken the bottom right. -->
         <!-- flipx mirrors it at draw time, so no second texture is needed in Textures.xbt. -->
         <!-- Depends only on the spotlight item, so it stays while the widgets below have focus. -->
+        <!-- Also moved down 80 more than the unflipped mask, so the darkening starts lower over the picture.
+             top 80 with bottom -80 keeps the full screen height, so the mask moves instead of being squeezed:
+             its bottom 80 rows, nearly opaque, go below the screen. -->
         <control type="image">
+            <top>80</top>
+            <bottom>-80</bottom>
             <texture colordiffuse="$VAR[ColorBackground]" flipx="true">background/combined_flixart.png</texture>
             <visible>$EXP[Exp_Hubs_Spotlight_IsPicture]</visible>
         </control>
