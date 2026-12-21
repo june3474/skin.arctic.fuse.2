@@ -1,167 +1,173 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Add-on info dialog, taken over from arctic.fuse.3 (its DialogAddonInfo.xml and Dialog_DialogAddonInfo.xml):
+     summary, description and news on the left, Kodi's add-on buttons in a panel on the right.
+     Where arctic.fuse.2 has an include that draws the same thing, that include is used instead of the
+     arctic.fuse.3 one (Dialog_* for Part_*); the comments give the arctic.fuse.3 name and why the
+     offsets differ. Positions below are within the 1600 x 880 dialog (FullMenu). -->
 <window type="dialog">
-
-    <menucontrol>9800</menucontrol>
-    <defaultcontrol always="true">9000</defaultcontrol>
-    <onload>AlarmClock(refocus,SetFocus(9000),00:00,silent)</onload>
-
+    <menucontrol>7000</menucontrol>
+    <!-- 7000 sends the focus to the description scrollbar when the text is long enough to show it,
+         otherwise to the buttons. The delayed refocus waits until Kodi has shown or hidden its own buttons. -->
+    <defaultcontrol always="true">7000</defaultcontrol>
+    <onload>AlarmClock(refocus,SetFocus(7000),00:00,silent)</onload>
 
     <controls>
+        <!-- Kodi's enable button. Kept hidden: button 9107 shows it and clicks it (Items_DialogAddonInfo). -->
+        <include content="Object_Hidden_Button">
+            <param name="id">7</param>
+        </include>
+        <include content="Object_Hidden_Button">
+            <param name="id">7000</param>
+            <onfocus condition="Control.IsVisible(61)">SetFocus(61)</onfocus>
+            <onfocus condition="!Control.IsVisible(61)">SetFocus(9000)</onfocus>
+        </include>
 
         <include>Dialog_Dim_Overlay</include>
 
         <control type="group">
-            <include>Dimension_DialogHugeMenu</include>
-            <include>Animation_Right_Delay</include>
-
-            <include content="Dialog_Background_Group">
-                <param name="include_glass">true</param>
-                <param name="dialog_size">Dimension_DialogHugeMenu</param>
+            <include>Dimension_DialogFullMenu</include>
+            <include>Animation_BounceIn_Dialog</include>
+            <!-- Part_Background_Panel in arctic.fuse.3. Its header line (Part_Line there) is the topline here:
+                 y 160, from x 80 to 400 before the right edge, i.e. ending 40px before the button panel. -->
+            <include content="Dialog_Foreground_Side">
+                <param name="dialog_size">Dimension_DialogFullMenu</param>
+                <param name="topline">true</param>
+                <param name="subline">false</param>
+                <param name="lines_right">320</param>
             </include>
 
+            <!-- Right: button panel. Dialog_Side_Panel_Group_Def is a 320 wide group on the right edge that draws
+                 the panel 40px in from the dialog's edges, as Part_Button_Grouplist does inside the 40px padded
+                 group of arctic.fuse.3. The grouplist keeps the 20px inset of Size_Grouplist_Pad: x -20 to 260
+                 of this group, 60 from the top and bottom. Drawn before the header, so the close button stays
+                 on top. -->
             <control type="group">
-                <!-- Header -->
-                <include content="Dialog_Head">
-                    <param name="label">$INFO[ListItem.Label]</param>
+                <include content="Dialog_Side_Panel_Group_Def">
+                    <param name="width">320</param>
                 </include>
-                <include>Dialog_Manage_Head_Button</include>
-
-                <!-- Content -->
-                <control type="group" id="8000">
-                    <bottom>160</bottom>
-                    <include>Dimension_Dialog_Body</include>
-                    <control type="group">
-                        <include>Dimension_Dialog_Body_Group</include>
-                        <include>DialogInfo_PlotBox_Artwork</include>
-                        <include content="Dialog_Outline_InnerBox">
-                            <left>420</left>
-                            <top>-20</top>
-                            <bottom>-20</bottom>
-                            <right>20</right>
-                        </include>
-                        <control type="grouplist">
-                            <top>30</top>
-                            <right>60</right>
-                            <bottom>30</bottom>
-                            <left>460</left>
-                            <orientation>vertical</orientation>
-                            <itemgap>20</itemgap>
-                            <control type="label">
-                                <font>font_midi_bold</font>
-                                <height>40</height>
-                                <textcolor>main_fg_90</textcolor>
-                                <label>$LOCALIZE[20037]</label>
-                            </control>
-                            <control type="label">
-                                <font>font_midi_plot</font>
-                                <height>40</height>
-                                <label fallback="19055">$INFO[ListItem.AddonSummary]</label>
-                            </control>
-
-                            <control type="group">
-                                <height>40</height>
-                                <control type="image">
-                                    <left>8</left>
-                                    <height>48</height>
-                                    <width>48</width>
-                                    <texture colordiffuse="dialog_fg_90">special://skin/extras/icons/id-card.png</texture>
-                                    <centertop>50%</centertop>
-                                </control>
-                                <control type="label">
-                                    <left>60</left>
-                                    <font>font_midi</font>
-                                    <label>$INFO[ListItem.AddonCreator]</label>
-                                </control>
-                            </control>
-
-                            <control type="group">
-                                <height>40</height>
-                                <control type="image">
-                                    <left>8</left>
-                                    <height>48</height>
-                                    <width>48</width>
-                                    <texture colordiffuse="dialog_fg_90">special://skin/extras/icons/tag.png</texture>
-                                    <centertop>50%</centertop>
-                                </control>
-                                <control type="label">
-                                    <left>60</left>
-                                    <font>font_midi</font>
-                                    <label>$INFO[ListItem.AddonType]</label>
-                                </control>
-                            </control>
-
-                            <control type="group">
-                                <height>40</height>
-                                <control type="image">
-                                    <left>8</left>
-                                    <height>48</height>
-                                    <width>48</width>
-                                    <texture colordiffuse="dialog_fg_90">special://skin/extras/icons/code-branch.png</texture>
-                                    <centertop>50%</centertop>
-                                </control>
-                                <control type="label">
-                                    <left>60</left>
-                                    <font>font_midi</font>
-                                    <label>$INFO[ListItem.AddonVersion,v,]</label>
-                                </control>
-                            </control>
-
-                            <control type="group">
-                                <height>40</height>
-                                <control type="image">
-                                    <left>8</left>
-                                    <height>48</height>
-                                    <width>48</width>
-                                    <texture colordiffuse="dialog_fg_90">special://skin/extras/icons/clock-rotate-left.png</texture>
-                                    <centertop>50%</centertop>
-                                </control>
-                                <control type="label">
-                                    <left>60</left>
-                                    <font>font_midi</font>
-                                    <label>$VAR[Label_AddonInfo_LastUpdated]</label>
-                                </control>
-                            </control>
-
-                            <control type="textbox">
-                                <top>40</top>
-                                <font>font_midi_plot</font>
-                                <height>160</height>
-                                <autoscroll>false</autoscroll>
-                                <pagecontrol>61</pagecontrol>
-                                <label fallback="19055">$INFO[ListItem.AddonDescription,[B][COLOR=dialog_fg_90]$LOCALIZE[21821][/B][/COLOR][CR],[CR][CR]]$INFO[ListItem.AddonNews,[B][COLOR=dialog_fg_90]$LOCALIZE[29916][/B][/COLOR][CR],]</label>
-                            </control>
-
-                        </control>
-                    </control>
-                    <include content="Dialog_InfoText">
-                        <param name="label">$INFO[ListItem.AddonDisclaimer]</param>
-                        <param name="fallback">$INFO[System.BuildVersion,Kodi ,]$INFO[System.AddonVersion(skin.arctic.fuse.2), • AF2 v,]</param>
-                    </include>
-                    <include content="Object_Hidden_Button">
-                        <param name="id">9000</param>
-                        <onfocus condition="Control.IsVisible(61)">SetFocus(61)</onfocus>
-                        <onright>61</onright>
-                    </include>
-                    <include content="Dialog_Scrollbar">
-                        <param name="id">61</param>
-                        <param name="inset">true</param>
-                        <onright>9898</onright>
-                    </include>
+                <control type="grouplist" id="9000">
+                    <left>-20</left>
+                    <right>60</right>
+                    <top>60</top>
+                    <bottom>60</bottom>
+                    <onleft>61</onleft>
+                    <ondown>9000</ondown>
+                    <itemgap>20</itemgap>
+                    <orientation>vertical</orientation>
+                    <include>Items_DialogAddonInfo</include>
                 </control>
-
             </control>
 
+            <!-- Header: add-on name. Part_HeadText sits at 40,40 of the padded left group, which is 80,80 here,
+                 the default place of Dialog_Head. right 480 = 40 padding + 320 panel + 120. -->
+            <include content="Dialog_Head">
+                <param name="label">$INFO[ListItem.Label]</param>
+                <param name="right">480</param>
+            </include>
+            <!-- Part_CloseButton is centred 60px left of the panel and 100 from the top. Dialog_Head_CloseButton
+                 is centred 100px in from the right of its group, so the group ends 320 before the right edge. -->
+            <control type="group">
+                <right>320</right>
+                <include>Dialog_Head_CloseButton</include>
+            </control>
 
+            <!-- Left: content. 40px padding (Size_Dialog_Pad), right 320 more for the panel (Size_LeftGroup_Main)
+                 and top 120 below the header (Size_Group_Body) give x 40 to 360 before the right edge and
+                 y 160 to 40 above the bottom. -->
+            <control type="group" id="8000">
+                <left>40</left>
+                <right>360</right>
+                <top>160</top>
+                <bottom>40</bottom>
+                <!-- Size_Group_PlotText -->
+                <control type="grouplist">
+                    <top>32</top>
+                    <bottom>30</bottom>
+                    <right>40</right>
+                    <left>40</left>
+                    <orientation>vertical</orientation>
+                    <itemgap>20</itemgap>
+                    <pagecontrol>61</pagecontrol>
+                    <control type="label">
+                        <font>font_midi_bold</font>
+                        <height>40</height>
+                        <textcolor>main_fg_90</textcolor>
+                        <label>$LOCALIZE[20037]</label>
+                    </control>
+                    <control type="group">
+                        <top>10</top>
+                        <height>210</height>
+                        <!-- Part_Box_Outline: panel_bg_12 box with the dialog outline -->
+                        <include content="Dialog_Outline_InnerBox">
+                            <left>0</left>
+                            <height>220</height>
+                            <width>220</width>
+                            <control type="image">
+                                <aspectratio scalediffuse="false">keep</aspectratio>
+                                <texture background="true" diffuse="diffuse/square_w217_h217.png">$INFO[ListItem.Icon]</texture>
+                            </control>
+                        </include>
+                        <control type="grouplist">
+                            <left>260</left>
+                            <bottom>-10</bottom>
+                            <itemgap>20</itemgap>
+                            <orientation>vertical</orientation>
+                            <include content="Dialog_AddonDetails">
+                                <param name="icon">special://skin/extras/icons/id-card.png</param>
+                                <param name="label">$INFO[ListItem.AddonCreator]</param>
+                            </include>
+                            <include content="Dialog_AddonDetails">
+                                <param name="icon">special://skin/extras/icons/tag.png</param>
+                                <param name="label">$INFO[ListItem.AddonType]</param>
+                            </include>
+                            <include content="Dialog_AddonDetails">
+                                <param name="icon">special://skin/extras/icons/code-branch.png</param>
+                                <param name="label">$INFO[ListItem.AddonVersion,v,]</param>
+                            </include>
+                            <include content="Dialog_AddonDetails">
+                                <param name="icon">special://skin/extras/icons/clock-rotate-left.png</param>
+                                <param name="label">$VAR[Label_AddonInfo_LastUpdated]</param>
+                            </include>
+                        </control>
+                    </control>
+                    <control type="label">
+                        <top>40</top>
+                        <font>font_midi_bold</font>
+                        <height>40</height>
+                        <textcolor>main_fg_90</textcolor>
+                        <label>$LOCALIZE[21821]</label>
+                        <visible>!String.IsEmpty(ListItem.AddonDescription)</visible>
+                    </control>
+                    <control type="textbox">
+                        <font>font_midi_plot</font>
+                        <height>auto</height>
+                        <label fallback="19055">$INFO[ListItem.AddonDescription]</label>
+                        <autoscroll>false</autoscroll>
+                        <visible>!String.IsEmpty(ListItem.AddonDescription)</visible>
+                    </control>
+                    <control type="label">
+                        <top>40</top>
+                        <font>font_midi_bold</font>
+                        <height>40</height>
+                        <textcolor>main_fg_90</textcolor>
+                        <label>$LOCALIZE[29916]</label>
+                        <visible>!String.IsEmpty(ListItem.AddonNews)</visible>
+                    </control>
+                    <control type="textbox">
+                        <font>font_midi_plot</font>
+                        <height>auto</height>
+                        <label fallback="19055">$INFO[ListItem.AddonNews]</label>
+                        <autoscroll>false</autoscroll>
+                        <visible>!String.IsEmpty(ListItem.AddonNews)</visible>
+                    </control>
+                </control>
+                <!-- Part_Scrollbar_Max: Dialog_Scrollbar has the same 20px top and bottom, on the right edge of
+                     the content -->
+                <include content="Dialog_Scrollbar">
+                    <param name="id">61</param>
+                    <onright>9000</onright>
+                </include>
+            </control>
         </control>
-
-        <include content="Object_Hidden_Button">
-            <param name="id">7</param>
-        </include>
-
-        <include content="Dialog_Manage">
-            <param name="onback">9000</param>
-            <param name="focus_id">99</param>
-            <param name="include">Items_DialogAddonInfo</param>
-        </include>
     </controls>
 </window>

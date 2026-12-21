@@ -6,6 +6,7 @@
     <constant name="flixart_size_h">540</constant>
     <constant name="alphabet_w">42.96</constant>
     <constant name="dialog_preview_w">500</constant>
+    <constant name="dialog_preview_shift">270</constant> <!-- (dialog_preview_w + 40) / 2 -->
 
     <constant name="view_board_movement">1</constant>
     <constant name="view_landscape_movement">2</constant>
@@ -22,5 +23,29 @@
     <constant name="-view_addonbrowser_item_w">-390</constant>
 
     <constant name="notification_reposition">-800</constant>
+
+    <!-- Centred full and keyboard dialogs: 1600 and 1530 are wider than the 1440 screen, so they are 1106 wide
+         and 4:3 like the screen, 829 = int(1106 x 3 / 4) high (visible box 1026 x 749) -->
+    <constant name="dialog_full_w">1106</constant>
+    <constant name="dialog_full_h">829</constant>
+    <constant name="dialog_keys_w">1106</constant>
+    <constant name="dialog_keys_h">829</constant>
+
+    <!-- Keyboard in the 1106 wide dialog: 40 padding + 20 + 686 keys + 40 gap + 280 panel + 40 padding = 1106.
+         686 = 12 keys x 48 + 11 x keyboard_pad (number and letter rows)
+             = 9 keys x 48 + space bar 164 + 9 x keyboard_pad (bottom row).
+         70 high keys: the 829 high dialog leaves 549 for the entry and the keys, and 80 + 5 x 70 + 4 x 10 = 470
+         leaves a 79 gap under the entry (80 on 16:9), where the Chinese input choices show.
+         Icon and indicator of the shift, caps and symbols keys move up 6 together on the shorter key. -->
+    <constant name="keyboard_edit_w">686</constant>
+    <constant name="keyboard_spacebar_w">164</constant>
+    <constant name="keyboard_key_w">48</constant>
+    <constant name="keyboard_key_h">70</constant>
+    <constant name="keyboard_radio_x">16</constant>
+    <constant name="keyboard_radio_y">46</constant>
+    <constant name="keyboard_radio_texty">10</constant>
+    <constant name="keyboard_radio_texty_symbols">14</constant>
+    <constant name="keyboard_panel_w">280</constant>
+    <constant name="keyboard_panel_item_w">240</constant>
 
 </includes>

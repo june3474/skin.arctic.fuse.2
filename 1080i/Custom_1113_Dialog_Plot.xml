@@ -13,8 +13,12 @@
             <ondown>Control.Message(61,pagedown)</ondown>
         </include>
 
+        <!-- The plot box itself is drawn by the window below (View_Dialog_Plot, FullMenu). The close button is
+             placed in a group of the same centred size so it lands in the box's top right corner, and it opens
+             with the same arctic.fuse.3 animation as the box. -->
         <control type="group">
-            <include>Animation_Right_Delay</include>
+            <include>Dimension_DialogFullMenu</include>
+            <include>Animation_BounceIn_Dialog</include>
             <include>Dialog_Head_CloseButton</include>
         </control>
 

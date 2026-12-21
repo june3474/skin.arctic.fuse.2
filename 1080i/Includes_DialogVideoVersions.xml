@@ -186,14 +186,14 @@
             <param name="onback">50</param>
         </include>
 
-        <control type="group">
-            <include>Dimension_DialogVersionSelect</include>
-            <include content="Dialog_Manage">
-                <param name="onback">50</param>
-                <param name="include">Items_DialogVideoManager</param>
-                <param name="has_dim">false</param>
-            </include>
-        </control>
+        <!-- Dialog_Manage places its popup in a group of the size it is given, so the size of this dialog is
+             passed instead of wrapping the include in a group of that size -->
+        <include content="Dialog_Manage">
+            <param name="dialog_size">Dimension_DialogVersionSelect</param>
+            <param name="onback">50</param>
+            <param name="include">Items_DialogVideoManager</param>
+            <param name="has_dim">false</param>
+        </include>
 
 
     </include>

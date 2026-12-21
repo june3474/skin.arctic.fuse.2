@@ -14,6 +14,9 @@
     <color name="dialog_fg_90">e7181818</color>
     <color name="dialog_fg_70">b3181818</color>
     <color name="dialog_fg_30">4d181818</color>
+    <!-- Dark version for light dialogs: Kodi takes colours missing here from defaults.xml, whose light
+         dialog_fg_20 would not show on a light dialog (Color_DialogBorder) -->
+    <color name="dialog_fg_20">33181818</color>
     <color name="dialog_fg_12">1f181818</color>
     <color name="dialog_fg_06">0f181818</color>
 </colors>

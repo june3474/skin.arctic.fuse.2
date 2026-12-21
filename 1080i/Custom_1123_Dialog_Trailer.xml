@@ -14,12 +14,14 @@
         <include>Dialog_Dim_Overlay</include>
 
         <control type="group">
-            <include>Animation_Right_Delay</include>
+            <!-- arctic.fuse.3 open/close animation for the centred dialog -->
+            <include>Animation_BounceIn_Dialog</include>
             <control type="group">
-                <include>Dimension_DialogHugeMenu</include>
+                <!-- FullMenu: the size of the arctic.fuse.3 trailer dialog -->
+                <include>Dimension_DialogFullMenu</include>
 
                 <include content="Dialog_Foreground_Side">
-                    <param name="dialog_size">Dimension_DialogHugeMenu</param>
+                    <param name="dialog_size">Dimension_DialogFullMenu</param>
                 </include>
 
                 <control type="group">
@@ -88,6 +90,8 @@
         </include>
 
         <include content="Dialog_Manage">
+            <!-- Size of this dialog: the menu popup and button highlight are placed in it -->
+            <param name="dialog_size">Dimension_DialogFullMenu</param>
             <param name="onback">9000</param>
             <param name="include">Items_DialogTrailer</param>
         </include>

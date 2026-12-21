@@ -73,9 +73,12 @@
         <param name="condition">true</param>
         <param name="reversible">false</param>
         <param name="delay">0</param>
+        <!-- End scale in percent. Animation_BounceIn_Dialog passes 95 so a closing dialog only shrinks a little
+             (from arctic.fuse.3); the default 85 keeps every other caller as it was. -->
+        <param name="amount">85</param>
         <definition>
             <animation type="$PARAM[type]" reversible="$PARAM[reversible]" condition="$PARAM[condition]">
-                <effect type="zoom" start="100" end="85" center="auto" tween="sine" delay="$PARAM[delay]" easing="out" time="300" />
+                <effect type="zoom" start="100" end="$PARAM[amount]" center="auto" tween="sine" delay="$PARAM[delay]" easing="out" time="300" />
                 <effect type="fade" start="100" end="0" tween="cubic" easing="out" delay="$PARAM[delay]" time="300" />
             </animation>
         </definition>
@@ -391,6 +394,37 @@
         <include content="Animation_Fade_Out">
             <param name="type">WindowClose</param>
         </include>
+    </include>
+
+    <!-- Open/close animation of the centred dialogs, taken from arctic.fuse.3. A centred dialog has no screen
+         edge to slide in from (Animation_Right_Delay, which the right-hand options menu keeps), so it drops 80px
+         from above with a small bounce (tween back) as it fades in, and shrinks to 95% as it fades out.
+         windowopen_condition / visible_condition let a dialog skip the open bounce, e.g. a panel that is
+         hidden when its window opens. -->
+    <include name="Animation_BounceIn_Dialog">
+        <param name="visible_delay">200</param>
+        <param name="visible_condition">true</param>
+        <param name="windowopen_delay">200</param>
+        <param name="windowopen_condition">true</param>
+        <param name="posy">-80</param>
+        <definition>
+            <animation type="Visible" reversible="false" condition="$PARAM[visible_condition]">
+                <effect type="fade" start="0" end="100" time="300" delay="$PARAM[visible_delay]"/>
+                <effect type="slide" start="0,$PARAM[posy]" end="0" center="auto" tween="back" easing="out" time="600" delay="$PARAM[visible_delay]"/>
+            </animation>
+            <animation type="WindowOpen" reversible="false" condition="$PARAM[windowopen_condition]">
+                <effect type="fade" start="0" end="100" time="300" delay="$PARAM[windowopen_delay]"/>
+                <effect type="slide" start="0,$PARAM[posy]" end="0" center="auto" tween="back" easing="out" time="600" delay="$PARAM[windowopen_delay]"/>
+            </animation>
+            <include content="Animation_Zoom_Out">
+                <param name="type">Hidden</param>
+                <param name="amount">95</param>
+            </include>
+            <include content="Animation_Zoom_Out">
+                <param name="type">WindowClose</param>
+                <param name="amount">95</param>
+            </include>
+        </definition>
     </include>
 
     <include name="Animation_SlideIn_Dialog">

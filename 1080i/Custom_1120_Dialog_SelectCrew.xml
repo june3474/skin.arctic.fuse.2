@@ -9,7 +9,8 @@
         <include>Dialog_Dim_Overlay</include>
 
         <control type="group">
-            <include>Animation_Right_Delay</include>
+            <!-- arctic.fuse.3 open/close animation for the centred dialog -->
+            <include>Animation_BounceIn_Dialog</include>
 
             <include>Dimension_DialogMiniMenu</include>
             <include content="Dialog_Foreground_Side">

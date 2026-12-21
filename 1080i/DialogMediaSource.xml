@@ -9,12 +9,14 @@
 
 
         <control type="group">
-            <include>Animation_Right_Delay</include>
+            <!-- arctic.fuse.3 open/close animation for the centred dialog -->
+            <include>Animation_BounceIn_Dialog</include>
             <control type="group">
-                <include>Dimension_DialogWideMenu</include>
+                <!-- HugeMenu: the size of the arctic.fuse.3 media source dialog -->
+                <include>Dimension_DialogHugeMenu</include>
 
                 <include content="Dialog_Foreground_Side">
-                    <param name="dialog_size">Dimension_DialogWideMenu</param>
+                    <param name="dialog_size">Dimension_DialogHugeMenu</param>
                     <param name="subline">false</param>
                 </include>
 

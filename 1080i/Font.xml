@@ -15,6 +15,7 @@
 
             <param name="plot_linespacing_head">1.03</param>
             <param name="plot_linespacing_midi">1.485</param>
+            <param name="plot_linespacing_midi_compact">1.188</param> <!-- 80% of plot_linespacing_midi, for font_midi_plot_compact -->
             <param name="plot_linespacing_main">1.13</param>
             <param name="plot_linespacing_mini">1.20</param>
             <param name="plot_linespacing_tiny">1.11</param>
@@ -33,6 +34,7 @@
 
             <param name="plot_linespacing_head">1.114</param>
             <param name="plot_linespacing_midi">1.425</param>
+            <param name="plot_linespacing_midi_compact">1.14</param> <!-- 80% of plot_linespacing_midi, for font_midi_plot_compact -->
             <param name="plot_linespacing_main">1.102</param>
             <param name="plot_linespacing_mini">1.202</param>
             <param name="plot_linespacing_tiny">1.061</param>
@@ -46,6 +48,7 @@
             <param name="font_light">Outfit-Light.ttf</param>
             <param name="plot_linespacing_head">1.00</param>
             <param name="plot_linespacing_midi">1.356</param>
+            <param name="plot_linespacing_midi_compact">1.085</param> <!-- 80% of plot_linespacing_midi, for font_midi_plot_compact -->
             <param name="plot_linespacing_main">1.045</param>
             <param name="plot_linespacing_mini">1.128</param>
             <param name="plot_linespacing_tiny">1.025</param>
@@ -95,6 +98,7 @@
             <!-- Linespacing -->
             <param name="plot_linespacing_head">1.028</param>
             <param name="plot_linespacing_midi">1.268</param>
+            <param name="plot_linespacing_midi_compact">1.014</param> <!-- 80% of plot_linespacing_midi, for font_midi_plot_compact -->
             <param name="plot_linespacing_main">0.992</param>
             <param name="plot_linespacing_mini">1.04</param>
             <param name="plot_linespacing_tiny">0.957</param>

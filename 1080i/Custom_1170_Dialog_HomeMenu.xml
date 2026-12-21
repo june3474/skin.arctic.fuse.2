@@ -25,9 +25,11 @@
         <control type="group">
             <include>Animation_Right_Delay</include>
 
-            <include>Dimension_DialogMiniMenu</include>
+            <!-- The options menu stays on the right edge and keeps its slide-in, like the options menu of
+                 arctic.fuse.3; Dimension_DialogMiniMenu is the centred one -->
+            <include>Dimension_DialogSideMiniMenu</include>
             <include content="Dialog_Foreground_Side">
-                <param name="dialog_size">Dimension_DialogMiniMenu</param>
+                <param name="dialog_size">Dimension_DialogSideMiniMenu</param>
                 <param name="lines_right">0</param>
                 <param name="topline">true</param>
                 <param name="subline">false</param>

@@ -8,10 +8,12 @@
         <include>Dialog_Dim_Overlay</include>
 
         <control type="group">
-            <include>Dimension_DialogWideMenu</include>
-            <include>Animation_Right_Delay</include>
+            <!-- HugeMenu: the size of the arctic.fuse.3 text viewer -->
+            <include>Dimension_DialogHugeMenu</include>
+            <!-- arctic.fuse.3 open/close animation for the centred dialog -->
+            <include>Animation_BounceIn_Dialog</include>
             <include content="Dialog_Foreground_Side">
-                <param name="dialog_size">Dimension_DialogWideMenu</param>
+                <param name="dialog_size">Dimension_DialogHugeMenu</param>
             </include>
 
             <!-- Header -->

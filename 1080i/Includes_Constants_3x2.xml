@@ -6,6 +6,7 @@
     <constant name="flixart_size_h">540</constant>
     <constant name="alphabet_w">49.63</constant>
     <constant name="dialog_preview_w">580</constant>
+    <constant name="dialog_preview_shift">310</constant> <!-- (dialog_preview_w + 40) / 2 -->
 
     <constant name="view_board_movement">1</constant>
     <constant name="view_landscape_movement">2</constant>

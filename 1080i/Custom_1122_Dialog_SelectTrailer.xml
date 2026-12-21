@@ -8,19 +8,29 @@
 
         <include>Dialog_Dim_Overlay</include>
 
+        <!-- Preview panel, placed in a group of the dialog's size so it sits against the dialog's left edge
+             (Dialog_Preview_Def). It stays put rather than following the focused item down: at top 160 the 680 high panel
+             already reaches the bottom of the 880 high centred dialog. -->
         <control type="group">
-            <include>Animation_Right_Delay</include>
+            <include>Dimension_DialogWideMenu</include>
+            <!-- arctic.fuse.3 open/close animation, the same as the dialog's -->
+            <include>Animation_BounceIn_Dialog</include>
+            <!-- Moves with the dialog (see below) -->
+            <animation effect="slide" end="dialog_preview_shift" condition="true">Conditional</animation>
             <control type="group">
                 <include content="Dialog_Preview_Def">
                     <param name="icon">$INFO[Container(8000).ListItem.Icon]</param>
                 </include>
-                <animation effect="slide" end="0,200" condition="Container(8000).Position(4) | Container(8000).Position(5) | Container(8000).Position(6) | Container(8000).Position(7)">Conditional</animation>
             </control>
         </control>
 
         <control type="group">
             <include>Dimension_DialogWideMenu</include>
-            <include>Animation_Right_Delay</include>
+            <!-- arctic.fuse.3 open/close animation for the centred dialog -->
+            <include>Animation_BounceIn_Dialog</include>
+            <!-- The preview on the left is always shown, so the dialog always moves right by half its width
+                 (plus the gap) and the two are centred together -->
+            <animation effect="slide" end="dialog_preview_shift" condition="true">Conditional</animation>
 
             <include content="Dialog_Foreground_Side">
                 <param name="dialog_size">Dimension_DialogWideMenu</param>

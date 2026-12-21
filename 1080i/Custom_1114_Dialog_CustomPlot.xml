@@ -37,12 +37,14 @@
             <ondown>Control.Message(61,pagedown)</ondown>
         </include>
 
+        <!-- Sizes of the arctic.fuse.3 custom plot dialog: HugeMenu (1280) for text only, FullMenu (1600) when
+             the artwork column is shown -->
         <include content="DialogInfo_CustomPlot" condition="![!String.IsEmpty(Window.Property(poster)) | !String.IsEmpty(Window.Property(icon))]">
             <param name="size">Dimension_DialogHugeMenu</param>
             <param name="include_artwork">false</param>
         </include>
         <include content="DialogInfo_CustomPlot" condition="!String.IsEmpty(Window.Property(poster)) | !String.IsEmpty(Window.Property(icon))">
-            <param name="size">Dimension_DialogHugeMenu</param>
+            <param name="size">Dimension_DialogFullMenu</param>
             <param name="include_artwork">true</param>
         </include>
 

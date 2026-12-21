@@ -51,8 +51,17 @@
 
 
 
-    <constant name="dialog_full_side">360</constant>
+    <!-- Centred full and keyboard dialogs (Dimension_DialogFullMenu, Dimension_DialogKeysMenu): 880 high,
+         100px above and below. Includes_Constants_4x3.xml has smaller ones, as these are wider than its screen. -->
+    <constant name="dialog_full_w">1600</constant>
+    <constant name="dialog_full_h">880</constant>
+    <constant name="dialog_keys_w">1530</constant>
+    <constant name="dialog_keys_h">880</constant>
+
     <constant name="dialog_preview_w">680</constant>
+    <!-- (dialog_preview_w + 40) / 2: how far a centred dialog moves right while its preview panel is shown
+         on its left (Dialog_Preview_Def), so the preview, the 40px gap and the dialog are centred together -->
+    <constant name="dialog_preview_shift">360</constant>
 
     <!-- Options Menu -->
     <constant name="optionsmenu_w">480</constant>
@@ -215,6 +224,17 @@
     <constant name="keyboard_pad">10</constant>
     <constant name="keyboard_spacebar_w">260</constant>
     <constant name="keyboard_edit_w">1070</constant>
+    <!-- Keys of the keyboard dialog (Keyboard_Key) and the place of the shift, caps and symbols indicators
+         and icons on them: indicator centred across, the icon above it -->
+    <constant name="keyboard_key_w">80</constant>
+    <constant name="keyboard_key_h">80</constant>
+    <constant name="keyboard_radio_x">32</constant>
+    <constant name="keyboard_radio_y">52</constant>
+    <constant name="keyboard_radio_texty">16</constant>
+    <constant name="keyboard_radio_texty_symbols">20</constant>
+    <!-- Side panel of the keyboard dialog and the width of its buttons and list (panel - 2 x 20) -->
+    <constant name="keyboard_panel_w">320</constant>
+    <constant name="keyboard_panel_item_w">280</constant>
     <constant name="keyboard_numeric">160</constant>
     <constant name="keyboard_numeric_pad">20</constant>
     <constant name="keyboard_numeric_height">80</constant>

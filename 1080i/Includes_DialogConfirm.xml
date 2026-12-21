@@ -133,11 +133,16 @@
         <include>Dialog_Dim_Overlay</include>
 
         <control type="group">
-            <include>Animation_Right_Delay</include>
+            <!-- arctic.fuse.3 open/close animation for the centred dialog -->
+            <include>Animation_BounceIn_Dialog</include>
 
-            <include>Dimension_DialogSideMenu</include>
+            <!-- Centred WideMenu (960 x 880). The arctic.fuse.3 confirm box is 1280 x 600, but this layout does
+                 not fit in 600: below the 160 header it keeps 280 for the progress bar and the row of buttons,
+                 so 600 would leave no room for the text. The row of three 200 wide buttons also needs more than
+                 the 640 of the mini menu. -->
+            <include>Dimension_DialogWideMenu</include>
             <include content="Dialog_Foreground_Side">
-                <param name="dialog_size">Dimension_DialogSideMenu</param>
+                <param name="dialog_size">Dimension_DialogWideMenu</param>
                 <param name="lines_right">0</param>
                 <param name="topline">true</param>
                 <param name="subline">true</param>

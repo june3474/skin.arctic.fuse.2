@@ -6,6 +6,12 @@
     <!-- ============== -->
     <expression name="Exp_DialogTheme_IsAdaptive">[Skin.String(Background.DialogImage,Adaptive)]</expression>
 
+    <!-- True while the select dialog / file browser shows its artwork preview on its left. The centred dialog
+         then moves right by dialog_preview_shift to make room for it. Same conditions as the visible tags of
+         the previews in DialogSelect_Standard and FileBrowser.xml. -->
+    <expression name="Exp_DialogSelect_HasPreview">[!Skin.HasSetting(Dialog.DisableArtworkPreview) + [[Control.IsVisible(6) + [String.IsEqual(Control.GetLabel(1),$LOCALIZE[13511]) | String.IsEqual(Control.GetLabel(1),$LOCALIZE[20437])]] | [Control.IsVisible(3) + String.IsEqual(Control.GetLabel(1),$LOCALIZE[736])]]]</expression>
+    <expression name="Exp_FileBrowser_HasPreview">[!Skin.HasSetting(Dialog.DisableArtworkPreview) + Control.IsVisible(451) + [String.IsEqual(Control.GetLabel(411),$LOCALIZE[13511]) | String.IsEqual(Control.GetLabel(411),$LOCALIZE[20437])]]</expression>
+
     <variable name="Exp_Var_DialogTheme_IsAdaptive">
         <value condition="$EXP[Exp_DialogTheme_IsAdaptive]">True</value>
     </variable>

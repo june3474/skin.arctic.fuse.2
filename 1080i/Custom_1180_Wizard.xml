@@ -26,7 +26,8 @@
                 <param name="include_glass">true</param>
             </include>
             <include>Dialog_Overlay_Tray</include>
-            <include>Animation_Right_Delay</include>
+            <!-- arctic.fuse.3 open/close animation for the centred dialog -->
+            <include>Animation_BounceIn_Dialog</include>
             <control type="group">
                 <include>Dialog_Group</include>
                 <include content="Dialog_Head">

@@ -70,12 +70,13 @@
         <width>1200</width>
     </include>
 
+    <!-- Confirm box of Dialog_Manage and the SmartPlaylistRule window, centred on the screen like the other
+         dialogs. 1280 x 600 is the size of the arctic.fuse.3 confirm dialog. -->
     <include name="Dimension_DialogManageConfirm">
-        <top>60</top>
-        <right>-20</right>
-        <!-- <height>680</height> -->
+        <centerleft>50%</centerleft>
+        <centertop>50%</centertop>
         <height>600</height>
-        <width>1040</width>
+        <width>1280</width>
     </include>
 
     <include name="Dimension_DialogVersionSelect">
@@ -111,34 +112,47 @@
         <bottom>view_top</bottom>
     </include>
 
-    <include name="Dimension_DialogKeysMenu">
-        <width>1190</width>
-        <right>0</right>
-        <top>0</top>
-        <bottom>0</bottom>
+    <!-- Centred dialog frame, from arctic.fuse.3: centred across the screen with 100px above and below, so a
+         dialog is 880 high (800 visible inside the 40px padding of its background). The sizes below that use
+         it add only a width. The keyboard and full sizes are centred both ways with their own width and height
+         constants instead, because on 4:3 they are 1106 x 829 (Includes_Constants_4x3.xml).
+         Which size a dialog uses follows the matching arctic.fuse.3 dialog. -->
+    <include name="Dimension_DialogCenter">
+        <centerleft>50%</centerleft>
+        <top>100</top>
+        <bottom>100</bottom>
     </include>
 
+    <!-- dialog_keys_w 1530 = the 1190 keyboard + 20 more space before the separator + the 320 side panel with
+         the layout and close buttons and the autocomplete list (Keyboard_Standard). dialog_keys_h 880 is the
+         height of Dimension_DialogCenter. 1106 x 829 on 4:3. -->
+    <include name="Dimension_DialogKeysMenu">
+        <width>dialog_keys_w</width>
+        <height>dialog_keys_h</height>
+        <centerleft>50%</centerleft>
+        <centertop>50%</centertop>
+    </include>
+
+    <!-- 1600 x 880, as Dimension_DialogCenter; 1106 x 829 on 4:3 -->
     <include name="Dimension_DialogFullMenu">
-        <left>dialog_full_side</left>
-        <right>0</right>
-        <top>0</top>
-        <bottom>0</bottom>
+        <width>dialog_full_w</width>
+        <height>dialog_full_h</height>
+        <centerleft>50%</centerleft>
+        <centertop>50%</centertop>
     </include>
 
     <include name="Dimension_DialogHugeMenu">
-        <width>1480</width>  <!-- 1480 -->
-        <right>0</right>
-        <top>0</top>
-        <bottom>0</bottom>
+        <width>1280</width>
+        <include>Dimension_DialogCenter</include>
     </include>
 
     <include name="Dimension_DialogWideMenu">
-        <width>1000</width>  <!-- 1000 -->
-        <right>0</right>
-        <top>0</top>
-        <bottom>0</bottom>
+        <width>960</width>
+        <include>Dimension_DialogCenter</include>
     </include>
 
+    <!-- Still on the right edge: only the side keyboard panel of the search windows (Search_Panel) uses it.
+         That panel is part of the search window, not a dialog, so it stays on the right. -->
     <include name="Dimension_DialogSideMenu">
         <width>760</width>  <!-- 760 -->
         <right>0</right>
@@ -146,25 +160,34 @@
         <bottom>0</bottom>
     </include>
 
-    <include name="Dimension_DialogMiniMenu">
+    <!-- Right edge, full height. The options (hamburger) menu, Custom_1170_Dialog_HomeMenu.xml, stays on the
+         right like the options menu of arctic.fuse.3. Dialog_Options also uses it inside its host dialog, so
+         its panel hangs from the right edge of that dialog. Same box as the old Dimension_DialogMiniMenu. -->
+    <include name="Dimension_DialogSideMiniMenu">
         <width>640</width>
         <right>0</right>
         <top>0</top>
         <bottom>0</bottom>
     </include>
 
+    <include name="Dimension_DialogMiniMenu">
+        <width>640</width>
+        <include>Dimension_DialogCenter</include>
+    </include>
+
+    <!-- Popup of Dialog_Manage. Dialog_Manage places it inside a group of its host dialog's size, so these
+         offsets are from the dialog's top right corner: it hangs 20px past the right edge as before.
+         bottom 20 keeps it inside the 880 high dialog. -->
     <include name="Dimension_DialogPopUpMenu">
-        <height>920</height>
         <width>560</width>
         <right>-20</right>
         <top>60</top>
+        <bottom>20</bottom>
     </include>
 
     <include name="Dimension_DialogMainMenu">
-        <left>0</left>
-        <right>0</right>
-        <top>0</top>
-        <bottom>0</bottom>
+        <width>100%</width>
+        <include>Dimension_DialogCenter</include>
     </include>
 
     <include name="Dimension_DialogNotification">

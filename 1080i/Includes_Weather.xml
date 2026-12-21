@@ -7,11 +7,13 @@
             <include>Dialog_Dim_Overlay</include>
 
             <control type="group">
-                <include>Dimension_DialogHugeMenu</include>
-                <include>Animation_Right_Delay</include>
+                <!-- FullMenu: the size of the arctic.fuse.3 weather dialog -->
+                <include>Dimension_DialogFullMenu</include>
+                <!-- arctic.fuse.3 open/close animation for the centred dialog -->
+                <include>Animation_BounceIn_Dialog</include>
 
                 <include content="Dialog_Foreground_Side">
-                    <param name="dialog_size">Dimension_DialogHugeMenu</param>
+                    <param name="dialog_size">Dimension_DialogFullMenu</param>
                     <param name="topline">false</param>
                     <param name="subline">false</param>
                 </include>
@@ -49,6 +51,8 @@
             </control>
 
             <include content="Dialog_Manage">
+                <!-- Size of this dialog: the menu popup and button highlight are placed in it -->
+                <param name="dialog_size">Dimension_DialogFullMenu</param>
                 <param name="onback">61</param>
                 <param name="focus_id">90</param>
                 <param name="include">Items_DialogWeather</param>

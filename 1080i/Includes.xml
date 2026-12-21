@@ -31,6 +31,8 @@
     <include file="Includes_Images_Background_FakeBlur.xml" condition="!Skin.HasSetting(TMDbHelper.EnableBlur)" />
     <include file="Includes_Images.xml" />
     <include file="Includes_Dialogs.xml" />
+    <!-- Button_Dialog and its parts, from arctic.fuse.3, for the add-on info dialog -->
+    <include file="Includes_Buttons.xml" />
     <include file="Includes_Keyboard.xml" />
     <include file="Includes_ButtonMenu.xml" />
 

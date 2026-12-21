@@ -66,7 +66,8 @@
     </include>
 
     <include name="DialogCustom1162_Main">
-        <param name="dialog_size">Dimension_DialogHugeMenu</param>
+        <!-- FullMenu (1600): arctic.fuse.3 has no such dialog; its comparable large dialogs use FullMenu -->
+        <param name="dialog_size">Dimension_DialogFullMenu</param>
         <param name="include_artwork">true</param>
         <param name="include_plotbox">false</param>
         <definition>
@@ -75,16 +76,19 @@
             </include>
             <control type="group">
                 <include>$PARAM[dialog_size]</include>
-                <include>Animation_Right_Delay</include>
+                <!-- arctic.fuse.3 open/close animation for the centred dialog -->
+                <include>Animation_BounceIn_Dialog</include>
+                <!-- While the list loads the dialog moves out of the way and comes back when it has items. It
+                     moves up (posy -80), the direction Animation_BounceIn_Dialog brings it in from. -->
                 <include content="Animation_Slide_In">
                     <param name="type">Conditional</param>
                     <param name="delay">400</param>
-                    <param name="posx">320</param>
+                    <param name="posy">-80</param>
                     <param name="condition">![Container(450).IsUpdating | Integer.IsEqual(Container(450).NumItems,0)]</param>
                 </include>
                 <include content="Animation_Slide_Out">
                     <param name="type">Conditional</param>
-                    <param name="posx">320</param>
+                    <param name="posy">-80</param>
                     <param name="condition">[Container(450).IsUpdating | Integer.IsEqual(Container(450).NumItems,0)]</param>
                 </include>
                 <include content="Dialog_Foreground_Side">

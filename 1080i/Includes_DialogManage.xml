@@ -48,6 +48,9 @@
         <param name="trigger_id">9893</param>
 
         <param name="has_dim">true</param>
+        <!-- Condition under which the host dialog is moved right by dialog_preview_shift to make room for its
+             preview panel (Dialog_Preview_Def). The popup and the highlight move with it. -->
+        <param name="preview_condition">false</param>
 
         <definition>
 
@@ -74,20 +77,26 @@
                 <param name="onback">$PARAM[onback]</param>
             </include>
 
+            <!-- The host dialog is centred, so the popup and the highlighted menu button below are placed in a
+                 group of the host's size (dialog_size, the Dimension_* include of the host). Their offsets then
+                 count from the host's corner: the popup hangs from its top right corner and the highlight lands
+                 on the host's own menu button (Dialog_Manage_Head_Button). Screen offsets would only fit a
+                 dialog against the right edge of the screen. -->
+            <control type="group">
+                <include>$PARAM[dialog_size]</include>
+                <animation effect="slide" end="dialog_preview_shift" condition="$PARAM[preview_condition]">Conditional</animation>
             <control type="group">
                 <include>Dimension_DialogPopUpMenu</include>
                 <visible>[ControlGroup($PARAM[id]).HasFocus() | Control.HasFocus($PARAM[dim_id]) | Control.HasFocus($PARAM[hidden_id])]</visible>
 
+                <!-- The background shrinks to fit a short list: a list of n items needs a 280 + 80n high
+                     background (header, body margins and 80 per item), set as a height from the top so it does
+                     not depend on how high the host dialog is. The popup is 80 shorter than its host
+                     (Dimension_DialogPopUpMenu): 800 in an 880 high one, which fits six items. Seven or more
+                     fill the popup and the list scrolls. In the 829 high full dialog of 4:3 the popup is 749
+                     high: six items then scroll too, and their 760 background reaches 11 below the popup. -->
                 <control type="group">
-                    <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,7)</visible>
-                    <include content="Dialog_Foreground_Side">
-                        <param name="topline">true</param>
-                        <param name="subline">true</param>
-                    </include>
-                </control>
-                <control type="group">
-                    <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,7)</visible>
-                    <bottom>80</bottom>
+                    <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,6)</visible>
                     <include content="Dialog_Foreground_Side">
                         <param name="topline">true</param>
                         <param name="subline">true</param>
@@ -95,7 +104,7 @@
                 </control>
                 <control type="group">
                     <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,6)</visible>
-                    <bottom>160</bottom>
+                    <height>760</height>
                     <include content="Dialog_Foreground_Side">
                         <param name="topline">true</param>
                         <param name="subline">true</param>
@@ -103,7 +112,7 @@
                 </control>
                 <control type="group">
                     <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,5)</visible>
-                    <bottom>240</bottom>
+                    <height>680</height>
                     <include content="Dialog_Foreground_Side">
                         <param name="topline">true</param>
                         <param name="subline">true</param>
@@ -111,7 +120,7 @@
                 </control>
                 <control type="group">
                     <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,4)</visible>
-                    <bottom>320</bottom>
+                    <height>600</height>
                     <include content="Dialog_Foreground_Side">
                         <param name="topline">true</param>
                         <param name="subline">true</param>
@@ -119,7 +128,7 @@
                 </control>
                 <control type="group">
                     <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,3)</visible>
-                    <bottom>400</bottom>
+                    <height>520</height>
                     <include content="Dialog_Foreground_Side">
                         <param name="topline">true</param>
                         <param name="subline">true</param>
@@ -127,7 +136,7 @@
                 </control>
                 <control type="group">
                     <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,2)</visible>
-                    <bottom>480</bottom>
+                    <height>440</height>
                     <include content="Dialog_Foreground_Side">
                         <param name="topline">true</param>
                         <param name="subline">true</param>
@@ -135,7 +144,7 @@
                 </control>
                 <control type="group">
                     <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,1)</visible>
-                    <bottom>560</bottom>
+                    <height>360</height>
                     <include content="Dialog_Foreground_Side">
                         <param name="topline">true</param>
                         <param name="subline">true</param>
@@ -168,9 +177,11 @@
                     </control>
                 </control>
             </control>
+            </control> <!-- end of the host-sized group -->
 
 
-
+            <!-- The confirm box stays outside the host-sized group: Dimension_DialogManageConfirm centres it on
+                 the screen -->
             <include content="Dialog_Confirm" condition="$PARAM[confirm_exit]">
                 <param name="include_header">Dialog_Manage_Confirm_Header</param>
                 <param name="include_textbox">Dialog_Manage_Confirm_Textbox</param>
@@ -181,6 +192,12 @@
                 <param name="visible">ControlGroup(909880).HasFocus()</param>
             </include>
 
+            <!-- Highlighted copy of the host's menu button, drawn over the dims. right 60 / centertop 100 are
+                 the offsets Dialog_Head_CloseButton uses inside the host, so the group of the host's size puts
+                 the copy exactly on the button. -->
+            <control type="group">
+                <include>$PARAM[dialog_size]</include>
+                <animation effect="slide" end="dialog_preview_shift" condition="$PARAM[preview_condition]">Conditional</animation>
             <control type="group">
                 <visible>[ControlGroup($PARAM[id]).HasFocus() | Control.HasFocus($PARAM[dim_id]) | Control.HasFocus($PARAM[hidden_id]) | ControlGroup(909880).HasFocus()]</visible>
                 <include content="Animation_Fade_In">
@@ -203,6 +220,7 @@
                     </control>
                 </control>
             </control>
+            </control> <!-- end of the host-sized group -->
 
         </definition>
     </include>

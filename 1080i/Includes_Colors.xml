@@ -6,9 +6,12 @@
         <selectedcolor>$VAR[ColorSelected]</selectedcolor>
     </include>
 
+    <!-- Outline, separators, entry boxes, button backgrounds and tracks of dialogs. 20%, or 30% with borders or
+         dark panels on: strong enough that the edge of a centred dialog and its lines stand out from the
+         background. -->
     <variable name="Color_DialogBorder">
-        <value condition="!Skin.HasSetting(Glass.EnableBorders) + !Skin.HasSetting(Glass.DarkPanels)">dialog_fg_06</value>
-        <value>dialog_fg_12</value>
+        <value condition="!Skin.HasSetting(Glass.EnableBorders) + !Skin.HasSetting(Glass.DarkPanels)">dialog_fg_20</value>
+        <value>dialog_fg_30</value>
     </variable>
 
     <!-- ColorPicker -->

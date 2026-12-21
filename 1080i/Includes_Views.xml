@@ -23,7 +23,9 @@
                 <param name="include_movement">Items_Null</param>
                 <param name="include_buttons">Items_Null</param>
                 <param name="include_buttons_condition">false</param>
-                <param name="dialog_size">Dimension_DialogHugeMenu</param>
+                <!-- FullMenu: the size of the arctic.fuse.3 plot dialog; Custom_1113_Dialog_Plot.xml places
+                     its close button in a group of the same size -->
+                <param name="dialog_size">Dimension_DialogFullMenu</param>
             </include>
         </definition>
     </include>

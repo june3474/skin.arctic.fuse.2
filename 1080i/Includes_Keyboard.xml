@@ -1,19 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
 
+    <!-- Key of the keyboard dialog: Object_Keyboard_Button with the width of keyboard_key_w, 48 on 4:3
+         (Includes_Constants_4x3.xml), without changing the search letters that also use Object_Keyboard_Button.
+         A key's own width (space bar) comes first in the control and wins. The key fills the height of its
+         row (keyboard_key_h). -->
+    <include name="Keyboard_Key">
+        <param name="control">button</param>
+        <definition>
+            <include content="Object_Keyboard_Button">
+                <param name="id">$PARAM[id]</param>
+                <param name="control">$PARAM[control]</param>
+                <nested />
+                <width>keyboard_key_w</width>
+            </include>
+        </definition>
+    </include>
+
+    <!-- Rows are keyboard_key_h high: 80, 70 on 4:3 -->
     <include name="Keyboard_Row_Grouplist">
         <control type="grouplist" id="$PARAM[id]">
             <orientation>horizontal</orientation>
             <itemgap>keyboard_pad</itemgap>
-            <height>80</height>
-            <onright>9898</onright>
+            <height>keyboard_key_h</height>
+            <!-- Right goes to the autocomplete list in the side panel while it has items, otherwise to the
+                 layout and close buttons above it (9000), as in arctic.fuse.3 -->
+            <onright condition="!Integer.IsEqual(Container(3).NumItems,0)">3</onright>
+            <onright condition="Integer.IsEqual(Container(3).NumItems,0)">9000</onright>
             <nested />
         </control>
     </include>
 
     <include name="Keyboard_Row_Group">
         <control type="group">
-            <height>80</height>
+            <height>keyboard_key_h</height>
             <nested />
         </control>
     </include>
@@ -27,149 +47,151 @@
         </include>
     </include>
 
+    <!-- Up from the number row goes to the text entry (312) as in arctic.fuse.3: the autocomplete list is
+         in the side panel of Keyboard_Standard, not between them -->
     <include name="Keyboard_Row_Buttons_123456">
-        <include content="Object_Keyboard_Button" description="Digits">
+        <include content="Keyboard_Key" description="Digits">
             <param name="id">100</param>
             <include>Texture_KeyboardButton</include>
-            <onup>3</onup>
+            <onup>312</onup>
             <ondown>120</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Digits">
+        <include content="Keyboard_Key" description="Digits">
             <param name="id">101</param>
             <include>Texture_KeyboardButton</include>
-            <onup>3</onup>
+            <onup>312</onup>
             <ondown>121</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Digits">
+        <include content="Keyboard_Key" description="Digits">
             <param name="id">102</param>
             <include>Texture_KeyboardButton</include>
-            <onup>3</onup>
+            <onup>312</onup>
             <ondown>122</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Digits">
+        <include content="Keyboard_Key" description="Digits">
             <param name="id">103</param>
             <include>Texture_KeyboardButton</include>
-            <onup>3</onup>
+            <onup>312</onup>
             <ondown>123</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Digits">
+        <include content="Keyboard_Key" description="Digits">
             <param name="id">104</param>
             <include>Texture_KeyboardButton</include>
-            <onup>3</onup>
+            <onup>312</onup>
             <ondown>124</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Digits">
+        <include content="Keyboard_Key" description="Digits">
             <param name="id">105</param>
             <include>Texture_KeyboardButton</include>
-            <onup>3</onup>
+            <onup>312</onup>
             <ondown>125</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Digits">
+        <include content="Keyboard_Key" description="Digits">
             <param name="id">106</param>
             <include>Texture_KeyboardButton</include>
-            <onup>3</onup>
+            <onup>312</onup>
             <ondown>126</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Digits">
+        <include content="Keyboard_Key" description="Digits">
             <param name="id">107</param>
             <include>Texture_KeyboardButton</include>
-            <onup>3</onup>
+            <onup>312</onup>
             <ondown>127</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Digits">
+        <include content="Keyboard_Key" description="Digits">
             <param name="id">108</param>
             <include>Texture_KeyboardButton</include>
-            <onup>3</onup>
+            <onup>312</onup>
             <ondown>128</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Digits">
+        <include content="Keyboard_Key" description="Digits">
             <param name="id">109</param>
             <include>Texture_KeyboardButton</include>
-            <onup>3</onup>
+            <onup>312</onup>
             <ondown>129</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Digits">
+        <include content="Keyboard_Key" description="Digits">
             <param name="id">110</param>
             <include>Texture_KeyboardButton</include>
-            <onup>3</onup>
+            <onup>312</onup>
             <ondown>130</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Digits">
+        <include content="Keyboard_Key" description="Digits">
             <param name="id">111</param>
             <include>Texture_KeyboardButton</include>
-            <onup>3</onup>
+            <onup>312</onup>
             <ondown>131</ondown>
         </include>
     </include>
 
     <include name="Keyboard_Row_Buttons_QWERTY">
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">120</param>
             <include>Texture_KeyboardButton</include>
             <onup>100</onup>
             <ondown>140</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">121</param>
             <include>Texture_KeyboardButton</include>
             <onup>101</onup>
             <ondown>141</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">122</param>
             <include>Texture_KeyboardButton</include>
             <onup>102</onup>
             <ondown>142</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">123</param>
             <include>Texture_KeyboardButton</include>
             <onup>103</onup>
             <ondown>143</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">124</param>
             <include>Texture_KeyboardButton</include>
             <onup>104</onup>
             <ondown>144</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">125</param>
             <include>Texture_KeyboardButton</include>
             <onup>105</onup>
             <ondown>145</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">126</param>
             <include>Texture_KeyboardButton</include>
             <onup>106</onup>
             <ondown>146</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">127</param>
             <include>Texture_KeyboardButton</include>
             <onup>107</onup>
             <ondown>147</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">128</param>
             <include>Texture_KeyboardButton</include>
             <onup>108</onup>
             <ondown>148</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">129</param>
             <include>Texture_KeyboardButton</include>
             <onup>109</onup>
             <ondown>149</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">130</param>
             <include>Texture_KeyboardButton</include>
             <onup>110</onup>
             <ondown>150</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">131</param>
             <include>Texture_KeyboardButton</include>
             <onup>111</onup>
@@ -178,73 +200,73 @@
     </include>
 
     <include name="Keyboard_Row_Buttons_ASDFGH">
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">140</param>
             <include>Texture_KeyboardButton</include>
             <onup>120</onup>
             <ondown>160</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">141</param>
             <include>Texture_KeyboardButton</include>
             <onup>121</onup>
             <ondown>161</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">142</param>
             <include>Texture_KeyboardButton</include>
             <onup>122</onup>
             <ondown>162</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">143</param>
             <include>Texture_KeyboardButton</include>
             <onup>123</onup>
             <ondown>163</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">144</param>
             <include>Texture_KeyboardButton</include>
             <onup>124</onup>
             <ondown>164</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">145</param>
             <include>Texture_KeyboardButton</include>
             <onup>125</onup>
             <ondown>165</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">146</param>
             <include>Texture_KeyboardButton</include>
             <onup>126</onup>
             <ondown>166</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">147</param>
             <include>Texture_KeyboardButton</include>
             <onup>127</onup>
             <ondown>167</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">148</param>
             <include>Texture_KeyboardButton</include>
             <onup>128</onup>
             <ondown>168</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">149</param>
             <include>Texture_KeyboardButton</include>
             <onup>129</onup>
             <ondown>169</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">150</param>
             <include>Texture_KeyboardButton</include>
             <onup>130</onup>
             <ondown>170</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">151</param>
             <include>Texture_KeyboardButton</include>
             <onup>131</onup>
@@ -253,73 +275,73 @@
     </include>
 
     <include name="Keyboard_Row_Buttons_ZXCVBN">
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">160</param>
             <include>Texture_KeyboardButton</include>
             <onup>140</onup>
             <ondown>300</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">161</param>
             <include>Texture_KeyboardButton</include>
             <onup>141</onup>
             <ondown>301</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">162</param>
             <include>Texture_KeyboardButton</include>
             <onup>142</onup>
             <ondown>302</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">163</param>
             <include>Texture_KeyboardButton</include>
             <onup>143</onup>
             <ondown>303</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">164</param>
             <include>Texture_KeyboardButton</include>
             <onup>144</onup>
             <ondown>304</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">165</param>
             <include>Texture_KeyboardButton</include>
             <onup>145</onup>
             <ondown>307</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">166</param>
             <include>Texture_KeyboardButton</include>
             <onup>146</onup>
             <ondown>32</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">167</param>
             <include>Texture_KeyboardButton</include>
             <onup>147</onup>
             <ondown>32</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">168</param>
             <include>Texture_KeyboardButton</include>
             <onup>148</onup>
             <ondown>32</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">169</param>
             <include>Texture_KeyboardButton</include>
             <onup>149</onup>
             <ondown>8</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">170</param>
             <include>Texture_KeyboardButton</include>
             <onup>150</onup>
             <ondown>305</ondown>
         </include>
-        <include content="Object_Keyboard_Button" description="Letters">
+        <include content="Keyboard_Key" description="Letters">
             <param name="id">171</param>
             <include>Texture_KeyboardButton</include>
             <onup>151</onup>
@@ -327,22 +349,24 @@
         </include>
     </include>
 
+    <!-- Shift, caps and symbols place their icon and indicator with keyboard_radio_* (Includes_Constants.xml),
+         as the key is narrower and shorter on 4:3 -->
     <include name="Keyboard_Row_Buttons_SYMBOL">
-        <include content="Object_Keyboard_Button" description="Done">
+        <include content="Keyboard_Key" description="Done">
             <param name="id">300</param>
             <include>Texture_KeyboardButton</include>
             <font>font_midi_iconic</font>
             <label>&#xF058;</label>
             <onup>160</onup>
         </include>
-        <include content="Object_Keyboard_Button" description="Cancel">
+        <include content="Keyboard_Key" description="Cancel">
             <param name="id">301</param>
             <include>Texture_KeyboardButton</include>
             <font>font_midi_iconic</font>
             <label>&#xf05c;</label>
             <onup>161</onup>
         </include>
-        <include content="Object_Keyboard_Button" description="Shift">
+        <include content="Keyboard_Key" description="Shift">
             <param name="id">302</param>
             <param name="control">radiobutton</param>
             <include>Texture_KeyboardButton</include>
@@ -350,13 +374,13 @@
             <label>&#xf01b;</label>
             <radiowidth>16</radiowidth>
             <radioheight>16</radioheight>
-            <radioposx>32</radioposx>
-            <radioposy>52</radioposy>
+            <radioposx>keyboard_radio_x</radioposx>
+            <radioposy>keyboard_radio_y</radioposy>
             <aligny>top</aligny>
-            <textoffsety>16</textoffsety>
+            <textoffsety>keyboard_radio_texty</textoffsety>
             <onup>162</onup>
         </include>
-        <include content="Object_Keyboard_Button" description="Caps">
+        <include content="Keyboard_Key" description="Caps">
             <param name="id">303</param>
             <param name="control">radiobutton</param>
             <include>Texture_KeyboardButton</include>
@@ -364,13 +388,13 @@
             <label>&#xf13e;</label>
             <radiowidth>16</radiowidth>
             <radioheight>16</radioheight>
-            <radioposx>32</radioposx>
-            <radioposy>52</radioposy>
+            <radioposx>keyboard_radio_x</radioposx>
+            <radioposy>keyboard_radio_y</radioposy>
             <aligny>top</aligny>
-            <textoffsety>16</textoffsety>
+            <textoffsety>keyboard_radio_texty</textoffsety>
             <onup>163</onup>
         </include>
-        <include content="Object_Keyboard_Button" description="Symbols">
+        <include content="Keyboard_Key" description="Symbols">
             <param name="id">304</param>
             <param name="control">radiobutton</param>
             <include>Texture_KeyboardButton</include>
@@ -378,14 +402,14 @@
             <label>&#xf1ab;</label>
             <radiowidth>16</radiowidth>
             <radioheight>16</radioheight>
-            <radioposx>32</radioposx>
-            <radioposy>52</radioposy>
+            <radioposx>keyboard_radio_x</radioposx>
+            <radioposy>keyboard_radio_y</radioposy>
             <aligny>top</aligny>
-            <textoffsety>20</textoffsety>
+            <textoffsety>keyboard_radio_texty_symbols</textoffsety>
             <onup>164</onup>
         </include>
 
-        <include content="Object_Keyboard_Button" description="IP Address">
+        <include content="Keyboard_Key" description="IP Address">
             <param name="id">307</param>
             <include>Texture_KeyboardButton</include>
             <font>font_midi_iconic</font>
@@ -393,27 +417,27 @@
             <onup>165</onup>
         </include>
 
-        <include content="Object_Keyboard_Button" description="Space">
+        <include content="Keyboard_Key" description="Space">
             <param name="id">32</param>
             <label>20182</label>
             <width>keyboard_spacebar_w</width>
             <onup>167</onup>
         </include>
-        <include content="Object_Keyboard_Button" description="Backspace">
+        <include content="Keyboard_Key" description="Backspace">
             <param name="id">8</param>
             <include>Texture_KeyboardButton</include>
             <font>font_midi_iconic</font>
             <label>&#xF55A;</label>
             <onup>169</onup>
         </include>
-        <include content="Object_Keyboard_Button" description="Left">
+        <include content="Keyboard_Key" description="Left">
             <param name="id">305</param>
             <include>Texture_KeyboardButton</include>
             <font>font_midi_iconic</font>
             <label>&#xf0a8;</label>
             <onup>170</onup>
         </include>
-        <include content="Object_Keyboard_Button" description="Right">
+        <include content="Keyboard_Key" description="Right">
             <param name="id">306</param>
             <include>Texture_KeyboardButton</include>
             <font>font_midi_iconic</font>
@@ -426,29 +450,99 @@
         <include>Dialog_Dim_Overlay</include>
         <control type="group">
             <include>Dimension_DialogKeysMenu</include>
-            <include>Animation_Right_Delay</include>
+            <!-- arctic.fuse.3 open/close animation for the centred dialog -->
+            <include>Animation_BounceIn_Dialog</include>
 
+            <!-- lines_right = the side panel width ends the header and footer lines 40px before its
+                 separator (see Right below) -->
             <include content="Dialog_Foreground_Side">
                 <param name="dialog_size">Dimension_DialogKeysMenu</param>
-                <param name="lines_right">0</param>
+                <param name="lines_right">keyboard_panel_w</param>
                 <param name="topline">true</param>
                 <param name="subline">true</param>
             </include>
 
+            <!-- Right: side panel with the layout and close buttons and, under them, the autocomplete list,
+                 as in the add-on info dialog and the arctic.fuse.3 keyboard. The buttons sit here instead of
+                 in a Dialog_Manage popup, so the keyboard has no menu button.
+                 The panel is keyboard_panel_w wide (320, 280 on 4:3) against the visible right edge of the
+                 dialog (right 40), over its visible height (top and bottom 40: 800 high, 749 on 4:3). Its
+                 content spans the middle 80% of that height, 10% free above and below: y 120 to 760 of the
+                 880 high dialog.
+                 Separator on its left edge, 40px right of where the keys end (see the header and content group
+                 below), as the text of the add-on info dialog is 40px from its separator. Buttons and list are
+                 keyboard_panel_item_w wide (280, 240 on 4:3), 20px from the separator and from the dialog's
+                 edge, as the add-on info buttons are. -->
             <control type="group">
+                <right>40</right>
+                <width>keyboard_panel_w</width>
+                <top>40</top>
+                <bottom>40</bottom>
+                <control type="group">
+                    <top>10%</top>
+                    <bottom>10%</bottom>
+                    <control type="image">
+                        <width>1</width>
+                        <texture colordiffuse="$VAR[Color_DialogBorder]">common/white.png</texture>
+                    </control>
+                    <!-- Layout (309) and close buttons: 2 x 80 + 20 gap. itemgap 20 is what Button_Dialog
+                         needs to lay its icon over the button. -->
+                    <control type="grouplist" id="9000">
+                        <left>20</left>
+                        <right>20</right>
+                        <height>180</height>
+                        <onleft>8000</onleft>
+                        <ondown>3</ondown>
+                        <itemgap>20</itemgap>
+                        <orientation>vertical</orientation>
+                        <include>Items_DialogKeyboard</include>
+                    </control>
+                    <!-- 40 under the buttons, down to the end of the separator -->
+                    <include content="List_DialogSelect">
+                        <param name="id">3</param>
+                        <param name="textcolor">dialog_fg</param>
+                        <param name="control">list</param>
+                        <param name="item_w">keyboard_panel_item_w</param>
+                        <param name="itemlayout_w">keyboard_panel_item_w</param>
+                        <param name="itemlayout_include">Layout_DialogSimple</param>
+                        <param name="orientation">vertical</param>
+                        <content>plugin://plugin.program.autocompletion?info=autocomplete&amp;&amp;id=$INFO[Control.GetLabel(312).index(1)]</content>
+                        <!-- Hidden while the Chinese input labels (313, 314) are shown: Kodi is then picking
+                             characters, and the autocomplete list has nothing to complete -->
+                        <visible>!Control.IsVisible(313)</visible>
+                        <visible>!Control.IsVisible(314)</visible>
+                        <top>220</top>
+                        <bottom>0</bottom>
+                        <left>20</left>
+                        <right>20</right>
+                        <!-- Left back to the keys; up to the buttons above the list -->
+                        <onleft>8000</onleft>
+                        <onup>9000</onup>
+                    </include>
+                </control>
+            </control>
+
+            <!-- Header and content, left of the side panel: right keyboard_panel_w -->
+            <control type="group">
+                <right>keyboard_panel_w</right>
                 <!-- Header -->
+                <!-- right 80 ends the heading where the header line ends, 40px before the separator -->
                 <include content="Dialog_Head">
                     <param name="id">311</param>
+                    <param name="right">80</param>
                 </include>
-                <include>Dialog_Manage_Head_Button</include>
 
                 <!-- Content -->
                 <control type="group">
                     <include>Dimension_Dialog_Body</include>
 
+                    <!-- The separator is 40 left of where this header and content group ends (the panel sits
+                         right 40). Dimension_Dialog_Body's right 40 + right 40 here end the keys 80 left of the
+                         group's end, so 40 before the separator. The entry and the keys are keyboard_edit_w wide:
+                         x 60 to 1130 of the 1530 wide dialog, 60 to 746 of the 1106 wide one on 4:3. -->
                     <control type="group">
                         <left>20</left>
-                        <right>20</right>
+                        <right>40</right>
                         <bottom>20</bottom>
                         <top>20</top>
 
@@ -472,68 +566,38 @@
                                 <align>center</align>
                                 <textoffsetx>40</textoffsetx>
                                 <width>keyboard_edit_w</width>
-                                <ondown>3</ondown>
-                                <onright>9898</onright>
+                                <!-- Down goes straight to the keys; the autocomplete list is in the side
+                                     panel -->
+                                <ondown>8001</ondown>
+                                <!-- Right to the layout and close buttons of the side panel -->
+                                <onright>9000</onright>
                                 <font>font_midi</font>
                             </control>
-                        </control>
 
-                        <!-- <control type="image">
-                            <top>100</top>
-                            <height>1</height>
-                            <texture colordiffuse="$VAR[Color_DialogBorder]">common/white.png</texture>
-                        </control> -->
-
-                        <!-- Autocomplete -->
-                        <control type="group">
-                            <height>240</height>
-                            <top>100</top>
-                            <include content="List_DialogSelect">
-                                <param name="id">3</param>
-                                <param name="textcolor">dialog_fg</param>
-                                <param name="control">panel</param>
-                                <param name="item_w">356.66</param>
-                                <param name="itemlayout_w">356.66</param>
-                                <param name="itemlayout_include">Layout_DialogSimple</param>
-                                <param name="orientation">horizontal</param>
-                                <content>plugin://plugin.program.autocompletion?info=autocomplete&amp;&amp;id=$INFO[Control.GetLabel(312).index(1)]</content>
-                                <visible>!Control.IsViible(313)</visible>
-                                <visible>!Control.IsViible(314)</visible>
-                                <onup>312</onup>
-                                <ondown>8001</ondown>
+                            <!-- Chinese input labels, placed over the edges of the entry as in arctic.fuse.3. The 880
+                                 high dialog leaves no room for a separate area between the entry and the keys, so
+                                 the keys start right under the entry. The choices fill the 80px gap between them. -->
+                            <include content="Object_Control" description="Text Entry (Chinese)">
+                                <param name="id">313</param>
+                                <param name="control">label</param>
+                                <width>100%</width>
+                                <align>center</align>
+                                <height>40</height>
+                                <font>font_midi</font>
+                                <textcolor>dialog_fg_90</textcolor>
+                                <centertop>-20</centertop>
                             </include>
-
-                            <control type="group">
-                                <height>120</height>
-                                <centertop>50%</centertop>
-                                <include content="Object_Control" description="Text Entry (Chinese)">
-                                    <param name="id">313</param>
-                                    <param name="control">label</param>
-                                    <width>100%</width>
-                                    <align>center</align>
-                                    <height>40</height>
-                                    <font>font_head_bold</font>
-                                    <textcolor>dialog_fg_90</textcolor>
-                                </include>
-                                <include content="Object_Control" description="Text Choices (Chinese)">
-                                    <param name="id">314</param>
-                                    <param name="control">label</param>
-                                    <width>100%</width>
-                                    <align>center</align>
-                                    <height>80</height>
-                                    <font>font_midi</font>
-                                    <textcolor>dialog_fg_90</textcolor>
-                                    <bottom>0</bottom>
-                                </include>
-                            </control>
+                            <include content="Object_Control" description="Text Choices (Chinese)">
+                                <param name="id">314</param>
+                                <param name="control">label</param>
+                                <width>100%</width>
+                                <align>center</align>
+                                <height>80</height>
+                                <font>font_midi</font>
+                                <textcolor>dialog_fg_90</textcolor>
+                                <centerbottom>-40</centerbottom>
+                            </include>
                         </control>
-
-                        <!-- <control type="image">
-                            <bottom>460</bottom>
-                            <height>1</height>
-                            <texture colordiffuse="$VAR[Color_DialogBorder]">common/white.png</texture>
-                        </control> -->
-
 
                         <!-- Keys -->
                         <control type="grouplist" id="8000">
@@ -565,10 +629,6 @@
                 </control>
             </control>
         </control>
-        <include content="Dialog_Manage">
-            <param name="onback">8000</param>
-            <param name="include">Items_DialogKeyboard</param>
-        </include>
     </include>
 
     <include name="Keyboard_Numeric_Row_Grouplist">
@@ -691,7 +751,8 @@
     <include name="Keyboard_Numeric">
         <include>Dialog_Dim_Overlay</include>
         <control type="group">
-            <include>Animation_Right_Delay</include>
+            <!-- arctic.fuse.3 open/close animation for the centred dialog -->
+            <include>Animation_BounceIn_Dialog</include>
             <control type="group">
                 <include>Dimension_DialogMiniMenu</include>
                 <include content="Dialog_Foreground_Side">
@@ -712,8 +773,11 @@
                             <right>20</right>
                             <bottom>20</bottom>
                             <top>20</top>
+                            <!-- Number display, 80 high as in the arctic.fuse.3 numeric dialog. The centred mini
+                                 dialog is 880 high, which leaves 600 here: 80 display + 40 gap + 480 for the five
+                                 rows of keys (5 x 80 + 4 x 20). A 280 high display would need the full screen height. -->
                             <control type="group">
-                                <height>280</height>
+                                <height>80</height>
                                 <control type="image">
                                     <texture colordiffuse="$VAR[Color_DialogBorder]" border="40">common/menu.png</texture>
                                 </control>
@@ -722,7 +786,8 @@
                                     <textoffset>40</textoffset>
                                     <width>100%</width>
                                     <disabledcolor>dialog_bg_30</disabledcolor>
-                                    <font>font_head</font>
+                                    <!-- font_midi as in arctic.fuse.3: font_head is too large for the 80 high display -->
+                                    <font>font_midi</font>
                                 </control>
                                 <control type="image">
                                     <height>1</height>
@@ -732,8 +797,9 @@
                                     <texture colordiffuse="$VAR[Color_DialogBorder]">common/white.png</texture>
                                 </control>
                             </control>
+                            <!-- Keys start under the 80 high display -->
                             <control type="group">
-                                <top>280</top>
+                                <top>80</top>
                                 <control type="grouplist">
                                     <top>40</top>
                                     <orientation>vertical</orientation>

@@ -4,11 +4,19 @@
     <include name="DialogSelect_Viewtypes">
         <include>Dialog_Dim_Overlay</include>
         <control type="group">
-            <include>Dimension_DialogSideMenu</include>
-            <include>Animation_Right_Delay</include>
+            <!-- Centred MiniMenu (640): the list of views is narrow, and the 1040 wide preview beside it has to
+                 fit on the screen as well (arctic.fuse.3 shows the preview inside a 1600 wide dialog instead) -->
+            <include>Dimension_DialogMiniMenu</include>
+            <!-- arctic.fuse.3 open/close animation for the centred dialog -->
+            <include>Animation_BounceIn_Dialog</include>
+            <!-- The preview on the left is always shown, so the dialog always moves right by half the preview
+                 width plus the 40px gap, centring the two together: (1040 + 40) / 2 = 540, or (800 + 40) / 2 = 420
+                 on the narrow screens that get the smaller preview -->
+            <animation effect="slide" end="540" condition="![String.IsEqual(Skin.AspectRatio,4:3) | String.IsEqual(Skin.AspectRatio,3:2) | String.IsEqual(Skin.AspectRatio,16:10)]">Conditional</animation>
+            <animation effect="slide" end="420" condition="[String.IsEqual(Skin.AspectRatio,4:3) | String.IsEqual(Skin.AspectRatio,3:2) | String.IsEqual(Skin.AspectRatio,16:10)]">Conditional</animation>
 
             <include content="Dialog_Foreground_Side">
-                <param name="dialog_size">Dimension_DialogSideMenu</param>
+                <param name="dialog_size">Dimension_DialogMiniMenu</param>
                 <param name="lines_right">0</param>
                 <param name="topline">true</param>
                 <param name="subline">true</param>
@@ -50,14 +58,22 @@
 
         </control>
 
+        <!-- Preview, in a group of the dialog's size so right 640 (the dialog's width) puts it against the
+             dialog's left edge; it moves and animates with the dialog -->
         <control type="group">
-            <include>Animation_Right_Delay</include>
+            <include>Dimension_DialogMiniMenu</include>
+            <include>Animation_BounceIn_Dialog</include>
+            <!-- The preview on the left is always shown, so the dialog always moves right by half the preview
+                 width plus the 40px gap, centring the two together: (1040 + 40) / 2 = 540, or (800 + 40) / 2 = 420
+                 on the narrow screens that get the smaller preview -->
+            <animation effect="slide" end="540" condition="![String.IsEqual(Skin.AspectRatio,4:3) | String.IsEqual(Skin.AspectRatio,3:2) | String.IsEqual(Skin.AspectRatio,16:10)]">Conditional</animation>
+            <animation effect="slide" end="420" condition="[String.IsEqual(Skin.AspectRatio,4:3) | String.IsEqual(Skin.AspectRatio,3:2) | String.IsEqual(Skin.AspectRatio,16:10)]">Conditional</animation>
             <control type="group">
                 <include content="Dialog_Preview_Def" condition="![String.IsEqual(Skin.AspectRatio,4:3) | String.IsEqual(Skin.AspectRatio,3:2) | String.IsEqual(Skin.AspectRatio,16:10)]">
                     <param name="icon">$INFO[Container(3).ListItem.Icon]</param>
                     <param name="height">620</param>
                     <param name="width">1040</param>
-                    <param name="right">760</param>
+                    <param name="right">640</param>
                     <param name="diffuse">diffuse/landscape_w1140_h680.png</param>
                 </include>
 
@@ -65,7 +81,7 @@
                     <param name="icon">$INFO[Container(3).ListItem.Icon]</param>
                     <param name="height">485</param>
                     <param name="width">800</param>
-                    <param name="right">760</param>
+                    <param name="right">640</param>
                     <param name="diffuse">diffuse/landscape_w720_h405.png</param>
                 </include>
 
@@ -100,16 +116,22 @@
     <include name="DialogSelect_Standard">
         <include>Dialog_Dim_Overlay</include>
 
+        <!-- Preview panels, placed in a group of the dialog's size so they sit against its left edge
+             (Dialog_Preview_Def). They stay put rather than following the focused item down: at top 160 the 680 high
+             panel already reaches the bottom of the 880 high centred dialog. -->
         <control type="group">
+            <include>Dimension_DialogWideMenu</include>
             <visible>!Skin.HasSetting(Dialog.DisableArtworkPreview)</visible>
-            <include>Animation_Right_Delay</include>
+            <!-- arctic.fuse.3 open/close animation, the same as the dialog's -->
+            <include>Animation_BounceIn_Dialog</include>
+            <!-- Moves with the dialog while a preview is shown (see the dialog group below) -->
+            <animation effect="slide" end="dialog_preview_shift" condition="$EXP[Exp_DialogSelect_HasPreview]">Conditional</animation>
             <control type="group">
                 <include content="Dialog_Preview_Def">
                     <param name="icon">$INFO[Container(6).ListItem.Icon]</param>
                 </include>
                 <visible>Control.IsVisible(6)</visible>
                 <visible>String.IsEqual(Control.GetLabel(1),$LOCALIZE[13511]) | String.IsEqual(Control.GetLabel(1),$LOCALIZE[20437])</visible>
-                <animation effect="slide" end="0,200" condition="Container(6).Position(4) | Container(6).Position(5) | Container(6).Position(6) | Container(6).Position(7)">Conditional</animation>
             </control>
             <control type="group">
                 <include content="Dialog_Preview_Def">
@@ -117,13 +139,16 @@
                 </include>
                 <visible>Control.IsVisible(3)</visible>
                 <visible>String.IsEqual(Control.GetLabel(1),$LOCALIZE[736])</visible>
-                <animation effect="slide" end="0,200" condition="Container(3).Position(4) | Container(3).Position(5) | Container(3).Position(6) | Container(3).Position(7)">Conditional</animation>
             </control>
         </control>
 
 
         <control type="group">
-            <include>Animation_Right_Delay</include>
+            <!-- arctic.fuse.3 open/close animation for the centred dialog -->
+            <include>Animation_BounceIn_Dialog</include>
+            <!-- While a preview is shown on the left, move right by half its width (plus the gap) so the
+                 preview and the dialog are centred together -->
+            <animation effect="slide" end="dialog_preview_shift" condition="$EXP[Exp_DialogSelect_HasPreview]">Conditional</animation>
             <control type="group">
                 <include>Dimension_DialogWideMenu</include>
 
@@ -228,6 +253,10 @@
         </include>
 
         <include content="Dialog_Manage">
+            <!-- Size of this dialog and the condition that moves it for its preview: the menu popup and button
+                 highlight follow the dialog -->
+            <param name="dialog_size">Dimension_DialogWideMenu</param>
+            <param name="preview_condition">$EXP[Exp_DialogSelect_HasPreview]</param>
             <param name="onback">64</param>
             <param name="focus_id">9003</param>
             <param name="include">Items_DialogSelect_Standard</param>
