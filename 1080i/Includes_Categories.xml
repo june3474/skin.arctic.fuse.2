@@ -86,6 +86,121 @@
         </control>
     </include>
 
+    <!-- Tab style of the combined views' grouping selector (View_Combined_List_Horz): the font one size
+         smaller than Categories_Selector_Fake_Button (font_mini_bold, 26 instead of font_main_bold, 30), and
+         the current item is a button in both states. Focused: the skin's highlight colour with ColorSelected
+         text, as Categories_Selector_Fake_Button. Not focused: a dark grey main_back button (the colour of the
+         unfocused options button on Home) with white text. Other items are plain text. The buttons are 60
+         high with corners of 12px radius: widget_text.png (a 12px radius box) with border 12.
+         Texture_Highlight_Button_FakeFocus_V is not used, its pill has 40px corners.
+         Width max 300 = 260 for the label + 2 x 20 text offset, so each button stays under its label. -->
+    <include name="Categories_Selector_Fake_Button_Tabs">
+        <control type="button">
+            <width max="300">auto</width>
+            <height>60</height>
+            <centertop>50%</centertop>
+            <aligny>center</aligny>
+            <texturenofocus />
+            <texturefocus />
+            <font>font_mini_bold</font>
+            <textcolor>00ffffff</textcolor>
+            <focusedcolor>00ffffff</focusedcolor>
+            <selectedcolor>00ffffff</selectedcolor>
+            <label>$INFO[Container($PARAM[id]).ListItemNoWrap($PARAM[pos]).Label]</label>
+            <textoffsetx>20</textoffsetx>
+            <onclick>SetFocus($PARAM[id],$PARAM[pos])</onclick>
+            <onclick>Action(Select)</onclick>
+            <hitrect x="0" y="0" w="0" h="0" />
+            <visible>!Integer.IsEqual(Container($PARAM[id]).ListItem.CurrentItem,Container($PARAM[id]).ListItemNoWrap($PARAM[pos]).CurrentItem)</visible>
+            <visible>!String.IsEmpty(Container($PARAM[id]).ListItemNoWrap($PARAM[pos]).CurrentItem)</visible>
+            <visible>$PARAM[visible]</visible>
+        </control>
+        <control type="button">
+            <width max="300">auto</width>
+            <height>60</height>
+            <centertop>50%</centertop>
+            <aligny>center</aligny>
+            <texturefocus colordiffuse="$VAR[ColorHighlight]" border="12">common/widget_text.png</texturefocus>
+            <texturenofocus colordiffuse="$VAR[ColorHighlight]" border="12">common/widget_text.png</texturenofocus>
+            <font>font_mini_bold</font>
+            <textcolor>00ffffff</textcolor>
+            <focusedcolor>00ffffff</focusedcolor>
+            <selectedcolor>00ffffff</selectedcolor>
+            <label>$INFO[Container($PARAM[id]).ListItemNoWrap($PARAM[pos]).Label]</label>
+            <textoffsetx>20</textoffsetx>
+            <onclick>SetFocus($PARAM[id],$PARAM[pos])</onclick>
+            <onclick>Action(Select)</onclick>
+            <hitrect x="0" y="0" w="0" h="0" />
+            <visible>Integer.IsEqual(Container($PARAM[id]).ListItem.CurrentItem,Container($PARAM[id]).ListItemNoWrap($PARAM[pos]).CurrentItem) + Control.HasFocus($PARAM[id])</visible>
+            <visible>!String.IsEmpty(Container($PARAM[id]).ListItemNoWrap($PARAM[pos]).CurrentItem)</visible>
+            <visible>$PARAM[visible]</visible>
+        </control>
+        <control type="button">
+            <width max="300">auto</width>
+            <height>60</height>
+            <centertop>50%</centertop>
+            <aligny>center</aligny>
+            <texturefocus colordiffuse="main_back" border="12">common/widget_text.png</texturefocus>
+            <texturenofocus colordiffuse="main_back" border="12">common/widget_text.png</texturenofocus>
+            <font>font_mini_bold</font>
+            <textcolor>00ffffff</textcolor>
+            <focusedcolor>00ffffff</focusedcolor>
+            <selectedcolor>00ffffff</selectedcolor>
+            <label>$INFO[Container($PARAM[id]).ListItemNoWrap($PARAM[pos]).Label]</label>
+            <textoffsetx>20</textoffsetx>
+            <onclick>SetFocus($PARAM[id],$PARAM[pos])</onclick>
+            <onclick>Action(Select)</onclick>
+            <hitrect x="0" y="0" w="0" h="0" />
+            <visible>Integer.IsEqual(Container($PARAM[id]).ListItem.CurrentItem,Container($PARAM[id]).ListItemNoWrap($PARAM[pos]).CurrentItem) + !Control.HasFocus($PARAM[id])</visible>
+            <visible>!String.IsEmpty(Container($PARAM[id]).ListItemNoWrap($PARAM[pos]).CurrentItem)</visible>
+            <visible>$PARAM[visible]</visible>
+        </control>
+    </include>
+
+    <!-- Text over Categories_Selector_Fake_Button_Tabs, in the same three states: grey for other items,
+         ColorSelected on the focus highlight, white on the dark grey button -->
+    <include name="Categories_Selector_Fake_Label_Tabs">
+        <control type="label">
+            <width max="260">auto</width>
+            <height>60</height>
+            <centertop>50%</centertop>
+            <aligny>center</aligny>
+            <font>font_mini_bold</font>
+            <textcolor>$PARAM[color_nf]</textcolor>
+            <label>$INFO[Container($PARAM[id]).ListItemNoWrap($PARAM[pos]).Label]</label>
+            <left>20</left>
+            <visible>!Integer.IsEqual(Container($PARAM[id]).ListItem.CurrentItem,Container($PARAM[id]).ListItemNoWrap($PARAM[pos]).CurrentItem)</visible>
+            <visible>!String.IsEmpty(Container($PARAM[id]).ListItemNoWrap($PARAM[pos]).CurrentItem)</visible>
+            <visible>$PARAM[visible]</visible>
+        </control>
+        <control type="label">
+            <width max="260">auto</width>
+            <height>60</height>
+            <centertop>50%</centertop>
+            <aligny>center</aligny>
+            <font>font_mini_bold</font>
+            <textcolor>$VAR[ColorSelected]</textcolor>
+            <label>$INFO[Container($PARAM[id]).ListItemNoWrap($PARAM[pos]).Label]</label>
+            <left>20</left>
+            <visible>Integer.IsEqual(Container($PARAM[id]).ListItem.CurrentItem,Container($PARAM[id]).ListItemNoWrap($PARAM[pos]).CurrentItem) + Control.HasFocus($PARAM[id])</visible>
+            <visible>!String.IsEmpty(Container($PARAM[id]).ListItemNoWrap($PARAM[pos]).CurrentItem)</visible>
+            <visible>$PARAM[visible]</visible>
+        </control>
+        <control type="label">
+            <width max="260">auto</width>
+            <height>60</height>
+            <centertop>50%</centertop>
+            <aligny>center</aligny>
+            <font>font_mini_bold</font>
+            <textcolor>ffffffff</textcolor>
+            <label>$INFO[Container($PARAM[id]).ListItemNoWrap($PARAM[pos]).Label]</label>
+            <left>20</left>
+            <visible>Integer.IsEqual(Container($PARAM[id]).ListItem.CurrentItem,Container($PARAM[id]).ListItemNoWrap($PARAM[pos]).CurrentItem) + !Control.HasFocus($PARAM[id])</visible>
+            <visible>!String.IsEmpty(Container($PARAM[id]).ListItemNoWrap($PARAM[pos]).CurrentItem)</visible>
+            <visible>$PARAM[visible]</visible>
+        </control>
+    </include>
+
     <include name="Categories_Selector_Fake_Item_Visible">
         <visible>$PARAM[mod][Integer.IsEqual(Container($PARAM[id]).ListItem.CurrentItem,Container($PARAM[id]).ListItemNoWrap($PARAM[pos]).CurrentItem) + Control.HasFocus($PARAM[id])]</visible>
         <visible>!String.IsEmpty(Container($PARAM[id]).ListItemNoWrap($PARAM[pos]).CurrentItem)</visible>
@@ -136,10 +251,101 @@
         </include>
     </include>
 
+    <!-- 7 items at a time (Categories_Selector_FakeList_Items shows 4): the current one and the 6 after it.
+         The ones before it fill in only where there are fewer than 6 after it, position -k when the item
+         (7 - k) ahead is missing, so the 7 stay on screen up to the end of the list. -->
+    <include name="Categories_Selector_FakeList_Items_7">
+        <include content="$PARAM[include]">
+            <param name="visible">String.IsEmpty(Container($PARAM[id]).ListItemNoWrap(1).CurrentItem)</param>
+            <param name="color_nf">$PARAM[color_nf]</param>
+            <param name="id">$PARAM[id]</param>
+            <param name="pos">-6</param>
+        </include>
+        <include content="$PARAM[include]">
+            <param name="visible">String.IsEmpty(Container($PARAM[id]).ListItemNoWrap(2).CurrentItem)</param>
+            <param name="color_nf">$PARAM[color_nf]</param>
+            <param name="id">$PARAM[id]</param>
+            <param name="pos">-5</param>
+        </include>
+        <include content="$PARAM[include]">
+            <param name="visible">String.IsEmpty(Container($PARAM[id]).ListItemNoWrap(3).CurrentItem)</param>
+            <param name="color_nf">$PARAM[color_nf]</param>
+            <param name="id">$PARAM[id]</param>
+            <param name="pos">-4</param>
+        </include>
+        <include content="$PARAM[include]">
+            <param name="visible">String.IsEmpty(Container($PARAM[id]).ListItemNoWrap(4).CurrentItem)</param>
+            <param name="color_nf">$PARAM[color_nf]</param>
+            <param name="id">$PARAM[id]</param>
+            <param name="pos">-3</param>
+        </include>
+        <include content="$PARAM[include]">
+            <param name="visible">String.IsEmpty(Container($PARAM[id]).ListItemNoWrap(5).CurrentItem)</param>
+            <param name="color_nf">$PARAM[color_nf]</param>
+            <param name="id">$PARAM[id]</param>
+            <param name="pos">-2</param>
+        </include>
+        <include content="$PARAM[include]">
+            <param name="visible">String.IsEmpty(Container($PARAM[id]).ListItemNoWrap(6).CurrentItem)</param>
+            <param name="color_nf">$PARAM[color_nf]</param>
+            <param name="id">$PARAM[id]</param>
+            <param name="pos">-1</param>
+        </include>
+        <include content="$PARAM[include]">
+            <param name="visible">true</param>
+            <param name="color_nf">$PARAM[color_nf]</param>
+            <param name="id">$PARAM[id]</param>
+            <param name="pos">0</param>
+        </include>
+        <include content="$PARAM[include]">
+            <param name="visible">true</param>
+            <param name="color_nf">$PARAM[color_nf]</param>
+            <param name="id">$PARAM[id]</param>
+            <param name="pos">1</param>
+        </include>
+        <include content="$PARAM[include]">
+            <param name="visible">true</param>
+            <param name="color_nf">$PARAM[color_nf]</param>
+            <param name="id">$PARAM[id]</param>
+            <param name="pos">2</param>
+        </include>
+        <include content="$PARAM[include]">
+            <param name="visible">true</param>
+            <param name="color_nf">$PARAM[color_nf]</param>
+            <param name="id">$PARAM[id]</param>
+            <param name="pos">3</param>
+        </include>
+        <include content="$PARAM[include]">
+            <param name="visible">true</param>
+            <param name="color_nf">$PARAM[color_nf]</param>
+            <param name="id">$PARAM[id]</param>
+            <param name="pos">4</param>
+        </include>
+        <include content="$PARAM[include]">
+            <param name="visible">true</param>
+            <param name="color_nf">$PARAM[color_nf]</param>
+            <param name="id">$PARAM[id]</param>
+            <param name="pos">5</param>
+        </include>
+        <include content="$PARAM[include]">
+            <param name="visible">true</param>
+            <param name="color_nf">$PARAM[color_nf]</param>
+            <param name="id">$PARAM[id]</param>
+            <param name="pos">6</param>
+        </include>
+    </include>
+
+    <!-- button_include and label_include draw the items: the backgrounds and the text over them. items_include
+         sets which positions around the current item exist and when each is shown, that is how many items
+         there are. The combined views pass the _Tabs style and the 7 item list; every other selector keeps
+         the defaults. -->
     <include name="Categories_Selector_FakeList">
         <param name="id">302</param>
         <param name="color_fo">main_fg_30</param>
         <param name="color_nf">main_fg_30</param>
+        <param name="button_include">Categories_Selector_Fake_Button</param>
+        <param name="label_include">Categories_Selector_Fake_Label</param>
+        <param name="items_include">Categories_Selector_FakeList_Items</param>
         <definition>
             <control type="group">
 
@@ -161,8 +367,8 @@
                             <height>80</height>
                             <orientation>horizontal</orientation>
                             <itemgap>20</itemgap>
-                            <include content="Categories_Selector_FakeList_Items">
-                                <param name="include">Categories_Selector_Fake_Button</param>
+                            <include content="$PARAM[items_include]">
+                                <param name="include">$PARAM[button_include]</param>
                                 <param name="color_fo">$PARAM[color_fo]</param>
                                 <param name="color_nf">$PARAM[color_nf]</param>
                                 <param name="id">$PARAM[id]</param>
@@ -174,8 +380,8 @@
                             <height>80</height>
                             <orientation>horizontal</orientation>
                             <itemgap>40</itemgap>
-                            <include content="Categories_Selector_FakeList_Items">
-                                <param name="include">Categories_Selector_Fake_Label</param>
+                            <include content="$PARAM[items_include]">
+                                <param name="include">$PARAM[label_include]</param>
                                 <param name="color_fo">$PARAM[color_fo]</param>
                                 <param name="color_nf">$PARAM[color_nf]</param>
                                 <param name="id">$PARAM[id]</param>
@@ -201,6 +407,10 @@
         <param name="preitem_fade">True</param>
         <param name="itemlayout_w">240</param>
         <param name="scrolltime">400</param>
+        <!-- Item style and item count of the visible (fake) list, see Categories_Selector_FakeList -->
+        <param name="button_include">Categories_Selector_Fake_Button</param>
+        <param name="label_include">Categories_Selector_Fake_Label</param>
+        <param name="items_include">Categories_Selector_FakeList_Items</param>
         <definition>
             <include content="List_ButtonMenu_Row">
                 <param name="id">$PARAM[id]</param>
@@ -238,6 +448,9 @@
                 <param name="id">$PARAM[id]</param>
                 <param name="color_fo">$PARAM[color_fo]</param>
                 <param name="color_nf">$PARAM[color_nf]</param>
+                <param name="button_include">$PARAM[button_include]</param>
+                <param name="label_include">$PARAM[label_include]</param>
+                <param name="items_include">$PARAM[items_include]</param>
                 <nested />
             </include>
 

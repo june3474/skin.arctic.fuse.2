@@ -83,9 +83,11 @@
                 <visible>Control.IsVisible($PARAM[id]2)</visible>
                 <control type="group">
 
+                    <!-- view_combined_row: 25 lower than the standard rows, to make room for the grouping
+                         tabs above (View_Combined_List_Horz_Selector_Content) -->
                     <include content="$PARAM[include]">
                         <param name="id">$PARAM[id]3</param>
-                        <top>view_row</top>
+                        <top>view_combined_row</top>
                         <pagecontrol>60</pagecontrol>
 
                         <include content="Action_View_Movement_OnLeftRight">
@@ -97,15 +99,17 @@
 
                         <include content="Object_HitRect">
                             <param name="x">view_pad</param>
-                            <param name="y">586</param>
+                            <param name="y">611</param> <!-- 586 + 25, with the row -->
                             <param name="w">1640</param>
                             <param name="h">view_poster_item_h</param>
                         </include>
 
-                        <ondown>SetFocus($PARAM[id]3,0,absolute)</ondown>
-                        <ondown>$PARAM[id]2</ondown>
+                        <!-- Up to the grouping tabs above the row (back to its first item), down as from the
+                             standard rows, as in arctic.fuse.3 -->
+                        <onup>SetFocus($PARAM[id]3,0,absolute)</onup>
+                        <onup>$PARAM[id]2</onup>
 
-                        <include content="Action_View_Movement_OnUp">
+                        <include content="Action_View_Movement_OnDown">
                             <param name="id">$PARAM[id]3</param>
                         </include>
 
@@ -127,7 +131,7 @@
                         <param name="label">$INFO[Container($PARAM[id]2).ListItem.Label]</param>
                         <param name="visible">Container($PARAM[id]3).IsUpdating</param>
                         <param name="include">$PARAM[include]</param>
-                        <top>view_row</top>
+                        <top>view_combined_row</top>
                         <left>view_pad</left>
                     </include>
                 </control>
@@ -144,11 +148,17 @@
         </include>
         <onleft>$PARAM[id]2</onleft>
         <onright>$PARAM[id]2</onright>
+        <!-- Above the row as in arctic.fuse.3, where the view line is in the other views: 535 to 595, the 60
+             high buttons, 35 below the info panel (ends at 500) and 20 above the items of the row, which start
+             at 615 (see view_combined_row) -->
         <left>40</left>
-        <centerbottom>100</centerbottom>
-        <onup>$PARAM[id]3</onup>
-
-        <ondown>SetFocus(8000)</ondown>
+        <top>535</top>
+        <height>60</height>
+        <!-- Up as from the standard rows, down to the row below -->
+        <include content="Action_View_Movement_OnUp">
+            <param name="id">$PARAM[id]2</param>
+        </include>
+        <ondown>$PARAM[id]3</ondown>
 
         <!-- <onfocus>SetProperty(TMDbHelper.WidgetContainer,$PARAM[id]3)</onfocus> -->
         <onfocus>ClearProperty(TMDbHelper.WidgetContainer)</onfocus>
@@ -159,13 +169,19 @@
     </include>
 
     <include name="View_Combined_List_Horz">
+        <!-- Shown also while the scroll filter has focus: the tabs are above the row, away from the bottom
+             left that the scroll filter uses -->
         <control type="group">
-            <visible allowhiddenfocus="true">!$EXP[Exp_View_ScrollFilter_HasFocus]</visible>
             <control type="group">
                 <visible>$PARAM[visible]</visible>
                 <include content="Categories_Selector">
                     <param name="id">$PARAM[id]2</param>
                     <param name="font">font_mini</param>
+                    <!-- A button for the current grouping also when the row has focus
+                         (Categories_Selector_Fake_Button_Tabs), and 7 groupings at a time instead of 4 -->
+                    <param name="button_include">Categories_Selector_Fake_Button_Tabs</param>
+                    <param name="label_include">Categories_Selector_Fake_Label_Tabs</param>
+                    <param name="items_include">Categories_Selector_FakeList_Items_7</param>
                     <param name="hitrect_x">0</param>
                     <param name="hitrect_y">0</param>
                     <param name="hitrect_w">1080</param>

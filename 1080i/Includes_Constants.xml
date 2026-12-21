@@ -5,6 +5,9 @@
     <constant name="view_pad">80</constant>
     <constant name="view_top">180</constant>
     <constant name="view_row">510</constant>
+    <!-- Row of the combined views, 25 below view_row: the grouping tabs above it (535 to 595) keep 35 from the
+         info panel (ends at 500) and 20 from the items (start 80 into the row, at 615) -->
+    <constant name="view_combined_row">535</constant>
 
     <constant name="view_menu_main">480</constant>
     <constant name="-view_menu_main">-480</constant>

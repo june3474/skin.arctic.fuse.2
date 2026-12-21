@@ -160,12 +160,12 @@
             <control type="group">
                 <visible>!$EXP[Exp_View_HasHeader]</visible>
                 <visible>!$EXP[Exp_View_HasIndent]</visible>
+                <!-- Not in the combined views: their grouping tabs take this place above the row, as in
+                     arctic.fuse.3 (View_Combined_List_Horz_Selector_Content) -->
                 <control type="group">
                     <visible>![Control.IsVisible(553) | Control.IsVisible(554) | Control.IsVisible(557) | Control.IsVisible(558)]</visible>
-                    <include content="Info_Viewline">
-                        <param name="use_spinner">true</param>
-                        <param name="run_spinner">[[Control.IsVisible(502) + Container(503).IsUpdating] | [Control.IsVisible(512) + Container(513).IsUpdating] | [Control.IsVisible(522) + Container(523).IsUpdating] | [Control.IsVisible(532) + Container(533).IsUpdating] | [Control.IsVisible(542) + Container(543).IsUpdating] | [Control.IsVisible(572) + Container(573).IsUpdating] | [Control.IsVisible(582) + Container(583).IsUpdating] | [Control.IsVisible(592) + Container(593).IsUpdating]]</param>
-                    </include>
+                    <visible>![Control.IsVisible(502) | Control.IsVisible(512) | Control.IsVisible(522) | Control.IsVisible(532) | Control.IsVisible(542) | Control.IsVisible(572) | Control.IsVisible(582) | Control.IsVisible(592)]</visible>
+                    <include>Info_Viewline</include>
                 </control>
                 <control type="group">
                     <visible>[Control.IsVisible(553) | Control.IsVisible(554) | Control.IsVisible(557) | Control.IsVisible(558)]</visible>
@@ -271,8 +271,9 @@
     <include name="View_Furniture_Bottom">
         <control type="group">
             <include>View_Combined_Row_Horz_Selector</include>
+            <!-- Item count at the bottom left in every view, the combined views too: their grouping tabs are
+                 above the row (View_Combined_List_Horz_Selector_Content), as in arctic.fuse.3 -->
             <control type="group">
-                <visible>$EXP[Exp_FurnitureFooter_Left_IsVisible]</visible>
                 <include>Furniture_Bottom_Left</include>
             </control>
 
