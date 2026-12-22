@@ -165,11 +165,14 @@
         <value condition="!String.IsEmpty(Container(301).ListItem.Art(artist.landscape))">$INFO[Container(301).ListItem.Art(artist.landscape)]</value>
         <value condition="!String.IsEmpty(Container(301).ListItem.Art(tvshow.landscape))">$INFO[Container(301).ListItem.Art(tvshow.landscape)]</value>
         <value condition="!String.IsEmpty(Container(301).ListItem.EPGEventIcon)">$INFO[Container(301).ListItem.EPGEventIcon]</value>
+        <!-- ListItem.PicturePath is a Kodi core info label, so all
+        picture items have that property regardless of PictureLib. -->
         <value condition="!String.IsEmpty(Container(301).ListItem.PicturePath)">$INFO[Container(301).ListItem.PicturePath]</value>
-        <value condition="String.IsEqual(Container(301).ListItem.DBtype,movie) | String.IsEqual(Container(301).ListItem.DBtype,set)">special://skin/extras/backgrounds/fallbacks/film.jpg</value>
-        <value condition="String.IsEqual(Container(301).ListItem.DBtype,artist) | String.IsEqual(Container(301).ListItem.DBtype,album) | String.IsEqual(Container(301).ListItem.DBtype,song) | String.IsEqual(Container(301).ListItem.DBtype,musicvideo)">special://skin/extras/backgrounds/fallbacks/music.jpg</value>
+        <value condition="String.IsEqual(Container(301).ListItem.DBtype,movie) | String.IsEqual(Container(301).ListItem.DBtype,set)">special://skin/extras/backgrounds/fallbacks/film.png</value>
+        <value condition="String.IsEqual(Container(301).ListItem.DBtype,artist) | String.IsEqual(Container(301).ListItem.DBtype,album) | String.IsEqual(Container(301).ListItem.DBtype,song)">special://skin/extras/backgrounds/fallbacks/music.jpg</value>
         <value condition="String.IsEqual(Container(301).ListItem.DBtype,tvshow) | String.IsEqual(Container(301).ListItem.DBtype,season) | String.IsEqual(Container(301).ListItem.DBtype,episode) | String.IsEqual(Container(301).ListItem.DBtype,video)">special://skin/extras/backgrounds/fallbacks/tv.jpg</value>
-        <value>$INFO[Container(99971).ListItem.PicturePath]</value>
+        <value condition="String.IsEqual(Container(301).ListItem.DBtype,musicvideo)">special://skin/extras/backgrounds/fallbacks/home-video.jpg</value>
+        <value>special://skin/extras/backgrounds/default.jpg</value>
     </variable>
 
     <variable name="Image_LandscapeOnly_Container">
@@ -287,7 +290,7 @@
 
     <variable name="Image_SimpleBackground">
         <value condition="!String.IsEmpty(Skin.String(Background.Image))">$INFO[Skin.String(Background.Image)]</value>
-        <value>special://skin/extras/backgrounds/blur/purple_blur.jpg</value>
+        <value>special://skin/extras/backgrounds/default.jpg</value>
     </variable>
 
     <variable name="Image_CropLogo">
