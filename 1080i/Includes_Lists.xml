@@ -468,6 +468,8 @@
                 <param name="itemlayout_w">view_poster_itemlayout_w</param>
                 <param name="itemlayout_h">view_poster_itemlayout_h</param>
                 <param name="itemlayout_include">Layout_Poster</param>
+                <!-- Poster cards only: Layout_Poster shows folder names and raises the folder icon on them -->
+                <param name="folder_label">true</param>
                 <param name="focusedlayout_special">$PARAM[focusedlayout_special]</param>
                 <param name="offset_y">$PARAM[offset_y]</param>
                 <param name="offset_x">$PARAM[offset_x]</param>
@@ -1329,6 +1331,8 @@
         <param name="indicator">true</param>
         <param name="hidden_button_enabled">false</param>
         <param name="hidden_button">List_Widget_Row_HiddenButton</param>
+        <!-- Passed on to the item layout (only Layout_Poster uses it); List_Poster_Row turns it on -->
+        <param name="folder_label">false</param>
         <definition>
             <control type="$PARAM[control]" id="$PARAM[id]">
                 <nested />
@@ -1361,6 +1365,7 @@
                             <param name="shadow_colordiffuse">$PARAM[shadow_colordiffuse]</param>
                             <param name="include_detailed_labels">$PARAM[include_detailed_labels]</param>
                             <param name="use_label2">$PARAM[use_label2]</param>
+                            <param name="folder_label">$PARAM[folder_label]</param>
                         </include>
                     </control>
                 </itemlayout>
@@ -1394,6 +1399,7 @@
                                 <param name="shadow_colordiffuse">$PARAM[shadow_colordiffuse]</param>
                                 <param name="include_detailed_labels">$PARAM[include_detailed_labels]</param>
                                 <param name="use_label2">$PARAM[use_label2]</param>
+                                <param name="folder_label">$PARAM[folder_label]</param>
                             </include>
                         </control>
                         <control type="group">
@@ -1414,6 +1420,7 @@
                                 <param name="shadow_colordiffuse">$PARAM[shadow_colordiffuse]</param>
                                 <param name="include_detailed_labels">$PARAM[include_detailed_labels]</param>
                                 <param name="use_label2">$PARAM[use_label2]</param>
+                                <param name="folder_label">$PARAM[folder_label]</param>
                             </include>
                         </control>
                     </control>

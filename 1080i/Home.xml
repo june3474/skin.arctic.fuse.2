@@ -46,6 +46,10 @@
 
     <onload condition="!Skin.HasSetting(Wizard.FirstRun)">AlarmClock(openwizard,ActivateWindow(1180),00:01,silent)</onload>
     <onload condition="!Skin.HasSetting(Home.FirstRun)">Skin.SetBool(Hub.Home.DisableSubmenu)</onload>
+    <!-- "Label scrolling" is on by default. A skin bool cannot have a default (an unset bool reads as off), so it is
+         set once here with the other first-run defaults. It only reaches profiles that have not run the skin yet
+         (or after a skin settings reset): profiles that already ran it keep the value they have stored. -->
+    <onload condition="!Skin.HasSetting(Home.FirstRun)">Skin.SetBool(Labels.Autoscroll)</onload>
     <onload condition="!Skin.HasSetting(Home.FirstRun)">Skin.SetString(Shortcuts.RebuildDateTime,FirstRun)</onload>
     <onload condition="!Skin.HasSetting(Home.FirstRun)">Skin.SetBool(Home.FirstRun)</onload>
     <onload condition="!Skin.HasSetting(Home.FirstRun)">AlarmClock(reloadskin,ReloadSkin(),00:00,silent)</onload>

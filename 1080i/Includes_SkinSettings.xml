@@ -433,6 +433,10 @@
             <param name="baseid">$PARAM[baseid]</param>
             <param name="id">007</param>
             <param name="control">radiobutton</param>
+            <!-- The scroll comes from <default type="label"> in Includes_Defaults.xml, which tests the setting in an
+                 include condition. Conditions are evaluated when the skin loads, so the skin is reloaded after the
+                 toggle (as for the Clock button) to apply the new value at once. -->
+            <param name="reload">true</param>
             <label>$LOCALIZE[31245]</label>
             <onclick>Skin.ToggleSetting(Labels.Autoscroll)</onclick>
             <selected>Skin.HasSetting(Labels.Autoscroll)</selected>
