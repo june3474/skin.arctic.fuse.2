@@ -22,6 +22,36 @@
         </include>
     </fontset>
 
+    <!-- Korean / Chinese / Japanese fontset, picked in Settings > Interface > Skin > Fonts.
+         Why it exists: the Default fontset draws bold Hangul with Inter-Unicode-Bold, whose Hangul stems are about
+         25% thinner than RobotoCJKSC-Bold (2.9 px against 3.7 px at size 28) while its Latin letters keep full
+         weight, so bold Hangul looks light next to bold English. Here both scripts come from RobotoCJKSC, where the
+         Hangul and Latin stems match. This is the same font pairing as the CJK fontset of arctic.horizon.2.
+         Side effect: Latin letters are Roboto instead of Inter, and Hangul is about 8% narrower per character.
+         Sizes: Font_Default_Inter is reused so every size equals Default. Hangul glyph height is the same in both
+         fonts (0.90 em), and no aspect squeeze is needed, unlike the 0.89 aspect used by arctic.horizon.2.
+         Linespacing: RobotoCJKSC has a line height of 1.172 em against 1.210 em for Inter-Unicode. The values
+         below are the Default ones multiplied by 1.210 / 1.172, so plot text keeps the same line pitch in px.
+         The id is not "Default" on purpose, that one is reserved for the Unicode fontset above. -->
+    <fontset id="CJK - Chinese / Japanese / Korean" unicode="true">
+        <include content="Font_Default_Inter">
+            <param name="font_bold">resource://resource.font.robotocjksc/RobotoCJKSC-Bold.ttf</param>
+            <param name="font_regular">resource://resource.font.robotocjksc/RobotoCJKSC-Regular.ttf</param>
+            <!-- RobotoCJKSC ships a real Light weight, so no synthetic style is needed. Default needs
+                 style_light=light only because Inter-Unicode has no Light file and reuses Regular. -->
+            <param name="font_light">resource://resource.font.robotocjksc/RobotoCJKSC-Light.ttf</param>
+            <param name="style_bold" />
+            <param name="style_light" />
+
+            <param name="plot_linespacing_head">1.061</param>
+            <param name="plot_linespacing_midi">1.524</param>
+            <param name="plot_linespacing_midi_compact">1.219</param> <!-- 80% of plot_linespacing_midi, for font_midi_plot_compact -->
+            <param name="plot_linespacing_main">1.164</param>
+            <param name="plot_linespacing_mini">1.243</param>
+            <param name="plot_linespacing_tiny">1.110</param>
+        </include>
+    </fontset>
+
     <fontset id="Condensed (Classic)" unicode="false">
         <include>Font_Default</include>
     </fontset>

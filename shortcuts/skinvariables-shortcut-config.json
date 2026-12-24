@@ -202,7 +202,7 @@
         },
         {
             "name": "Pictures",
-            "path": "grouping://shortcuts/widget/pictures/",
+            "path": "grouping://shortcuts/pictures/albums/",
             "icon": "special://skin/extras/icons/folder.png",
             "link": "false",
             "node": "pictures",
@@ -708,6 +708,13 @@
         }
     ],
     "grouping://shortcuts/pictures/albums/": [
+        {
+            "name": "All albums",
+            "path": "plugin://script.picturelib/v1/albums?id=system.all-albums",
+            "icon": "special://skin/extras/icons/system-album.png",
+            "link": "false",
+            "node": "pictures"
+        },
         {
             "name": "System albums",
             "path": "plugin://script.picturelib/v1/albums?id=system.system-albums",
@@ -1281,22 +1288,6 @@
             "node": "music",
             "path": "library://music/",
             "link": "false"
-        }
-    ],
-    "grouping://shortcuts/widget/pictures/": [
-        {
-            "name": "System albums",
-            "path": "plugin://script.picturelib/v1/albums?id=system.system-albums",
-            "icon": "special://skin/extras/icons/system-album.png",
-            "link": "false",
-            "node": "pictures"
-        },
-        {
-            "name": "User albums",
-            "path": "plugin://script.picturelib/v1/albums?id=system.user-albums",
-            "icon": "special://skin/extras/icons/user-album.png",
-            "link": "false",
-            "node": "pictures"
         }
     ],
     "grouping://shortcuts/widget/livetv/": [
