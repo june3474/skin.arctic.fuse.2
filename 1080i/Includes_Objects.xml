@@ -1099,12 +1099,19 @@
         <visible>![$PARAM[playing]] + ![$PARAM[episodes]] + ![$PARAM[timers]] + ![$PARAM[progress]] + ![$PARAM[watched]] + ![$PARAM[library]] + [$PARAM[collection]]</visible>
     </include>
 
+    <!-- PictureLib folder items (the "picture" param of Object_Indicator_Visible). Only Playing takes precedence: these
+         are plugin folders without progress, watched or library state, so the types above do not have to exclude it. -->
+    <include name="Object_Indicator_Visible_Picture">
+        <visible>![$PARAM[playing]] + [$PARAM[picture]]</visible>
+    </include>
+
     <include name="Object_Indicator_Visible_Percentage">
         <visible>[$PARAM[episodes]] | [$PARAM[progress]]</visible>
     </include>
 
+    <!-- Visibility of the whole indicator group: picture is part of it, or PictureLib folders would get no indicator -->
     <include name="Object_Indicator_Visible_All">
-        <visible>[$PARAM[playing]] | [$PARAM[episodes]] | [$PARAM[timers]] | [$PARAM[progress]] | [$PARAM[watched]] | [$PARAM[library]] | [$PARAM[collection]]</visible>
+        <visible>[$PARAM[playing]] | [$PARAM[episodes]] | [$PARAM[timers]] | [$PARAM[progress]] | [$PARAM[watched]] | [$PARAM[library]] | [$PARAM[collection]] | [$PARAM[picture]]</visible>
     </include>
 
     <include name="Object_Indicator_Visible">
@@ -1118,6 +1125,9 @@
                 <param name="watched">!Skin.HasSetting(Indicator.DisableWatched) + [String.IsEqual($PARAM[listitem].Overlay,OverlayWatched.png) | [!Integer.IsEqual($PARAM[listitem].PlayCount,0) + [String.IsEqual($PARAM[listitem].DBType,movie) | String.IsEqual($PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[listitem].DBType,season) | String.IsEqual($PARAM[listitem].DBType,set) | String.IsEqual($PARAM[listitem].DBType,video) | String.IsEqual($PARAM[listitem].DBType,episode)]]]</param>
                 <param name="library">!Skin.HasSetting(Indicator.DisableLibrary) + !String.IsEmpty($PARAM[listitem].DBID) + !String.IsEmpty($PARAM[listitem].Property(Item.Info))</param>
                 <param name="collection">!Skin.HasSetting(Indicator.DisableCollection) + [$PARAM[listitem].IsCollection]</param>
+                <!-- Folder items of the PictureLib add-on (script.picturelib). The values are all the folder kinds it sets;
+                     its picture items have no picturelib.kind. List views have the same list in Image_Overlay_List. -->
+                <param name="picture">String.IsEqual($PARAM[listitem].Property(picturelib.kind),album) | String.IsEqual($PARAM[listitem].Property(picturelib.kind),folder) | String.IsEqual($PARAM[listitem].Property(picturelib.kind),node) | String.IsEqual($PARAM[listitem].Property(picturelib.kind),lastfolder) | String.IsEqual($PARAM[listitem].Property(picturelib.kind),year) | String.IsEqual($PARAM[listitem].Property(picturelib.kind),city)</param>
             </include>
         </definition>
     </include>
@@ -1266,6 +1276,26 @@
                         <param name="listitem">$PARAM[listitem]</param>
                     </include>
                 </include>
+
+                <!-- PictureLib folder: drawn like the Watched mark, with an orange ring (fixed ffff6e00, so the watched color
+                     setting does not change it) and a white pictures icon (no colordiffuse, the png is white). Not tied to
+                     Indicator.DisableWatched, because it marks the kind of item and not a watched state. The icon is a loose
+                     file outside media/Textures.xbt; it is in extras/textures and not in extras/icons because the shortcut
+                     icon selector lists that whole folder. -->
+                <control type="group">
+                    <control type="image">
+                        <texture colordiffuse="ffff6e00" diffuse="indicator/circle-diffuse.png" background="true" flipx="true" flipy="true">progress/circle/p100.png</texture>
+                        <aspectratio align="center" aligny="center">keep</aspectratio>
+                    </control>
+                    <control type="image">
+                        <bordersize>20</bordersize>
+                        <texture>special://skin/extras/textures/indicator-pictures.png</texture>
+                    </control>
+                    <include content="Object_Indicator_Visible">
+                        <param name="include_type">Picture</param>
+                        <param name="listitem">$PARAM[listitem]</param>
+                    </include>
+                </control>
 
                 <!-- Playing -->
                 <include content="Object_Control" condition="True">

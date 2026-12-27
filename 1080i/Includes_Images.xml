@@ -655,6 +655,11 @@
 
     <variable name="Image_Overlay_List">
         <value condition="ListItem.IsPlaying">indicator/play.png</value>
+        <!-- PictureLib folder items (script.picturelib): the pictures icon of the card views, here without the ring.
+             Before IsFolder below, which would otherwise give them folder.png. Object_Indicator_List colors it like the
+             other list icons (main_fg_100, ColorSelected on the focused row), so the white png follows the theme. The
+             kinds are the ones of the "picture" param in Object_Indicator_Visible: keep both lists equal. -->
+        <value condition="String.IsEqual(ListItem.Property(picturelib.kind),album) | String.IsEqual(ListItem.Property(picturelib.kind),folder) | String.IsEqual(ListItem.Property(picturelib.kind),node) | String.IsEqual(ListItem.Property(picturelib.kind),lastfolder) | String.IsEqual(ListItem.Property(picturelib.kind),year) | String.IsEqual(ListItem.Property(picturelib.kind),city)">special://skin/extras/textures/indicator-pictures.png</value>
         <value condition="$EXP[Exp_HasWatchedProgress]" />
         <value condition="!Skin.HasSetting(Indicator.DisableWatched) + [String.IsEqual(ListItem.Overlay,OverlayWatched.png) | [!Integer.IsEqual(ListItem.PlayCount,0) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,set) | String.IsEqual(ListItem.DBType,video) | String.IsEqual(ListItem.DBType,episode)]]]">indicator/checkmark-fo.png</value>
         <value condition="!String.IsEmpty(ListItem.Property(Item.Info)) + !String.IsEmpty(ListItem.DBID) + !Skin.HasSetting(Indicator.DisableLibrary)">indicator/library.png</value>
