@@ -1071,8 +1071,10 @@
         </definition>
     </include>
 
+    <!-- ![video] in Playing, Progress, Watched and Percentage: a PictureLib video clip shows the video mark in place of
+         these, which are drawn in the same circle (see Object_Indicator_Visible_Video). -->
     <include name="Object_Indicator_Visible_Playing">
-        <visible>[$PARAM[playing]]</visible>
+        <visible>[$PARAM[playing]] + ![$PARAM[video]]</visible>
     </include>
 
     <include name="Object_Indicator_Visible_Episodes">
@@ -1084,11 +1086,11 @@
     </include>
 
     <include name="Object_Indicator_Visible_Progress">
-        <visible>![$PARAM[playing]] + ![$PARAM[episodes]] + ![$PARAM[timers]] + [$PARAM[progress]]</visible>
+        <visible>![$PARAM[video]] + ![$PARAM[playing]] + ![$PARAM[episodes]] + ![$PARAM[timers]] + [$PARAM[progress]]</visible>
     </include>
 
     <include name="Object_Indicator_Visible_Watched">
-        <visible>![$PARAM[playing]] + ![$PARAM[episodes]] + ![$PARAM[timers]] + ![$PARAM[progress]] + [$PARAM[watched]]</visible>
+        <visible>![$PARAM[video]] + ![$PARAM[playing]] + ![$PARAM[episodes]] + ![$PARAM[timers]] + ![$PARAM[progress]] + [$PARAM[watched]]</visible>
     </include>
 
     <include name="Object_Indicator_Visible_Library">
@@ -1105,13 +1107,22 @@
         <visible>![$PARAM[playing]] + [$PARAM[picture]]</visible>
     </include>
 
-    <include name="Object_Indicator_Visible_Percentage">
-        <visible>[$PARAM[episodes]] | [$PARAM[progress]]</visible>
+    <!-- PictureLib video clips (the "video" param of Object_Indicator_Visible). Unlike the folders above, a clip can be
+         playing or have a resume point or a watched state, and those marks are drawn in the same place. The video mark
+         takes precedence: the types of those marks exclude it. -->
+    <include name="Object_Indicator_Visible_Video">
+        <visible>[$PARAM[video]]</visible>
     </include>
 
-    <!-- Visibility of the whole indicator group: picture is part of it, or PictureLib folders would get no indicator -->
+    <!-- The progress arc has to exclude video itself: it is shown by this type and not by Progress above -->
+    <include name="Object_Indicator_Visible_Percentage">
+        <visible>[[$PARAM[episodes]] | [$PARAM[progress]]] + ![$PARAM[video]]</visible>
+    </include>
+
+    <!-- Visibility of the whole indicator group: picture and video are part of it, or PictureLib folders and video clips
+         would get no indicator -->
     <include name="Object_Indicator_Visible_All">
-        <visible>[$PARAM[playing]] | [$PARAM[episodes]] | [$PARAM[timers]] | [$PARAM[progress]] | [$PARAM[watched]] | [$PARAM[library]] | [$PARAM[collection]] | [$PARAM[picture]]</visible>
+        <visible>[$PARAM[playing]] | [$PARAM[episodes]] | [$PARAM[timers]] | [$PARAM[progress]] | [$PARAM[watched]] | [$PARAM[library]] | [$PARAM[collection]] | [$PARAM[picture]] | [$PARAM[video]]</visible>
     </include>
 
     <include name="Object_Indicator_Visible">
@@ -1128,6 +1139,10 @@
                 <!-- Folder items of the PictureLib add-on (script.picturelib). The values are all the folder kinds it sets;
                      its picture items have no picturelib.kind. List views have the same list in Image_Overlay_List. -->
                 <param name="picture">String.IsEqual($PARAM[listitem].Property(picturelib.kind),album) | String.IsEqual($PARAM[listitem].Property(picturelib.kind),folder) | String.IsEqual($PARAM[listitem].Property(picturelib.kind),node) | String.IsEqual($PARAM[listitem].Property(picturelib.kind),lastfolder) | String.IsEqual($PARAM[listitem].Property(picturelib.kind),year) | String.IsEqual($PARAM[listitem].Property(picturelib.kind),city)</param>
+                <!-- Video clips of the PictureLib add-on that have a date. It sets picturelib.media_type on its picture and
+                     clip items only, not on folders, so this never matches together with "picture". List views have the same
+                     condition in Exp_IsPictureLibVideo. -->
+                <param name="video">String.IsEqual($PARAM[listitem].Property(picturelib.media_type),video) + !String.IsEmpty($PARAM[listitem].Property(picturelib.date))</param>
             </include>
         </definition>
     </include>
@@ -1297,6 +1312,23 @@
                     </include>
                 </control>
 
+                <!-- PictureLib video clip: the PictureLib folder mark above with a video icon, same fixed orange ring and
+                     white png from extras/textures. It replaces the play, progress and watched marks of the clip. -->
+                <control type="group">
+                    <control type="image">
+                        <texture colordiffuse="ffff6e00" diffuse="indicator/circle-diffuse.png" background="true" flipx="true" flipy="true">progress/circle/p100.png</texture>
+                        <aspectratio align="center" aligny="center">keep</aspectratio>
+                    </control>
+                    <control type="image">
+                        <bordersize>20</bordersize>
+                        <texture>special://skin/extras/textures/indicator-video.png</texture>
+                    </control>
+                    <include content="Object_Indicator_Visible">
+                        <param name="include_type">Video</param>
+                        <param name="listitem">$PARAM[listitem]</param>
+                    </include>
+                </control>
+
                 <!-- Playing -->
                 <include content="Object_Control" condition="True">
                     <param name="control">group</param>
@@ -1330,6 +1362,8 @@
                     <texture flipx="true" flipy="true">progress/circle/p100.png</texture>
                     <aspectratio align="center" aligny="center">keep</aspectratio>
                     <visible>$EXP[Exp_HasWatchedProgress]</visible>
+                    <!-- A PictureLib video clip shows only its video icon here, without the progress circle -->
+                    <visible>!$EXP[Exp_IsPictureLibVideo]</visible>
                 </control>
                 <control type="image">
                     <include content="Dimension_Padding"><param name="pad">10</param></include>
@@ -1338,6 +1372,8 @@
                     <texture flipx="true" flipy="true">$VAR[Defs_PercentPlayed,progress/circle/p,.png]</texture>
                     <aspectratio align="center" aligny="center">keep</aspectratio>
                     <visible>$EXP[Exp_HasWatchedProgress]</visible>
+                    <!-- The progress arc on that circle, hidden for the same reason -->
+                    <visible>!$EXP[Exp_IsPictureLibVideo]</visible>
                 </control>
                 <control type="image">
                     <include content="Dimension_Padding"><param name="pad">16</param></include>
