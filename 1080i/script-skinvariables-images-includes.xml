@@ -1,6 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
 
+    <expression name="Exp_Folder_IsPictures_C50">[!String.IsEmpty(Container(50).ListItem.Property(picturelib.kind)) | String.StartsWith(Container(50).ListItem.FolderPath,plugin://script.picturelib) | Window.IsVisible(pictures)]</expression>
+    <expression name="Exp_Folder_IsPictures_C51">[!String.IsEmpty(Container(51).ListItem.Property(picturelib.kind)) | String.StartsWith(Container(51).ListItem.FolderPath,plugin://script.picturelib) | Window.IsVisible(pictures)]</expression>
+    <expression name="Exp_Folder_IsPictures_C52">[!String.IsEmpty(Container(52).ListItem.Property(picturelib.kind)) | String.StartsWith(Container(52).ListItem.FolderPath,plugin://script.picturelib) | Window.IsVisible(pictures)]</expression>
+    <expression name="Exp_Folder_IsPictures_C450">[!String.IsEmpty(Container(450).ListItem.Property(picturelib.kind)) | String.StartsWith(Container(450).ListItem.FolderPath,plugin://script.picturelib) | Window.IsVisible(pictures)]</expression>
+    <expression name="Exp_Folder_IsPictures_C500">[!String.IsEmpty(Container(500).ListItem.Property(picturelib.kind)) | String.StartsWith(Container(500).ListItem.FolderPath,plugin://script.picturelib) | Window.IsVisible(pictures)]</expression>
+    <expression name="Exp_Folder_IsPictures">[!String.IsEmpty(ListItem.Property(picturelib.kind)) | String.StartsWith(ListItem.FolderPath,plugin://script.picturelib) | Window.IsVisible(pictures)]</expression>
+    <expression name="Exp_Folder_IsMovies_C50">[String.IsEqual(Container(50).ListItem.DBType,movie) | String.IsEqual(Container(50).ListItem.DBType,set) | String.StartsWith(Container(50).ListItem.FolderPath,videodb://movies) | String.StartsWith(Container(50).ListItem.FolderPath,videodb://recentlyaddedmovies) | [Window.IsVisible(videos) + [Container.Content(movies) | Container.Content(sets)]]]</expression>
+    <expression name="Exp_Folder_IsMovies_C51">[String.IsEqual(Container(51).ListItem.DBType,movie) | String.IsEqual(Container(51).ListItem.DBType,set) | String.StartsWith(Container(51).ListItem.FolderPath,videodb://movies) | String.StartsWith(Container(51).ListItem.FolderPath,videodb://recentlyaddedmovies) | [Window.IsVisible(videos) + [Container.Content(movies) | Container.Content(sets)]]]</expression>
+    <expression name="Exp_Folder_IsMovies_C52">[String.IsEqual(Container(52).ListItem.DBType,movie) | String.IsEqual(Container(52).ListItem.DBType,set) | String.StartsWith(Container(52).ListItem.FolderPath,videodb://movies) | String.StartsWith(Container(52).ListItem.FolderPath,videodb://recentlyaddedmovies) | [Window.IsVisible(videos) + [Container.Content(movies) | Container.Content(sets)]]]</expression>
+    <expression name="Exp_Folder_IsMovies_C450">[String.IsEqual(Container(450).ListItem.DBType,movie) | String.IsEqual(Container(450).ListItem.DBType,set) | String.StartsWith(Container(450).ListItem.FolderPath,videodb://movies) | String.StartsWith(Container(450).ListItem.FolderPath,videodb://recentlyaddedmovies) | [Window.IsVisible(videos) + [Container.Content(movies) | Container.Content(sets)]]]</expression>
+    <expression name="Exp_Folder_IsMovies_C500">[String.IsEqual(Container(500).ListItem.DBType,movie) | String.IsEqual(Container(500).ListItem.DBType,set) | String.StartsWith(Container(500).ListItem.FolderPath,videodb://movies) | String.StartsWith(Container(500).ListItem.FolderPath,videodb://recentlyaddedmovies) | [Window.IsVisible(videos) + [Container.Content(movies) | Container.Content(sets)]]]</expression>
+    <expression name="Exp_Folder_IsMovies">[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,set) | String.StartsWith(ListItem.FolderPath,videodb://movies) | String.StartsWith(ListItem.FolderPath,videodb://recentlyaddedmovies) | [Window.IsVisible(videos) + [Container.Content(movies) | Container.Content(sets)]]]</expression>
+    <expression name="Exp_Folder_IsTvShows_C50">[String.IsEqual(Container(50).ListItem.DBType,tvshow) | String.IsEqual(Container(50).ListItem.DBType,season) | String.StartsWith(Container(50).ListItem.FolderPath,videodb://tvshows) | String.StartsWith(Container(50).ListItem.FolderPath,videodb://inprogresstvshows) | String.StartsWith(Container(50).ListItem.FolderPath,videodb://recentlyaddedepisodes) | [Window.IsVisible(videos) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)]]]</expression>
+    <expression name="Exp_Folder_IsTvShows_C51">[String.IsEqual(Container(51).ListItem.DBType,tvshow) | String.IsEqual(Container(51).ListItem.DBType,season) | String.StartsWith(Container(51).ListItem.FolderPath,videodb://tvshows) | String.StartsWith(Container(51).ListItem.FolderPath,videodb://inprogresstvshows) | String.StartsWith(Container(51).ListItem.FolderPath,videodb://recentlyaddedepisodes) | [Window.IsVisible(videos) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)]]]</expression>
+    <expression name="Exp_Folder_IsTvShows_C52">[String.IsEqual(Container(52).ListItem.DBType,tvshow) | String.IsEqual(Container(52).ListItem.DBType,season) | String.StartsWith(Container(52).ListItem.FolderPath,videodb://tvshows) | String.StartsWith(Container(52).ListItem.FolderPath,videodb://inprogresstvshows) | String.StartsWith(Container(52).ListItem.FolderPath,videodb://recentlyaddedepisodes) | [Window.IsVisible(videos) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)]]]</expression>
+    <expression name="Exp_Folder_IsTvShows_C450">[String.IsEqual(Container(450).ListItem.DBType,tvshow) | String.IsEqual(Container(450).ListItem.DBType,season) | String.StartsWith(Container(450).ListItem.FolderPath,videodb://tvshows) | String.StartsWith(Container(450).ListItem.FolderPath,videodb://inprogresstvshows) | String.StartsWith(Container(450).ListItem.FolderPath,videodb://recentlyaddedepisodes) | [Window.IsVisible(videos) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)]]]</expression>
+    <expression name="Exp_Folder_IsTvShows_C500">[String.IsEqual(Container(500).ListItem.DBType,tvshow) | String.IsEqual(Container(500).ListItem.DBType,season) | String.StartsWith(Container(500).ListItem.FolderPath,videodb://tvshows) | String.StartsWith(Container(500).ListItem.FolderPath,videodb://inprogresstvshows) | String.StartsWith(Container(500).ListItem.FolderPath,videodb://recentlyaddedepisodes) | [Window.IsVisible(videos) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)]]]</expression>
+    <expression name="Exp_Folder_IsTvShows">[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.StartsWith(ListItem.FolderPath,videodb://tvshows) | String.StartsWith(ListItem.FolderPath,videodb://inprogresstvshows) | String.StartsWith(ListItem.FolderPath,videodb://recentlyaddedepisodes) | [Window.IsVisible(videos) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)]]]</expression>
+    <expression name="Exp_Folder_IsMusic_C50">[String.StartsWith(Container(50).ListItem.FolderPath,musicdb://) | Window.IsVisible(music)]</expression>
+    <expression name="Exp_Folder_IsMusic_C51">[String.StartsWith(Container(51).ListItem.FolderPath,musicdb://) | Window.IsVisible(music)]</expression>
+    <expression name="Exp_Folder_IsMusic_C52">[String.StartsWith(Container(52).ListItem.FolderPath,musicdb://) | Window.IsVisible(music)]</expression>
+    <expression name="Exp_Folder_IsMusic_C450">[String.StartsWith(Container(450).ListItem.FolderPath,musicdb://) | Window.IsVisible(music)]</expression>
+    <expression name="Exp_Folder_IsMusic_C500">[String.StartsWith(Container(500).ListItem.FolderPath,musicdb://) | Window.IsVisible(music)]</expression>
+    <expression name="Exp_Folder_IsMusic">[String.StartsWith(ListItem.FolderPath,musicdb://) | Window.IsVisible(music)]</expression>
     <variable name="Image_MediaList_Thumb_C50">
         <value condition="[String.IsEqual(Container(50).ListItem.DBType,episode) | String.IsEqual(Container(50).ListItem.DBType,video) | String.IsEqual(Container(50).ListItem.DBType,musicvideo)] + !String.IsEmpty(Container(50).ListItem.Art(thumb)) + !String.IsEqual(Container(50).ListItem.Icon,Container(50).ListItem.Art(fanart)) + !String.IsEqual(Container(50).ListItem.Icon,OverlaySpoiler.png) + !String.IsEqual(Container(50).ListItem.Art(thumb),Container(50).ListItem.Art(poster)) + !String.IsEqual(Container(50).ListItem.Art(thumb),Container(50).ListItem.Art(tvshow.poster))">$INFO[Container(50).ListItem.Art(thumb)]</value>
         <value condition="!String.IsEmpty(Container(50).ListItem.EPGEventIcon)">$INFO[Container(50).ListItem.EPGEventIcon]</value>
@@ -57,6 +81,10 @@
         <value condition="!String.IsEmpty(Container(50).ListItem.Property(icon))">$INFO[Container(50).ListItem.Property(icon)]</value>
         <value condition="String.IsEqual(Container(50).ListItem.DBType,tag)">special://skin/extras/icons/tag.png</value>
         <value condition="String.IsEqual(Container(50).ListItem.DBType,director)">special://skin/extras/icons/clapperboard.png</value>
+        <value condition="String.IsEqual(Container(50).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsPictures_C50]">special://skin/extras/icons/folder-pictures-list.png</value>
+        <value condition="String.IsEqual(Container(50).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMovies_C50]">special://skin/extras/icons/folder-movies-list.png</value>
+        <value condition="String.IsEqual(Container(50).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsTvShows_C50]">special://skin/extras/icons/folder-tvshows-list.png</value>
+        <value condition="String.IsEqual(Container(50).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMusic_C50]">special://skin/extras/icons/folder-music-list.png</value>
         <value condition="String.IsEqual(Container(50).ListItem.Icon,DefaultFolder.png)">special://skin/extras/icons/folder.png</value>
         <value condition="String.IsEqual(Container(50).ListItem.Icon,DefaultPlaylist.png)">special://skin/extras/icons/list-check.png</value>
         <value condition="String.IsEqual(Container(50).ListItem.Icon,DefaultPartyMode.png)">special://skin/extras/icons/list-check.png</value>
@@ -81,6 +109,10 @@
         <value condition="!String.IsEmpty(ListItem.Property(icon))">$INFO[ListItem.Property(icon)]</value>
         <value condition="String.IsEqual(ListItem.DBType,tag)">special://skin/extras/icons/tag.png</value>
         <value condition="String.IsEqual(ListItem.DBType,director)">special://skin/extras/icons/clapperboard.png</value>
+        <value condition="String.IsEqual(ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsPictures]">special://skin/extras/icons/folder-pictures-list.png</value>
+        <value condition="String.IsEqual(ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMovies]">special://skin/extras/icons/folder-movies-list.png</value>
+        <value condition="String.IsEqual(ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsTvShows]">special://skin/extras/icons/folder-tvshows-list.png</value>
+        <value condition="String.IsEqual(ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMusic]">special://skin/extras/icons/folder-music-list.png</value>
         <value condition="String.IsEqual(ListItem.Icon,DefaultFolder.png)">special://skin/extras/icons/folder.png</value>
         <value condition="String.IsEqual(ListItem.Icon,DefaultPlaylist.png)">special://skin/extras/icons/list-check.png</value>
         <value condition="String.IsEqual(ListItem.Icon,DefaultPartyMode.png)">special://skin/extras/icons/list-check.png</value>
@@ -118,6 +150,10 @@
         <value condition="!String.IsEmpty(Container(500).ListItem.Art(poster))">$INFO[Container(500).ListItem.Art(poster)]</value>
         <value condition="!String.IsEmpty(Container(500).ListItem.Art(landscape))">$INFO[Container(500).ListItem.Art(landscape)]</value>
         <value condition="!String.IsEmpty(Container(500).ListItem.Art(fanart))">$INFO[Container(500).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Container(500).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsPictures_C500]">special://skin/extras/icons/folder-pictures.png</value>
+        <value condition="String.IsEqual(Container(500).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMovies_C500]">special://skin/extras/icons/folder-movies.png</value>
+        <value condition="String.IsEqual(Container(500).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsTvShows_C500]">special://skin/extras/icons/folder-tvshows.png</value>
+        <value condition="String.IsEqual(Container(500).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMusic_C500]">special://skin/extras/icons/folder-music.png</value>
         <value condition="!String.IsEmpty(Container(500).ListItem.Icon)">$INFO[Container(500).ListItem.Icon]</value>
     </variable>
     <variable name="Image_Circle">
@@ -131,6 +167,10 @@
         <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsPictures]">special://skin/extras/icons/folder-pictures.png</value>
+        <value condition="String.IsEqual(ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMovies]">special://skin/extras/icons/folder-movies.png</value>
+        <value condition="String.IsEqual(ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsTvShows]">special://skin/extras/icons/folder-tvshows.png</value>
+        <value condition="String.IsEqual(ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMusic]">special://skin/extras/icons/folder-music.png</value>
         <value condition="!String.IsEmpty(ListItem.Icon)">$INFO[ListItem.Icon]</value>
     </variable>
     <variable name="Image_Square_C450">
@@ -138,6 +178,10 @@
         <value condition="!String.IsEmpty(Container(450).ListItem.Art(poster))">$INFO[Container(450).ListItem.Art(poster)]</value>
         <value condition="!String.IsEmpty(Container(450).ListItem.Art(season.poster))">$INFO[Container(450).ListItem.Art(season.poster)]</value>
         <value condition="!String.IsEmpty(Container(450).ListItem.Art(tvshow.poster))">$INFO[Container(450).ListItem.Art(tvshow.poster)]</value>
+        <value condition="String.IsEqual(Container(450).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsPictures_C450]">special://skin/extras/icons/folder-pictures.png</value>
+        <value condition="String.IsEqual(Container(450).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMovies_C450]">special://skin/extras/icons/folder-movies.png</value>
+        <value condition="String.IsEqual(Container(450).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsTvShows_C450]">special://skin/extras/icons/folder-tvshows.png</value>
+        <value condition="String.IsEqual(Container(450).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMusic_C450]">special://skin/extras/icons/folder-music.png</value>
         <value condition="!String.IsEmpty(Container(450).ListItem.Icon)">$INFO[Container(450).ListItem.Icon]</value>
         <value condition="!String.IsEmpty(Container(450).ListItem.Property(fallback.icon))">$INFO[Container(450).ListItem.Property(fallback.icon)]</value>
     </variable>
@@ -146,6 +190,10 @@
         <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(season.poster))">$INFO[ListItem.Art(season.poster)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(tvshow.poster))">$INFO[ListItem.Art(tvshow.poster)]</value>
+        <value condition="String.IsEqual(ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsPictures]">special://skin/extras/icons/folder-pictures.png</value>
+        <value condition="String.IsEqual(ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMovies]">special://skin/extras/icons/folder-movies.png</value>
+        <value condition="String.IsEqual(ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsTvShows]">special://skin/extras/icons/folder-tvshows.png</value>
+        <value condition="String.IsEqual(ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMusic]">special://skin/extras/icons/folder-music.png</value>
         <value condition="!String.IsEmpty(ListItem.Icon)">$INFO[ListItem.Icon]</value>
         <value condition="!String.IsEmpty(ListItem.Property(fallback.icon))">$INFO[ListItem.Property(fallback.icon)]</value>
     </variable>
@@ -154,6 +202,10 @@
         <value condition="!String.IsEmpty(Container.ListItem.Art(poster))">$INFO[Container.ListItem.Art(poster)]</value>
         <value condition="!String.IsEmpty(Container.ListItem.Art(season.poster))">$INFO[Container.ListItem.Art(season.poster)]</value>
         <value condition="!String.IsEmpty(Container.ListItem.Art(tvshow.poster))">$INFO[Container.ListItem.Art(tvshow.poster)]</value>
+        <value condition="String.IsEqual(Container.ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsPictures]">special://skin/extras/icons/folder-pictures.png</value>
+        <value condition="String.IsEqual(Container.ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMovies]">special://skin/extras/icons/folder-movies.png</value>
+        <value condition="String.IsEqual(Container.ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsTvShows]">special://skin/extras/icons/folder-tvshows.png</value>
+        <value condition="String.IsEqual(Container.ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMusic]">special://skin/extras/icons/folder-music.png</value>
         <value condition="!String.IsEmpty(Container.ListItem.Icon)">$INFO[Container.ListItem.Icon]</value>
         <value condition="!String.IsEmpty(Container.ListItem.Property(fallback.icon))">$INFO[Container.ListItem.Property(fallback.icon)]</value>
     </variable>
@@ -162,6 +214,10 @@
         <value condition="!String.IsEmpty(Container(52).ListItem.Art(poster))">$INFO[Container(52).ListItem.Art(poster)]</value>
         <value condition="!String.IsEmpty(Container(52).ListItem.Art(season.poster))">$INFO[Container(52).ListItem.Art(season.poster)]</value>
         <value condition="!String.IsEmpty(Container(52).ListItem.Art(tvshow.poster))">$INFO[Container(52).ListItem.Art(tvshow.poster)]</value>
+        <value condition="String.IsEqual(Container(52).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsPictures_C52]">special://skin/extras/icons/folder-pictures.png</value>
+        <value condition="String.IsEqual(Container(52).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMovies_C52]">special://skin/extras/icons/folder-movies.png</value>
+        <value condition="String.IsEqual(Container(52).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsTvShows_C52]">special://skin/extras/icons/folder-tvshows.png</value>
+        <value condition="String.IsEqual(Container(52).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMusic_C52]">special://skin/extras/icons/folder-music.png</value>
         <value condition="!String.IsEmpty(Container(52).ListItem.Icon)">$INFO[Container(52).ListItem.Icon]</value>
         <value condition="!String.IsEmpty(Container(52).ListItem.Property(fallback.icon))">$INFO[Container(52).ListItem.Property(fallback.icon)]</value>
     </variable>
@@ -170,6 +226,10 @@
         <value condition="!String.IsEmpty(Container(450).ListItem.Art(poster))">$INFO[Container(450).ListItem.Art(poster)]</value>
         <value condition="!String.IsEmpty(Container(450).ListItem.Art(season.poster))">$INFO[Container(450).ListItem.Art(season.poster)]</value>
         <value condition="!String.IsEmpty(Container(450).ListItem.Art(tvshow.poster))">$INFO[Container(450).ListItem.Art(tvshow.poster)]</value>
+        <value condition="String.IsEqual(Container(450).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsPictures_C450]">special://skin/extras/icons/folder-pictures.png</value>
+        <value condition="String.IsEqual(Container(450).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMovies_C450]">special://skin/extras/icons/folder-movies.png</value>
+        <value condition="String.IsEqual(Container(450).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsTvShows_C450]">special://skin/extras/icons/folder-tvshows.png</value>
+        <value condition="String.IsEqual(Container(450).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMusic_C450]">special://skin/extras/icons/folder-music.png</value>
         <value condition="!String.IsEmpty(Container(450).ListItem.Icon)">$INFO[Container(450).ListItem.Icon]</value>
         <value condition="!String.IsEmpty(Container(450).ListItem.Property(fallback.icon))">$INFO[Container(450).ListItem.Property(fallback.icon)]</value>
     </variable>
@@ -178,6 +238,10 @@
         <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(season.poster))">$INFO[ListItem.Art(season.poster)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(tvshow.poster))">$INFO[ListItem.Art(tvshow.poster)]</value>
+        <value condition="String.IsEqual(ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsPictures]">special://skin/extras/icons/folder-pictures.png</value>
+        <value condition="String.IsEqual(ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMovies]">special://skin/extras/icons/folder-movies.png</value>
+        <value condition="String.IsEqual(ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsTvShows]">special://skin/extras/icons/folder-tvshows.png</value>
+        <value condition="String.IsEqual(ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMusic]">special://skin/extras/icons/folder-music.png</value>
         <value condition="!String.IsEmpty(ListItem.Icon)">$INFO[ListItem.Icon]</value>
         <value condition="!String.IsEmpty(ListItem.Property(fallback.icon))">$INFO[ListItem.Property(fallback.icon)]</value>
     </variable>
@@ -186,6 +250,10 @@
         <value condition="!String.IsEmpty(Container.ListItem.Art(poster))">$INFO[Container.ListItem.Art(poster)]</value>
         <value condition="!String.IsEmpty(Container.ListItem.Art(season.poster))">$INFO[Container.ListItem.Art(season.poster)]</value>
         <value condition="!String.IsEmpty(Container.ListItem.Art(tvshow.poster))">$INFO[Container.ListItem.Art(tvshow.poster)]</value>
+        <value condition="String.IsEqual(Container.ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsPictures]">special://skin/extras/icons/folder-pictures.png</value>
+        <value condition="String.IsEqual(Container.ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMovies]">special://skin/extras/icons/folder-movies.png</value>
+        <value condition="String.IsEqual(Container.ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsTvShows]">special://skin/extras/icons/folder-tvshows.png</value>
+        <value condition="String.IsEqual(Container.ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMusic]">special://skin/extras/icons/folder-music.png</value>
         <value condition="!String.IsEmpty(Container.ListItem.Icon)">$INFO[Container.ListItem.Icon]</value>
         <value condition="!String.IsEmpty(Container.ListItem.Property(fallback.icon))">$INFO[Container.ListItem.Property(fallback.icon)]</value>
     </variable>
@@ -233,6 +301,10 @@
         <value condition="!String.IsEmpty(Container(51).ListItem.Art(fanart))">$INFO[Container(51).ListItem.Art(fanart)]</value>
         <value condition="!String.IsEmpty(Container(51).ListItem.Art(tvshow.fanart))">$INFO[Container(51).ListItem.Art(tvshow.fanart)]</value>
         <value condition="!String.IsEmpty(Container(51).ListItem.EPGEventIcon)">$INFO[Container(51).ListItem.EPGEventIcon]</value>
+        <value condition="String.IsEqual(Container(51).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsPictures_C51]">special://skin/extras/icons/folder-pictures.png</value>
+        <value condition="String.IsEqual(Container(51).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMovies_C51]">special://skin/extras/icons/folder-movies.png</value>
+        <value condition="String.IsEqual(Container(51).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsTvShows_C51]">special://skin/extras/icons/folder-tvshows.png</value>
+        <value condition="String.IsEqual(Container(51).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMusic_C51]">special://skin/extras/icons/folder-music.png</value>
         <value condition="!String.IsEmpty(Container(51).ListItem.Art(thumb))">$INFO[Container(51).ListItem.Art(thumb)]</value>
         <value condition="!String.IsEmpty(Container(51).ListItem.Icon)">$INFO[Container(51).ListItem.Icon]</value>
     </variable>
@@ -246,6 +318,10 @@
         <value condition="!String.IsEmpty(Container(513).ListItem.Art(fanart))">$INFO[Container(513).ListItem.Art(fanart)]</value>
         <value condition="!String.IsEmpty(Container(513).ListItem.Art(tvshow.fanart))">$INFO[Container(513).ListItem.Art(tvshow.fanart)]</value>
         <value condition="!String.IsEmpty(Container(513).ListItem.EPGEventIcon)">$INFO[Container(513).ListItem.EPGEventIcon]</value>
+        <value condition="String.IsEqual(Container(513).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsPictures_C513]">special://skin/extras/icons/folder-pictures.png</value>
+        <value condition="String.IsEqual(Container(513).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMovies_C513]">special://skin/extras/icons/folder-movies.png</value>
+        <value condition="String.IsEqual(Container(513).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsTvShows_C513]">special://skin/extras/icons/folder-tvshows.png</value>
+        <value condition="String.IsEqual(Container(513).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMusic_C513]">special://skin/extras/icons/folder-music.png</value>
         <value condition="!String.IsEmpty(Container(513).ListItem.Art(thumb))">$INFO[Container(513).ListItem.Art(thumb)]</value>
         <value condition="!String.IsEmpty(Container(513).ListItem.Icon)">$INFO[Container(513).ListItem.Icon]</value>
     </variable>
@@ -259,6 +335,10 @@
         <value condition="!String.IsEmpty(Container(450).ListItem.Art(fanart))">$INFO[Container(450).ListItem.Art(fanart)]</value>
         <value condition="!String.IsEmpty(Container(450).ListItem.Art(tvshow.fanart))">$INFO[Container(450).ListItem.Art(tvshow.fanart)]</value>
         <value condition="!String.IsEmpty(Container(450).ListItem.EPGEventIcon)">$INFO[Container(450).ListItem.EPGEventIcon]</value>
+        <value condition="String.IsEqual(Container(450).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsPictures_C450]">special://skin/extras/icons/folder-pictures.png</value>
+        <value condition="String.IsEqual(Container(450).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMovies_C450]">special://skin/extras/icons/folder-movies.png</value>
+        <value condition="String.IsEqual(Container(450).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsTvShows_C450]">special://skin/extras/icons/folder-tvshows.png</value>
+        <value condition="String.IsEqual(Container(450).ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMusic_C450]">special://skin/extras/icons/folder-music.png</value>
         <value condition="!String.IsEmpty(Container(450).ListItem.Art(thumb))">$INFO[Container(450).ListItem.Art(thumb)]</value>
         <value condition="!String.IsEmpty(Container(450).ListItem.Icon)">$INFO[Container(450).ListItem.Icon]</value>
     </variable>
@@ -272,6 +352,10 @@
         <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
         <value condition="!String.IsEmpty(ListItem.EPGEventIcon)">$INFO[ListItem.EPGEventIcon]</value>
+        <value condition="String.IsEqual(ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsPictures]">special://skin/extras/icons/folder-pictures.png</value>
+        <value condition="String.IsEqual(ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMovies]">special://skin/extras/icons/folder-movies.png</value>
+        <value condition="String.IsEqual(ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsTvShows]">special://skin/extras/icons/folder-tvshows.png</value>
+        <value condition="String.IsEqual(ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMusic]">special://skin/extras/icons/folder-music.png</value>
         <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
         <value condition="!String.IsEmpty(ListItem.Icon)">$INFO[ListItem.Icon]</value>
     </variable>
@@ -285,6 +369,10 @@
         <value condition="!String.IsEmpty(Container.ListItem.Art(fanart))">$INFO[Container.ListItem.Art(fanart)]</value>
         <value condition="!String.IsEmpty(Container.ListItem.Art(tvshow.fanart))">$INFO[Container.ListItem.Art(tvshow.fanart)]</value>
         <value condition="!String.IsEmpty(Container.ListItem.EPGEventIcon)">$INFO[Container.ListItem.EPGEventIcon]</value>
+        <value condition="String.IsEqual(Container.ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsPictures]">special://skin/extras/icons/folder-pictures.png</value>
+        <value condition="String.IsEqual(Container.ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMovies]">special://skin/extras/icons/folder-movies.png</value>
+        <value condition="String.IsEqual(Container.ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsTvShows]">special://skin/extras/icons/folder-tvshows.png</value>
+        <value condition="String.IsEqual(Container.ListItem.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMusic]">special://skin/extras/icons/folder-music.png</value>
         <value condition="!String.IsEmpty(Container.ListItem.Art(thumb))">$INFO[Container.ListItem.Art(thumb)]</value>
         <value condition="!String.IsEmpty(Container.ListItem.Icon)">$INFO[Container.ListItem.Icon]</value>
     </variable>

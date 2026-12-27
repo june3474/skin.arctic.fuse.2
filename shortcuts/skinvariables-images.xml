@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
 
+    <!-- Folder icons by content type. Kodi gives every folder without artwork the same DefaultFolder.png, so these
+         expressions tell what a folder holds; the Image_ variables below use them, only when ListItem.Icon is
+         DefaultFolder.png, to pick extras/icons/folder-*.png. A folder that matches none keeps DefaultFolder.png.
+         The item's own data (PictureLib kind, DBType, library path) comes first because it also holds in home widgets.
+         The window checks are for plain file folders, which carry no type of their own; Container.Content describes the
+         list of the media window, not a widget, so it only counts while the videos window is open.
+         containers must include every container of the variables that use them, as {cid} adds the same suffix. -->
+    <expression name="Exp_Folder_IsPictures" containers="50,51,52,450,500">[!String.IsEmpty({listitem}.Property(picturelib.kind)) | String.StartsWith({listitem}.FolderPath,plugin://script.picturelib) | Window.IsVisible(pictures)]</expression>
+    <expression name="Exp_Folder_IsMovies" containers="50,51,52,450,500">[String.IsEqual({listitem}.DBType,movie) | String.IsEqual({listitem}.DBType,set) | String.StartsWith({listitem}.FolderPath,videodb://movies) | String.StartsWith({listitem}.FolderPath,videodb://recentlyaddedmovies) | [Window.IsVisible(videos) + [Container.Content(movies) | Container.Content(sets)]]]</expression>
+    <expression name="Exp_Folder_IsTvShows" containers="50,51,52,450,500">[String.IsEqual({listitem}.DBType,tvshow) | String.IsEqual({listitem}.DBType,season) | String.StartsWith({listitem}.FolderPath,videodb://tvshows) | String.StartsWith({listitem}.FolderPath,videodb://inprogresstvshows) | String.StartsWith({listitem}.FolderPath,videodb://recentlyaddedepisodes) | [Window.IsVisible(videos) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)]]]</expression>
+    <expression name="Exp_Folder_IsMusic" containers="50,51,52,450,500">[String.StartsWith({listitem}.FolderPath,musicdb://) | Window.IsVisible(music)]</expression>
+
     <!-- Images -->
     <variable name="Image_MediaList_Thumb" containers="50">
         <value condition="[String.IsEqual({listitem}.DBType,episode) | String.IsEqual({listitem}.DBType,video) | String.IsEqual({listitem}.DBType,musicvideo)] + !String.IsEmpty({listitem}.Art(thumb)) + !String.IsEqual({listitem}.Icon,{listitem}.Art(fanart)) + !String.IsEqual({listitem}.Icon,OverlaySpoiler.png) + !String.IsEqual({listitem}.Art(thumb),{listitem}.Art(poster)) + !String.IsEqual({listitem}.Art(thumb),{listitem}.Art(tvshow.poster))">$INFO[{listitem}.Art(thumb)]</value>
@@ -42,6 +54,12 @@
         <value condition="!String.IsEmpty({listitem}.Property(icon))">$INFO[{listitem}.Property(icon)]</value>
         <value condition="String.IsEqual({listitem}.DBType,tag)">special://skin/extras/icons/tag.png</value>
         <value condition="String.IsEqual({listitem}.DBType,director)">special://skin/extras/icons/clapperboard.png</value>
+        <!-- Folder without artwork: icon of its content type (Exp_Folder_Is* above). The -list icons have a
+             smaller margin and a larger symbol than the card ones, as the list draws them very small. -->
+        <value condition="String.IsEqual({listitem}.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsPictures{cid}]">special://skin/extras/icons/folder-pictures-list.png</value>
+        <value condition="String.IsEqual({listitem}.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMovies{cid}]">special://skin/extras/icons/folder-movies-list.png</value>
+        <value condition="String.IsEqual({listitem}.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsTvShows{cid}]">special://skin/extras/icons/folder-tvshows-list.png</value>
+        <value condition="String.IsEqual({listitem}.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMusic{cid}]">special://skin/extras/icons/folder-music-list.png</value>
         <value condition="String.IsEqual({listitem}.Icon,DefaultFolder.png)">special://skin/extras/icons/folder.png</value>
         <value condition="String.IsEqual({listitem}.Icon,DefaultPlaylist.png)">special://skin/extras/icons/list-check.png</value>
         <value condition="String.IsEqual({listitem}.Icon,DefaultPartyMode.png)">special://skin/extras/icons/list-check.png</value>
@@ -69,6 +87,11 @@
         <value condition="!String.IsEmpty({listitem}.Art(poster))">$INFO[{listitem}.Art(poster)]</value>
         <value condition="!String.IsEmpty({listitem}.Art(landscape))">$INFO[{listitem}.Art(landscape)]</value>
         <value condition="!String.IsEmpty({listitem}.Art(fanart))">$INFO[{listitem}.Art(fanart)]</value>
+        <!-- Folder without artwork: icon of its content type (Exp_Folder_Is* above) -->
+        <value condition="String.IsEqual({listitem}.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsPictures{cid}]">special://skin/extras/icons/folder-pictures.png</value>
+        <value condition="String.IsEqual({listitem}.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMovies{cid}]">special://skin/extras/icons/folder-movies.png</value>
+        <value condition="String.IsEqual({listitem}.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsTvShows{cid}]">special://skin/extras/icons/folder-tvshows.png</value>
+        <value condition="String.IsEqual({listitem}.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMusic{cid}]">special://skin/extras/icons/folder-music.png</value>
         <value condition="!String.IsEmpty({listitem}.Icon)">$INFO[{listitem}.Icon]</value>
     </variable>
 
@@ -77,6 +100,11 @@
         <value condition="!String.IsEmpty({listitem}.Art(poster))">$INFO[{listitem}.Art(poster)]</value>
         <value condition="!String.IsEmpty({listitem}.Art(season.poster))">$INFO[{listitem}.Art(season.poster)]</value>
         <value condition="!String.IsEmpty({listitem}.Art(tvshow.poster))">$INFO[{listitem}.Art(tvshow.poster)]</value>
+        <!-- Folder without artwork: icon of its content type (Exp_Folder_Is* above) -->
+        <value condition="String.IsEqual({listitem}.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsPictures{cid}]">special://skin/extras/icons/folder-pictures.png</value>
+        <value condition="String.IsEqual({listitem}.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMovies{cid}]">special://skin/extras/icons/folder-movies.png</value>
+        <value condition="String.IsEqual({listitem}.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsTvShows{cid}]">special://skin/extras/icons/folder-tvshows.png</value>
+        <value condition="String.IsEqual({listitem}.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMusic{cid}]">special://skin/extras/icons/folder-music.png</value>
         <value condition="!String.IsEmpty({listitem}.Icon)">$INFO[{listitem}.Icon]</value>
         <value condition="!String.IsEmpty({listitem}.Property(fallback.icon))">$INFO[{listitem}.Property(fallback.icon)]</value>
     </variable>
@@ -86,6 +114,11 @@
         <value condition="!String.IsEmpty({listitem}.Art(poster))">$INFO[{listitem}.Art(poster)]</value>
         <value condition="!String.IsEmpty({listitem}.Art(season.poster))">$INFO[{listitem}.Art(season.poster)]</value>
         <value condition="!String.IsEmpty({listitem}.Art(tvshow.poster))">$INFO[{listitem}.Art(tvshow.poster)]</value>
+        <!-- Folder without artwork: icon of its content type (Exp_Folder_Is* above) -->
+        <value condition="String.IsEqual({listitem}.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsPictures{cid}]">special://skin/extras/icons/folder-pictures.png</value>
+        <value condition="String.IsEqual({listitem}.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMovies{cid}]">special://skin/extras/icons/folder-movies.png</value>
+        <value condition="String.IsEqual({listitem}.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsTvShows{cid}]">special://skin/extras/icons/folder-tvshows.png</value>
+        <value condition="String.IsEqual({listitem}.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMusic{cid}]">special://skin/extras/icons/folder-music.png</value>
         <value condition="!String.IsEmpty({listitem}.Icon)">$INFO[{listitem}.Icon]</value>
         <value condition="!String.IsEmpty({listitem}.Property(fallback.icon))">$INFO[{listitem}.Property(fallback.icon)]</value>
     </variable>
@@ -114,6 +147,11 @@
         <value condition="!String.IsEmpty({listitem}.Art(fanart))">$INFO[{listitem}.Art(fanart)]</value>
         <value condition="!String.IsEmpty({listitem}.Art(tvshow.fanart))">$INFO[{listitem}.Art(tvshow.fanart)]</value>
         <value condition="!String.IsEmpty({listitem}.EPGEventIcon)">$INFO[{listitem}.EPGEventIcon]</value>
+        <!-- Folder without artwork: icon of its content type (Exp_Folder_Is* above) -->
+        <value condition="String.IsEqual({listitem}.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsPictures{cid}]">special://skin/extras/icons/folder-pictures.png</value>
+        <value condition="String.IsEqual({listitem}.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMovies{cid}]">special://skin/extras/icons/folder-movies.png</value>
+        <value condition="String.IsEqual({listitem}.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsTvShows{cid}]">special://skin/extras/icons/folder-tvshows.png</value>
+        <value condition="String.IsEqual({listitem}.Icon,DefaultFolder.png) + $EXP[Exp_Folder_IsMusic{cid}]">special://skin/extras/icons/folder-music.png</value>
         <value condition="!String.IsEmpty({listitem}.Art(thumb))">$INFO[{listitem}.Art(thumb)]</value>
         <value condition="!String.IsEmpty({listitem}.Icon)">$INFO[{listitem}.Icon]</value>
     </variable>
