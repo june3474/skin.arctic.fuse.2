@@ -98,7 +98,7 @@
     <!-- Spotlight info panel for PictureLib pictures, used instead of Info_Panel. -->
     <!-- Shows Info 1 as the title and Info 2 below it, right aligned at the right edge of the screen -->
     <!-- (right margin = left margin of Info_Panel), because the file name and the picture details say little about a photo. -->
-    <!-- The background mask is mirrored to match (Background_Main_Overlay). -->
+    <!-- The background mask has its main dark area on the right to match (Background_Main_Overlay). -->
     <!-- Keeps the vertical slots of Info_Panel (spotlight params), with the plot slot as a small fixed space. -->
     <!-- The grouplist is bottom aligned, so top 65 moves the whole stack 65px below Info_Panel's. -->
     <!-- The widgets below are separate controls, so moving this panel does not move them. -->
