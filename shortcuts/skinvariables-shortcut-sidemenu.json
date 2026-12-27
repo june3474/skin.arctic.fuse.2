@@ -147,7 +147,7 @@
     },
     {
         "label": "$LOCALIZE[1]",
-        "icon": "special://skin/extras/icons/pictures.png",
+        "icon": "special://skin/extras/icons/picture.png",
         "path": "ActivateWindow(pictures)",
         "condition": "System.HasAddon(script.picturelib) + System.AddonIsEnabled(script.picturelib)",
         "target": "",

@@ -16,7 +16,7 @@
         "DefaultAudio.png": "special://skin/extras/icons/songs.png",
         "DefaultMusicAlbums.png": "special://skin/extras/icons/songs.png",
         "DefaultMusicVideos.png": "special://skin/extras/icons/musicvideo.png",
-        "DefaultPicture.png": "special://skin/extras/icons/pictures.png",
+        "DefaultPicture.png": "special://skin/extras/icons/picture.png",
         "DefaultProgram.png": "special://skin/extras/icons/addons.png",
         "DefaultDVDFull.png": "special://skin/extras/icons/cd.png",
         "DefaultFolder.png": "special://skin/extras/icons/folder.png",
@@ -95,7 +95,7 @@
         {
             "name": "Pictures",
             "path": "grouping://shortcuts/pictures/library/",
-            "icon": "special://skin/extras/icons/pictures.png",
+            "icon": "special://skin/extras/icons/picture.png",
             "link": "false",
             "node": "pictures",
             "rule": "String.IsEqual(Window(Home).Property(Shortcuts.Groupings.Links),Links) + System.HasAddon(script.picturelib)"
@@ -776,7 +776,7 @@
         {
             "name": "Pictures Hub",
             "path": "ActivateWindow(1106)",
-            "icon": "special://skin/extras/icons/pictures.png",
+            "icon": "special://skin/extras/icons/picture.png",
             "link": "true"
         },
         {
