@@ -52,7 +52,10 @@
             <onright>SetFocus(50)</onright>
             <onright>Action(NextLetter)</onright>
             <onright>SetFocus(610)</onright>
-            <onfocus condition="!$EXP[Exp_IsAlphabetStrip] + !Integer.IsEqual(Container.NumPages,1)">SetFocus(60)</onfocus>
+            <!-- To the scrollbar, or past it to the letter filter when a combined view's row has nothing to scroll:
+                 focusing the scrollbar fails then, and down would not get to the view options (8000) below. -->
+            <onfocus condition="!$EXP[Exp_IsAlphabetStrip] + !Integer.IsEqual(Container.NumPages,1) + !$EXP[Exp_View_CombinedRow_IsOnePage]">SetFocus(60)</onfocus>
+            <onfocus condition="!$EXP[Exp_IsAlphabetStrip] + !Integer.IsEqual(Container.NumPages,1) + $EXP[Exp_View_CombinedRow_IsOnePage]">SetFocus(600,$VAR[Action_View_Filter_Focus],absolute)</onfocus>
             <onfocus condition="Integer.IsEqual(Container.NumPages,1) + String.IsEmpty(Control.GetLabel(19).index(1))">SetFocus(8000)</onfocus>
             <onfocus condition="Integer.IsEqual(Container.NumPages,1) + !String.IsEmpty(Control.GetLabel(19).index(1))">SetFocus(600,$VAR[Action_View_Filter_Focus],absolute)</onfocus>
         </include>
