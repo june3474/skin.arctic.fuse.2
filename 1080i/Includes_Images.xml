@@ -654,7 +654,7 @@
     </variable>
 
     <variable name="Image_Overlay_List">
-        <!-- PictureLib video clips with a date: the video icon of the card views without the ring, colored like the other
+        <!-- PictureLib video clips: the video icon of the card views without the ring, colored like the other
              list icons. First, so that it replaces the play, progress and watched values below. -->
         <value condition="$EXP[Exp_IsPictureLibVideo]">special://skin/extras/textures/indicator-video.png</value>
         <value condition="ListItem.IsPlaying">indicator/play.png</value>

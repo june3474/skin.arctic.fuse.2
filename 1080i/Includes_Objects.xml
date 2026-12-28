@@ -1139,10 +1139,10 @@
                 <!-- Folder items of the PictureLib add-on (script.picturelib). The values are all the folder kinds it sets;
                      its picture items have no picturelib.kind. List views have the same list in Image_Overlay_List. -->
                 <param name="picture">String.IsEqual($PARAM[listitem].Property(picturelib.kind),album) | String.IsEqual($PARAM[listitem].Property(picturelib.kind),folder) | String.IsEqual($PARAM[listitem].Property(picturelib.kind),node) | String.IsEqual($PARAM[listitem].Property(picturelib.kind),lastfolder) | String.IsEqual($PARAM[listitem].Property(picturelib.kind),year) | String.IsEqual($PARAM[listitem].Property(picturelib.kind),city)</param>
-                <!-- Video clips of the PictureLib add-on that have a date. It sets picturelib.media_type on its picture and
-                     clip items only, not on folders, so this never matches together with "picture". List views have the same
-                     condition in Exp_IsPictureLibVideo. -->
-                <param name="video">String.IsEqual($PARAM[listitem].Property(picturelib.media_type),video) + !String.IsEmpty($PARAM[listitem].Property(picturelib.date))</param>
+                <!-- Video clips of the PictureLib add-on. It sets picturelib.media_type on its picture and clip items
+                     only, not on folders, so this never matches together with "picture". List views have the same condition
+                     in Exp_IsPictureLibVideo. -->
+                <param name="video">String.IsEqual($PARAM[listitem].Property(picturelib.media_type),video)</param>
             </include>
         </definition>
     </include>
