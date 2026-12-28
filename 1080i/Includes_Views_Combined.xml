@@ -154,6 +154,11 @@
         <left>40</left>
         <top>535</top>
         <height>60</height>
+        <!-- 7 x 200 (itemlayout_w), one slot for each tab of Categories_Selector_FakeList_Items_7. It takes over
+             from the 800 in Categories_Selector, as Kodi uses the first width it finds. Kodi numbers only the
+             items that the list lays out, any other keeps CurrentItem 1: with 800 the tabs 5 to 7 passed for the
+             current one, and were highlighted too, while the first tab was selected. -->
+        <width>1400</width>
         <!-- Up as from the standard rows, down to the row below -->
         <include content="Action_View_Movement_OnUp">
             <param name="id">$PARAM[id]2</param>

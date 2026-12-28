@@ -253,7 +253,9 @@
 
     <!-- 7 items at a time (Categories_Selector_FakeList_Items shows 4): the current one and the 6 after it.
          The ones before it fill in only where there are fewer than 6 after it, position -k when the item
-         (7 - k) ahead is missing, so the 7 stay on screen up to the end of the list. -->
+         (7 - k) ahead is missing, so the 7 stay on screen up to the end of the list.
+         The list itself must be wide enough for 7 items, see the width in
+         View_Combined_List_Horz_Selector_Content. -->
     <include name="Categories_Selector_FakeList_Items_7">
         <include content="$PARAM[include]">
             <param name="visible">String.IsEmpty(Container($PARAM[id]).ListItemNoWrap(1).CurrentItem)</param>
