@@ -24,6 +24,10 @@
         <param name="diffuse">diffuse/flixart/flixart.png</param>
         <param name="aspectratio">scale</param>
         <param name="fadetime">background_fadetime</param>
+        <!-- The item artwork from TMDbHelper, unless the caller has its own (Background_Combined_Artwork).
+             fallback is shown when the texture is empty or its file does not load -->
+        <param name="texture">$VAR[Image_Foreground]</param>
+        <param name="fallback" />
         <definition>
             <control type="image">
                 <fadetime>$PARAM[fadetime]</fadetime>
@@ -32,7 +36,7 @@
                 <height>$PARAM[flixart_size_h]</height>
                 <width>$PARAM[flixart_size_w]</width>
                 <aspectratio scalediffuse="false" align="$PARAM[align]" aligny="$PARAM[aligny]">$PARAM[aspectratio]</aspectratio>
-                <texture background="true" diffuse="$PARAM[diffuse]">$VAR[Image_Foreground]</texture>
+                <texture background="true" diffuse="$PARAM[diffuse]" fallback="$PARAM[fallback]">$PARAM[texture]</texture>
                 <animation effect="fade" start="100" end="0" reversible="false" time="300" condition="$EXP[Exp_BackgroundArtwork_IsHidden]">Conditional</animation>
                 <animation effect="fade" start="0" end="100" reversible="false" delay="300" time="background_fadetime" condition="!$EXP[Exp_BackgroundArtwork_IsHidden]">Conditional</animation>
                 <include>Background_NotVideo</include>
@@ -43,11 +47,12 @@
     <include name="Background_Fanart">
         <param name="fadetime">background_fadetime</param>
         <param name="texture">$VAR[Image_Foreground]</param>
+        <param name="fallback" /> <!-- As in Background_FlixArt -->
         <definition>
             <control type="image">
                 <fadetime>$PARAM[fadetime]</fadetime>
                 <aspectratio scalediffuse="false">scale</aspectratio>
-                <texture background="true">$PARAM[texture]</texture>
+                <texture background="true" fallback="$PARAM[fallback]">$PARAM[texture]</texture>
                 <animation effect="fade" start="100" end="0" reversible="false" time="300" condition="$EXP[Exp_BackgroundArtwork_IsHidden]">Conditional</animation>
                 <animation effect="fade" start="0" end="100" reversible="false" delay="300" time="background_fadetime" condition="!$EXP[Exp_BackgroundArtwork_IsHidden]">Conditional</animation>
                 <include>Background_NotVideo</include>
@@ -57,18 +62,106 @@
 
     <include name="Background_Artwork">
         <param name="fadetime">background_fadetime</param>
+        <!-- Passed on to the control of each artwork style, see Background_FlixArt -->
+        <param name="texture">$VAR[Image_Foreground]</param>
+        <param name="fallback" />
         <definition>
             <include content="Background_FlixArt" condition="Skin.HasSetting(TMDbHelper.EnableBlur) + !Skin.String(Background.ArtworkStyle,Simple)">
                 <param name="fadetime">$PARAM[fadetime]</param>
+                <param name="texture">$PARAM[texture]</param>
+                <param name="fallback">$PARAM[fallback]</param>
             </include>
             <include content="Background_FlixArt" condition="Skin.String(Background.ArtworkStyle,Simple)">
                 <param name="fadetime">$PARAM[fadetime]</param>
+                <param name="texture">$PARAM[texture]</param>
+                <param name="fallback">$PARAM[fallback]</param>
                 <param name="diffuse">diffuse/flixart/flixart_new.png</param>
             </include>
             <include content="Background_Fanart" condition="!Skin.HasSetting(TMDbHelper.EnableBlur) + !Skin.String(Background.ArtworkStyle,Simple)">
                 <param name="fadetime">$PARAM[fadetime]</param>
+                <param name="texture">$PARAM[texture]</param>
+                <param name="fallback">$PARAM[fallback]</param>
             </include>
         </definition>
+    </include>
+
+    <!-- Artwork of a combined view, from the current item of its row ($PARAM[id]3). That is the first item while
+         the grouping tabs ($PARAM[id]2) have focus. TMDbHelper cannot supply it there: it looks at the tab
+         itself, a grouping folder without fanart.
+         One of three images is shown: the fanart of the item, or without fanart the fallback of its type, music
+         video or picture. For items of any other type without fanart none is, and the normal background below
+         stays. Should a fallback file be missing, Image_SimpleBackground takes over: the Background.Image
+         setting, or default.jpg when that is not set. -->
+    <include name="Background_Combined_Artwork">
+        <definition>
+            <control type="group">
+                <visible>Control.IsVisible($PARAM[id]2) + !Integer.IsEqual(Container($PARAM[id]3).NumItems,0)</visible>
+                <!-- With blur on TMDbHelper supplies the artwork of the row's items, so this is for the tabs
+                     only, which clear WidgetContainer. With blur off it supplies none, so this is for the row
+                     too: the fanart would otherwise go away on the way down from the tabs. -->
+                <visible>!Skin.HasSetting(TMDbHelper.EnableBlur) | String.IsEmpty(Window.Property(TMDbHelper.WidgetContainer))</visible>
+                <include content="Background_Combined_Artwork_Image">
+                    <param name="visible">!String.IsEmpty(Container($PARAM[id]3).ListItem.Art(fanart))</param>
+                    <param name="texture">$INFO[Container($PARAM[id]3).ListItem.Art(fanart)]</param>
+                </include>
+                <!-- Music videos: DBType is that of the row's item, and decides under grouping tabs such as the years.
+                     Container.Content is that of the window's own list, the tabs, not of the row. It is for a musicvideos
+                     list of folders in a combined view, where the items in the row may come without a DBType. -->
+                <include content="Background_Combined_Artwork_Image">
+                    <param name="visible">String.IsEmpty(Container($PARAM[id]3).ListItem.Art(fanart)) + [String.IsEqual(Container($PARAM[id]3).ListItem.DBType,musicvideo) | Container.Content(musicvideos)]</param>
+                    <param name="texture">special://skin/extras/backgrounds/fallbacks/home-video.jpg</param>
+                </include>
+                <!-- Pictures: the window alone decides, as pictures, their folders and PictureLib items all open in the
+                     pictures window. Music videos never do, so this cannot show together with home-video.jpg.
+                     Needs a combined view for the images content: skinviewtypes.json offers none for it so far. -->
+                <include content="Background_Combined_Artwork_Image">
+                    <param name="visible">String.IsEmpty(Container($PARAM[id]3).ListItem.Art(fanart)) + Window.IsVisible(pictures)</param>
+                    <param name="texture">special://skin/extras/backgrounds/fallbacks/pictures.jpg</param>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Background_Combined_Artwork_Image">
+        <definition>
+            <control type="group">
+                <visible>$PARAM[visible]</visible>
+                <animation effect="fade" start="0" end="100" time="background_fadetime">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="background_fadetime">Hidden</animation>
+                <include content="Background_Artwork">
+                    <param name="texture">$PARAM[texture]</param>
+                    <param name="fallback">$VAR[Image_SimpleBackground]</param>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- include_layer of the media windows' Background (View_Main): one layer per combined view in use -->
+    <include name="Background_Combined">
+        <include content="Background_Combined_Artwork" condition="$EXP[Exp_View_502_Include]">
+            <param name="id">50</param>
+        </include>
+        <include content="Background_Combined_Artwork" condition="$EXP[Exp_View_512_Include]">
+            <param name="id">51</param>
+        </include>
+        <include content="Background_Combined_Artwork" condition="$EXP[Exp_View_522_Include]">
+            <param name="id">52</param>
+        </include>
+        <include content="Background_Combined_Artwork" condition="$EXP[Exp_View_532_Include]">
+            <param name="id">53</param>
+        </include>
+        <include content="Background_Combined_Artwork" condition="$EXP[Exp_View_542_Include]">
+            <param name="id">54</param>
+        </include>
+        <include content="Background_Combined_Artwork" condition="$EXP[Exp_View_572_Include]">
+            <param name="id">57</param>
+        </include>
+        <include content="Background_Combined_Artwork" condition="$EXP[Exp_View_582_Include]">
+            <param name="id">58</param>
+        </include>
+        <include content="Background_Combined_Artwork" condition="$EXP[Exp_View_592_Include]">
+            <param name="id">59</param>
+        </include>
     </include>
 
     <include name="Background_Blur_Quadrants">
@@ -298,10 +391,14 @@
 
     <include name="Background">
         <param name="plain_background">$EXP[Exp_PlainBackgroundWindows]</param>
+        <!-- Drawn over the standard background and under its dark overlay, see Background_Main -->
+        <param name="include_layer">Items_Null</param>
         <definition>
 
             <!-- Standard Background -->
-            <include condition="!$EXP[Exp_PlainBackgroundWindows]">Background_Main</include>
+            <include content="Background_Main" condition="!$EXP[Exp_PlainBackgroundWindows]">
+                <param name="include_layer">$PARAM[include_layer]</param>
+            </include>
             <include condition="!$EXP[Exp_PlainBackgroundWindows]">Background_Transition</include>
 
             <!-- Plain Background -->

@@ -1059,7 +1059,10 @@
                 <param name="groupid">50</param>
             </include>
 
-            <include>Background</include>
+            <!-- The combined views add the artwork of their row's current item, for the grouping tabs -->
+            <include content="Background">
+                <param name="include_layer">Background_Combined</param>
+            </include>
 
             <control type="group">
                 <include>Animation_Group_Bumper</include>
