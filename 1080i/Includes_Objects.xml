@@ -1136,9 +1136,12 @@
                 <param name="watched">!Skin.HasSetting(Indicator.DisableWatched) + [String.IsEqual($PARAM[listitem].Overlay,OverlayWatched.png) | [!Integer.IsEqual($PARAM[listitem].PlayCount,0) + [String.IsEqual($PARAM[listitem].DBType,movie) | String.IsEqual($PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[listitem].DBType,season) | String.IsEqual($PARAM[listitem].DBType,set) | String.IsEqual($PARAM[listitem].DBType,video) | String.IsEqual($PARAM[listitem].DBType,episode)]]]</param>
                 <param name="library">!Skin.HasSetting(Indicator.DisableLibrary) + !String.IsEmpty($PARAM[listitem].DBID) + !String.IsEmpty($PARAM[listitem].Property(Item.Info))</param>
                 <param name="collection">!Skin.HasSetting(Indicator.DisableCollection) + [$PARAM[listitem].IsCollection]</param>
-                <!-- Folder items of the PictureLib add-on (script.picturelib). The values are all the folder kinds it sets;
-                     its picture items have no picturelib.kind. List views have the same list in Image_Overlay_List. -->
-                <param name="picture">String.IsEqual($PARAM[listitem].Property(picturelib.kind),album) | String.IsEqual($PARAM[listitem].Property(picturelib.kind),folder) | String.IsEqual($PARAM[listitem].Property(picturelib.kind),node) | String.IsEqual($PARAM[listitem].Property(picturelib.kind),lastfolder) | String.IsEqual($PARAM[listitem].Property(picturelib.kind),year) | String.IsEqual($PARAM[listitem].Property(picturelib.kind),city)</param>
+                <!-- Folder items of the PictureLib add-on (script.picturelib). It sets picturelib.kind (album, folder, node, ...)
+                     on all its folder items and never on its pictures and clips, so any value means a folder. Not compared
+                     with each kind: that is six checks instead of one for every item in a list, and a new kind would get
+                     no icon until it is added here and in Image_Overlay_List, which has the same condition for list
+                     views. -->
+                <param name="picture">!String.IsEmpty($PARAM[listitem].Property(picturelib.kind))</param>
                 <!-- Video clips of the PictureLib add-on. It sets picturelib.media_type on its picture and clip items
                      only, not on folders, so this never matches together with "picture". List views have the same condition
                      in Exp_IsPictureLibVideo. -->
