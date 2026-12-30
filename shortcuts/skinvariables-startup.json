@@ -146,7 +146,13 @@
         "sleep=0.5",
 
         {
-            "rules": ["!Skin.HasSetting(TextureMaker.Built)"],
+            "_comment": [
+                "Runs this file again every 0.5 seconds until script.texturemaker has set TextureMaker.Built.",
+                "Only while the SplashTimeOut alarm runs (59 seconds, set in Custom_1198_Window_Startup.xml), like the wait for PVR below.",
+                "Without this limit the start screen never goes on to the home window if the textures cannot be built, e.g. because Pillow is missing after a Python update: TextureMaker.Built is then never set.",
+                "script.skinvariables only reads rules and value of this block, so this key has no effect."
+            ],
+            "rules": ["!Skin.HasSetting(TextureMaker.Built)", "System.HasAlarm(SplashTimeOut)"],
             "value": "route=run_executebuiltin=special://skin/shortcuts/skinvariables-startup.json&use_rules=True&var_image_simplebackground={var_image_simplebackground}"
         },
         {
