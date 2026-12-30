@@ -5,7 +5,13 @@
     </include>
 
     <!-- Set Some Profile Settings -->
-    <onunload>runscript($VAR[Action_Var_BuildTextures])</onunload>
+    <!-- Stores the colours and backgrounds for the next start and builds the textures, when the user leaves the settings.
+         Not when a skin reload closes this window: the script would read skin labels while Kodi loads the skin, and that
+         can crash Kodi 21, because both use a list without a lock (m_multiInfo; Kodi 22 has one, see Kodi PR 29235).
+         Window.Next() without a window name is true when no window comes next, which is the case during a reload.
+         The reload opens this window again, so the script still runs when the user leaves it. Quitting Kodi from here
+         does not run it, so a background that was changed just before is back to the old one at the next start. -->
+    <onunload condition="!Window.Next()">runscript($VAR[Action_Var_BuildTextures])</onunload>
     <onload condition="String.IsEmpty(Skin.String(Skin.SettingsLevel))">Skin.SetString(Skin.SettingsLevel,$NUMBER[1])</onload>
 
     <onunload>$VAR[Action_RatingsMonitor]</onunload>
