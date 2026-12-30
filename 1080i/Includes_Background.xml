@@ -348,8 +348,11 @@
              the widget title that fades out towards the bottom edge. All of that is drawn into the image, so there is
              no flipx and no offset here. -->
         <!-- Depends only on the spotlight item, so it stays while the widgets below have focus. -->
+        <!-- background="true" loads the PNG outside the render thread. Decoding its 1920x1080 pixels takes about 25 ms
+             (measured with ffmpeg, which Kodi uses), longer than a frame at 60 Hz, so without it the screen can stutter
+             each time the picture spotlight appears. In return the mask can show up a few frames after the picture. -->
         <control type="image">
-            <texture colordiffuse="$VAR[ColorBackground]">special://skin/extras/textures/overlay-pictures.png</texture>
+            <texture colordiffuse="$VAR[ColorBackground]" background="true">special://skin/extras/textures/overlay-pictures.png</texture>
             <visible>$EXP[Exp_Hubs_Spotlight_IsPicture]</visible>
         </control>
         <control type="image">
