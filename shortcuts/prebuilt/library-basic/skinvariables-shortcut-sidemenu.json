@@ -1,6 +1,6 @@
 [
     {
-        "label": "Discover",
+        "label": "$LOCALIZE[31066]",
         "icon": "special://skin/extras/icons/binoculars.png",
         "path": "ActivateWindow(1105)",
         "target": "",
@@ -118,7 +118,7 @@
                 "guid": "guid-b906470e"
             },
             {
-                "label": "Top 100",
+                "label": "$LOCALIZE[271]",
                 "path": "musicdb://top100/albums/",
                 "widget_style": "Square",
                 "target": "music",

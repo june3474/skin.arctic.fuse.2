@@ -1,6 +1,6 @@
 [
     {
-        "label": "Titles",
+        "label": "$LOCALIZE[10024]",
         "path": "library://video/movies/titles.xml/",
         "icon": "special://skin/extras/icons/film.png",
         "target": "videos",
@@ -13,7 +13,7 @@
         "use_as_widget": "True"
     },
     {
-        "label": "Videos",
+        "label": "$LOCALIZE[3]",
         "path": "library://video/",
         "icon": "special://skin/extras/icons/video.png",
         "target": "videos",
@@ -25,7 +25,7 @@
         "submenulist_target": "videos",
         "widgets": [
             {
-                "label": "New Movies",
+                "label": "$LOCALIZE[31398]",
                 "icon": "special://skin/extras/icons/list-ol.png",
                 "path": "special://skin/extras/playlists/NewMovies.xsp",
                 "target": "videos",
@@ -35,7 +35,7 @@
                 "widget_style": "Landscape"
             },
             {
-                "label": "New Tv Shows",
+                "label": "$LOCALIZE[31399]",
                 "path": "special://skin/extras/playlists/NewShows.xsp",
                 "icon": "DefaultRecentlyAddedMovies.png",
                 "target": "videos",
@@ -43,7 +43,7 @@
                 "widget_style": "Landscape"
             },
             {
-                "label": "Recent Movies",
+                "label": "$LOCALIZE[31396]",
                 "path": "special://skin/extras/playlists/RecentMovies.xsp",
                 "icon": "special://skin/extras/icons/list-ol.png",
                 "target": "videos",
@@ -51,7 +51,7 @@
                 "widget_style": "Landscape"
             },
             {
-                "label": "Recent Tv Shows",
+                "label": "$LOCALIZE[31397]",
                 "path": "special://skin/extras/playlists/RecentTvShows.xsp",
                 "icon": "DefaultMusicRecentlyPlayed.png",
                 "target": "videos",
@@ -59,7 +59,7 @@
                 "widget_style": "Landscape"
             },
             {
-                "label": "In-Progress Tv Shows",
+                "label": "$LOCALIZE[31403]",
                 "path": "library://video/tvshows/inprogressshows.xml",
                 "icon": "special://skin/extras/icons/timer.png",
                 "target": "videos",
@@ -67,7 +67,7 @@
                 "widget_style": "Landscape"
             },
             {
-                "label": "Random Movies",
+                "label": "$LOCALIZE[31408]",
                 "path": "special://skin/extras/playlists/RandomMovies.xsp",
                 "icon": "special://skin/extras/icons/list-ol.png",
                 "target": "videos",
@@ -79,7 +79,7 @@
         "widget_style": "Square"
     },
     {
-        "label": "Add-ons",
+        "label": "$LOCALIZE[24001]",
         "path": "ActivateWindow(1132)",
         "icon": "special://skin/extras/icons/addon.png",
         "target": "",
@@ -87,7 +87,7 @@
         "guid": "guid-82cc4511",
         "submenu": [
             {
-                "label": "Video Add-ons",
+                "label": "$LOCALIZE[1037]",
                 "icon": "special://skin/extras/icons/addon.png",
                 "path": "addons://sources/video/",
                 "target": "videos",
@@ -97,7 +97,7 @@
                 "guid": "guid-ad55b037"
             },
             {
-                "label": "Music Add-ons",
+                "label": "$LOCALIZE[1038]",
                 "path": "addons://sources/audio/",
                 "icon": "special://skin/extras/icons/addon.png",
                 "target": "music",
@@ -105,7 +105,7 @@
                 "guid": "guid-9a209451"
             },
             {
-                "label": "Image Add-ons",
+                "label": "$LOCALIZE[1039]",
                 "path": "addons://sources/image/",
                 "icon": "special://skin/extras/icons/addon.png",
                 "target": "pictures",
@@ -117,7 +117,7 @@
         "widget_style": "Square"
     },
     {
-        "label": "Genres",
+        "label": "$LOCALIZE[135]",
         "path": "library://video/movies/genres.xml/",
         "icon": "special://skin/extras/icons/genre.png",
         "target": "videos",
@@ -130,7 +130,7 @@
         "use_as_widget": "True"
     },
     {
-        "label": "Years",
+        "label": "$LOCALIZE[652]",
         "path": "library://video/movies/years.xml/",
         "icon": "special://skin/extras/icons/year.png",
         "target": "videos",
@@ -143,7 +143,7 @@
         "use_as_widget": "True"
     },
     {
-        "label": "Studios",
+        "label": "$LOCALIZE[20388]",
         "path": "library://video/movies/studios.xml/",
         "icon": "special://skin/extras/icons/director.png",
         "target": "videos",
@@ -156,7 +156,7 @@
         "use_as_widget": "True"
     },
     {
-        "label": "Titles",
+        "label": "$LOCALIZE[10024]",
         "path": "library://video/tvshows/titles.xml/",
         "icon": "special://skin/extras/icons/tv.png",
         "target": "videos",
@@ -169,7 +169,7 @@
         "use_as_widget": "True"
     },
     {
-        "label": "Genres",
+        "label": "$LOCALIZE[135]",
         "path": "library://video/tvshows/genres.xml/",
         "icon": "special://skin/extras/icons/genre.png",
         "target": "videos",
@@ -182,7 +182,7 @@
         "use_as_widget": "True"
     },
     {
-        "label": "Years",
+        "label": "$LOCALIZE[652]",
         "path": "library://video/tvshows/years.xml/",
         "icon": "special://skin/extras/icons/year.png",
         "target": "videos",
@@ -195,7 +195,7 @@
         "use_as_widget": "True"
     },
     {
-        "label": "Studios",
+        "label": "$LOCALIZE[20388]",
         "path": "library://video/tvshows/studios.xml/",
         "icon": "special://skin/extras/icons/director.png",
         "target": "videos",
@@ -208,7 +208,7 @@
         "use_as_widget": "True"
     },
     {
-        "label": "Artists",
+        "label": "$LOCALIZE[133]",
         "path": "library://music/artists.xml/",
         "icon": "special://skin/extras/icons/artist.png",
         "target": "music",
@@ -222,7 +222,7 @@
         "widget_style": "Square"
     },
     {
-        "label": "Genres",
+        "label": "$LOCALIZE[135]",
         "path": "library://music/genres.xml/",
         "icon": "special://skin/extras/icons/audiogenre.png",
         "target": "music",
@@ -236,7 +236,7 @@
         "widget_style": "Square"
     },
     {
-        "label": "Years",
+        "label": "$LOCALIZE[652]",
         "path": "library://music/years.xml/",
         "icon": "special://skin/extras/icons/years.png",
         "target": "music",
@@ -250,7 +250,7 @@
         "widget_style": "Square"
     },
     {
-        "label": "Playlists",
+        "label": "$LOCALIZE[136]",
         "path": "library://music/playlists.xml/",
         "icon": "special://skin/extras/icons/playlist.png",
         "target": "music",
@@ -264,7 +264,7 @@
         "widget_style": "Square"
     },
     {
-        "label": "TV Channels",
+        "label": "$LOCALIZE[19023]",
         "path": "ActivateWindow(TVChannels)",
         "icon": "special://skin/extras/icons/livetv.png",
         "target": "",
@@ -277,7 +277,7 @@
         "submenulist_target": "tvchannels"
     },
     {
-        "label": "TV Guide",
+        "label": "$LOCALIZE[19273]",
         "path": "ActivateWindow(TVGuide)",
         "icon": "special://skin/extras/icons/livetv.png",
         "target": "",

@@ -2868,3 +2868,255 @@ msgstr ""
 msgctxt "#31597"
 msgid "Confirmation"
 msgstr ""
+
+# Strings added by this fork start at #31900, so that strings added upstream after #31597 do not collide with them.
+#: /1080i/Includes_Shortcuts_Options.xml
+msgctxt "#31900"
+msgid "Info 1"
+msgstr ""
+
+#: /1080i/Includes_Shortcuts_Options.xml
+msgctxt "#31901"
+msgid "Info 2"
+msgstr ""
+
+#: /1080i/Includes_Shortcuts_Options.xml
+msgctxt "#31902"
+msgid "Last Folder"
+msgstr ""
+
+#: /1080i/Includes_Shortcuts_Options.xml
+msgctxt "#31903"
+msgid "1st Folder"
+msgstr ""
+
+#: /1080i/Includes_Shortcuts_Options.xml
+msgctxt "#31904"
+msgid "2nd Folder"
+msgstr ""
+
+#: /1080i/Includes_Shortcuts_Options.xml
+msgctxt "#31905"
+msgid "3rd Folder"
+msgstr ""
+
+#: /1080i/Includes_Shortcuts_Options.xml
+msgctxt "#31906"
+msgid "4th Folder"
+msgstr ""
+
+#: /1080i/Includes_Shortcuts_Options.xml
+msgctxt "#31907"
+msgid "5th Folder"
+msgstr ""
+
+#: /shortcuts/skinvariables-shortcut-sidemenu.json
+msgctxt "#31908"
+msgid "Albums by Years"
+msgstr ""
+
+#: /shortcuts/skinvariables-shortcut-sidemenu.json
+msgctxt "#31909"
+msgid "Random Pictures"
+msgstr ""
+
+#: /shortcuts/skinvariables-shortcut-sidemenu.json
+msgctxt "#31910"
+msgid "Last Played Channels"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31911"
+msgid "Artist slideshow"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31912"
+msgid "Background colours"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31913"
+msgid "Scrolling text"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31914"
+msgid "Buttons"
+msgstr ""
+
+#: /1080i/Custom_1117_Dialog_Shortcuts_IconSelector.xml
+msgctxt "#31915"
+msgid "Arrow"
+msgstr ""
+
+#: /1080i/Custom_1117_Dialog_Shortcuts_IconSelector.xml
+msgctxt "#31916"
+msgid "Shapes"
+msgstr ""
+
+#: /1080i/Custom_1117_Dialog_Shortcuts_IconSelector.xml
+msgctxt "#31917"
+msgid "Faces"
+msgstr ""
+
+#: /1080i/Custom_1117_Dialog_Shortcuts_IconSelector.xml
+msgctxt "#31918"
+msgid "Gestures"
+msgstr ""
+
+#: /1080i/Custom_1117_Dialog_Shortcuts_IconSelector.xml
+msgctxt "#31919"
+msgid "User"
+msgstr ""
+
+#: /1080i/Custom_1111_Dialog_ColourPicker.xml
+msgctxt "#31920"
+msgid "Alpha"
+msgstr ""
+
+#: /1080i/Settings.xml
+msgctxt "#31921"
+msgid "Used memory"
+msgstr ""
+
+#: /shortcuts/prebuilt/tmdb-basic
+msgctxt "#31922"
+msgid "Best Movies Last Decade"
+msgstr ""
+
+#: /shortcuts/prebuilt/tmdb-basic
+msgctxt "#31923"
+msgid "Highly Rated TV Shows"
+msgstr ""
+
+#: /shortcuts/prebuilt/tmdb-basic
+msgctxt "#31924"
+msgid "Random Movies Genre"
+msgstr ""
+
+#: /shortcuts/prebuilt/tmdb-basic
+msgctxt "#31925"
+msgid "Shut Up, And Watch"
+msgstr ""
+
+# Country names of the MPAA country setting. Only the shown name is translated, the stored value stays as it was.
+#: /1080i/Includes_Items.xml
+msgctxt "#31930"
+msgid "USA"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31931"
+msgid "Australia"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31932"
+msgid "Brazil"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31933"
+msgid "Canada"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31934"
+msgid "Denmark"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31935"
+msgid "Deutschland"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31936"
+msgid "España"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31937"
+msgid "Finland"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31938"
+msgid "France"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31939"
+msgid "Hong Kong"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31940"
+msgid "Hungary"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31941"
+msgid "India"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31942"
+msgid "Ireland"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31943"
+msgid "Italia"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31944"
+msgid "Japan"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31945"
+msgid "Korea"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31946"
+msgid "Netherlands"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31947"
+msgid "New Zealand"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31948"
+msgid "Norway"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31949"
+msgid "Russia"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31950"
+msgid "Schweiz"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31951"
+msgid "Taiwan"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31952"
+msgid "UK"
+msgstr ""
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31953"
+msgid "Vietnam"
+msgstr ""

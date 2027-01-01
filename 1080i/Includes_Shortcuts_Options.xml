@@ -22,6 +22,21 @@
             <onfocus>SetFocus(33000)</onfocus>
         </include>
 
+        <!-- Never seen (off screen): hold the stored, English Info 1 and Info 2 names of the selected hub, which the row -->
+        <!-- variables Label_Shortcut_HubSpotlight_Info1/2 compare with Control.GetLabel to show them localized. -->
+        <control type="label" id="33062">
+            <left>-4000</left>
+            <width>1</width>
+            <height>1</height>
+            <label>$VAR[Label_Shortcut_HubSpotlight_Info1_Name]</label>
+        </control>
+        <control type="label" id="33064">
+            <left>-4000</left>
+            <width>1</width>
+            <height>1</height>
+            <label>$VAR[Label_Shortcut_HubSpotlight_Info2_Name]</label>
+        </control>
+
         <include content="Dialog_Dim_Overlay">
             <param name="visible">!String.IsEmpty(Window.Property(Options.Mode))</param>
         </include>
@@ -120,13 +135,15 @@
                         </include>
                         <!-- Spotlight: Hubs: Info 1 and Info 2. Only for a PictureLib global spotlight: they pick the picture properties -->
                         <!-- its info panel shows (Spotlight_Info_Picture). 33001's label is the global spotlight path. -->
+                        <!-- The rows show localized names but store English ones, which Label_Spotlight_Picture_Info1/2 compare: the list -->
+                        <!-- entries are translated and executebuiltin_0 to 10 write the English name of the same index. -->
                         <include content="Settings_Button">
                             <param name="dialog">true</param>
                             <param name="id">33004</param>
                             <param name="control">button</param>
-                            <label> -- Info 1</label>
+                            <label> -- $LOCALIZE[31900]</label>
                             <label2>$VAR[Label_Shortcut_HubSpotlight_Info1]</label2>
-                            <onclick>RunScript(script.skinvariables,run_dialog=select,heading=Info 1,separator=||,list=None||Year||Date||Country||City||Last Folder||1st Folder||2nd Folder||3rd Folder||4th Folder||5th Folder,"executebuiltin=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.Info1,{v})")</onclick>
+                            <onclick>RunScript(script.skinvariables,run_dialog=select,heading=$LOCALIZE[31900],separator=||,list=$LOCALIZE[231]||$LOCALIZE[345]||$LOCALIZE[552]||$LOCALIZE[574]||$LOCALIZE[21873]||$LOCALIZE[31902]||$LOCALIZE[31903]||$LOCALIZE[31904]||$LOCALIZE[31905]||$LOCALIZE[31906]||$LOCALIZE[31907],"executebuiltin_0=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.Info1,None)","executebuiltin_1=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.Info1,Year)","executebuiltin_2=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.Info1,Date)","executebuiltin_3=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.Info1,Country)","executebuiltin_4=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.Info1,City)","executebuiltin_5=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.Info1,Last Folder)","executebuiltin_6=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.Info1,1st Folder)","executebuiltin_7=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.Info1,2nd Folder)","executebuiltin_8=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.Info1,3rd Folder)","executebuiltin_9=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.Info1,4th Folder)","executebuiltin_10=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.Info1,5th Folder)")</onclick>
                             <visible>String.StartsWith(Control.GetLabel(33001),plugin://script.picturelib)</visible>
                             <visible>String.IsEqual(Window.Property(Options.Mode),Categories.Spotlight)</visible>
                             <visible>[String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=sidemenu) + !Skin.HasSetting(Hub.Home.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1101menu) + !Skin.HasSetting(Hub.1101.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1102menu) + !Skin.HasSetting(Hub.1102.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1103menu) + !Skin.HasSetting(Hub.1103.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1104menu) + !Skin.HasSetting(Hub.1104.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1105menu) + !Skin.HasSetting(Hub.1105.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1106menu) + !Skin.HasSetting(Hub.1106.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1107menu) + !Skin.HasSetting(Hub.1107.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1108menu) + !Skin.HasSetting(Hub.1108.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1109menu) + !Skin.HasSetting(Hub.1109.DisableSpotlight)]</visible>
@@ -136,9 +153,9 @@
                             <param name="dialog">true</param>
                             <param name="id">33005</param>
                             <param name="control">button</param>
-                            <label> -- Info 2</label>
+                            <label> -- $LOCALIZE[31901]</label>
                             <label2>$VAR[Label_Shortcut_HubSpotlight_Info2]</label2>
-                            <onclick>RunScript(script.skinvariables,run_dialog=select,heading=Info 2,separator=||,list=None||Year||Date||Country||City||Last Folder||1st Folder||2nd Folder||3rd Folder||4th Folder||5th Folder,"executebuiltin=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.Info2,{v})")</onclick>
+                            <onclick>RunScript(script.skinvariables,run_dialog=select,heading=$LOCALIZE[31901],separator=||,list=$LOCALIZE[231]||$LOCALIZE[345]||$LOCALIZE[552]||$LOCALIZE[574]||$LOCALIZE[21873]||$LOCALIZE[31902]||$LOCALIZE[31903]||$LOCALIZE[31904]||$LOCALIZE[31905]||$LOCALIZE[31906]||$LOCALIZE[31907],"executebuiltin_0=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.Info2,None)","executebuiltin_1=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.Info2,Year)","executebuiltin_2=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.Info2,Date)","executebuiltin_3=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.Info2,Country)","executebuiltin_4=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.Info2,City)","executebuiltin_5=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.Info2,Last Folder)","executebuiltin_6=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.Info2,1st Folder)","executebuiltin_7=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.Info2,2nd Folder)","executebuiltin_8=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.Info2,3rd Folder)","executebuiltin_9=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.Info2,4th Folder)","executebuiltin_10=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.Info2,5th Folder)")</onclick>
                             <visible>String.StartsWith(Control.GetLabel(33001),plugin://script.picturelib)</visible>
                             <visible>String.IsEqual(Window.Property(Options.Mode),Categories.Spotlight)</visible>
                             <visible>[String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=sidemenu) + !Skin.HasSetting(Hub.Home.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1101menu) + !Skin.HasSetting(Hub.1101.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1102menu) + !Skin.HasSetting(Hub.1102.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1103menu) + !Skin.HasSetting(Hub.1103.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1104menu) + !Skin.HasSetting(Hub.1104.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1105menu) + !Skin.HasSetting(Hub.1105.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1106menu) + !Skin.HasSetting(Hub.1106.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1107menu) + !Skin.HasSetting(Hub.1107.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1108menu) + !Skin.HasSetting(Hub.1108.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1109menu) + !Skin.HasSetting(Hub.1109.DisableSpotlight)]</visible>
@@ -151,7 +168,8 @@
                             <param name="control">button</param>
                             <label> -- $LOCALIZE[31016]</label>
                             <label2>[CAPITALIZE]$VAR[Label_Shortcut_HubSpotlight_SortBy][/CAPITALIZE]</label2>
-                            <onclick>RunScript(script.skinvariables,run_dialog=select,heading=Sort method,separator=||,list=default||label||random||userpreference||dateadded||lastplayed||playcount||year||rating||userrating||votes||genre||country||studio||playlist||episodenumber||season||totalepisodes||watchedepisodes||tvshowstatus||tvshowtitle||file||title||track||time||artist||album||lastupdated||lastused||date,"executebuiltin=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.SortBy,{v})")</onclick>
+                            <!-- Heading from the Kodi core string for Sort method, so it follows the UI language -->
+                            <onclick>RunScript(script.skinvariables,run_dialog=select,heading=$LOCALIZE[581],separator=||,list=default||label||random||userpreference||dateadded||lastplayed||playcount||year||rating||userrating||votes||genre||country||studio||playlist||episodenumber||season||totalepisodes||watchedepisodes||tvshowstatus||tvshowtitle||file||title||track||time||artist||album||lastupdated||lastused||date,"executebuiltin=Skin.SetString(Hub.$INFO[Container(30000).ListItem.Property(hub_prefix)].Spotlight.SortBy,{v})")</onclick>
                             <visible>!String.IsEmpty(Control.GetLabel(33001))</visible>
                             <visible>String.IsEqual(Window.Property(Options.Mode),Categories.Spotlight)</visible>
                             <visible>[String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=sidemenu) + !Skin.HasSetting(Hub.Home.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1101menu) + !Skin.HasSetting(Hub.1101.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1102menu) + !Skin.HasSetting(Hub.1102.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1103menu) + !Skin.HasSetting(Hub.1103.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1104menu) + !Skin.HasSetting(Hub.1104.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1105menu) + !Skin.HasSetting(Hub.1105.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1106menu) + !Skin.HasSetting(Hub.1106.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1107menu) + !Skin.HasSetting(Hub.1107.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1108menu) + !Skin.HasSetting(Hub.1108.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1109menu) + !Skin.HasSetting(Hub.1109.DisableSpotlight)]</visible>
@@ -198,7 +216,8 @@
                             <param name="id">33012</param>
                             <param name="control">button</param>
                             <label> -- $LOCALIZE[21899]</label>
-                            <label2>$INFO[Container(300).ListItem.Property(spotlight_label)]</label2>
+                            <!-- The shipped default names are translated, see the variable -->
+                            <label2>$VAR[Label_Spotlight_CategoryName]</label2>
                             <onclick>RunPlugin($INFO[Container(300).ListItem.Property(url),,&amp;func=do_edit&amp;&amp;spotlight_label])</onclick>
                             <visible>!String.IsEmpty(Container(300).ListItem.Property(spotlight_path))</visible>
                             <visible>String.IsEqual(Window.Property(Options.Mode),Categories.Spotlight)</visible>
@@ -213,9 +232,11 @@
                             <param name="dialog">true</param>
                             <param name="id">33016</param>
                             <param name="control">button</param>
-                            <label> -- Info 1</label>
+                            <label> -- $LOCALIZE[31900]</label>
                             <label2>$VAR[Label_Shortcut_CategorySpotlight_Info1]</label2>
-                            <onclick>RunPlugin($INFO[Container(300).ListItem.Property(url),,&amp;func=do_edit&amp;&amp;spotlight_info1&amp;&amp;None&amp;Year&amp;Date&amp;Country&amp;City&amp;Last Folder&amp;1st Folder&amp;2nd Folder&amp;3rd Folder&amp;4th Folder&amp;5th Folder&amp;&amp;Info 1&amp;&amp;True])</onclick>
+                            <!-- do_edit reads the choices as label=value pairs: the label is localized, the stored value stays English for the -->
+                            <!-- comparisons in Label_Spotlight_Picture_Info1/2. The translated labels must not contain a comma, an ampersand or an equals sign. -->
+                            <onclick>RunPlugin($INFO[Container(300).ListItem.Property(url),,&amp;func=do_edit&amp;&amp;spotlight_info1&amp;&amp;$LOCALIZE[231]=None&amp;$LOCALIZE[345]=Year&amp;$LOCALIZE[552]=Date&amp;$LOCALIZE[574]=Country&amp;$LOCALIZE[21873]=City&amp;$LOCALIZE[31902]=Last Folder&amp;$LOCALIZE[31903]=1st Folder&amp;$LOCALIZE[31904]=2nd Folder&amp;$LOCALIZE[31905]=3rd Folder&amp;$LOCALIZE[31906]=4th Folder&amp;$LOCALIZE[31907]=5th Folder&amp;&amp;$LOCALIZE[31900]&amp;&amp;True])</onclick>
                             <visible>String.StartsWith(Container(300).ListItem.Property(spotlight_path),plugin://script.picturelib)</visible>
                             <visible>String.IsEqual(Window.Property(Options.Mode),Categories.Spotlight)</visible>
                             <visible>[String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=sidemenu) + !Skin.HasSetting(Hub.Home.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1101menu) + !Skin.HasSetting(Hub.1101.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1102menu) + !Skin.HasSetting(Hub.1102.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1103menu) + !Skin.HasSetting(Hub.1103.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1104menu) + !Skin.HasSetting(Hub.1104.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1105menu) + !Skin.HasSetting(Hub.1105.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1106menu) + !Skin.HasSetting(Hub.1106.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1107menu) + !Skin.HasSetting(Hub.1107.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1108menu) + !Skin.HasSetting(Hub.1108.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1109menu) + !Skin.HasSetting(Hub.1109.DisableSpotlight)]</visible>
@@ -227,9 +248,9 @@
                             <param name="dialog">true</param>
                             <param name="id">33017</param>
                             <param name="control">button</param>
-                            <label> -- Info 2</label>
+                            <label> -- $LOCALIZE[31901]</label>
                             <label2>$VAR[Label_Shortcut_CategorySpotlight_Info2]</label2>
-                            <onclick>RunPlugin($INFO[Container(300).ListItem.Property(url),,&amp;func=do_edit&amp;&amp;spotlight_info2&amp;&amp;None&amp;Year&amp;Date&amp;Country&amp;City&amp;Last Folder&amp;1st Folder&amp;2nd Folder&amp;3rd Folder&amp;4th Folder&amp;5th Folder&amp;&amp;Info 2&amp;&amp;True])</onclick>
+                            <onclick>RunPlugin($INFO[Container(300).ListItem.Property(url),,&amp;func=do_edit&amp;&amp;spotlight_info2&amp;&amp;$LOCALIZE[231]=None&amp;$LOCALIZE[345]=Year&amp;$LOCALIZE[552]=Date&amp;$LOCALIZE[574]=Country&amp;$LOCALIZE[21873]=City&amp;$LOCALIZE[31902]=Last Folder&amp;$LOCALIZE[31903]=1st Folder&amp;$LOCALIZE[31904]=2nd Folder&amp;$LOCALIZE[31905]=3rd Folder&amp;$LOCALIZE[31906]=4th Folder&amp;$LOCALIZE[31907]=5th Folder&amp;&amp;$LOCALIZE[31901]&amp;&amp;True])</onclick>
                             <visible>String.StartsWith(Container(300).ListItem.Property(spotlight_path),plugin://script.picturelib)</visible>
                             <visible>String.IsEqual(Window.Property(Options.Mode),Categories.Spotlight)</visible>
                             <visible>[String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=sidemenu) + !Skin.HasSetting(Hub.Home.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1101menu) + !Skin.HasSetting(Hub.1101.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1102menu) + !Skin.HasSetting(Hub.1102.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1103menu) + !Skin.HasSetting(Hub.1103.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1104menu) + !Skin.HasSetting(Hub.1104.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1105menu) + !Skin.HasSetting(Hub.1105.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1106menu) + !Skin.HasSetting(Hub.1106.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1107menu) + !Skin.HasSetting(Hub.1107.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1108menu) + !Skin.HasSetting(Hub.1108.DisableSpotlight)] | [String.IsEqual(Container(30000).ListItem.Property(categories_menu),menu=1109menu) + !Skin.HasSetting(Hub.1109.DisableSpotlight)]</visible>

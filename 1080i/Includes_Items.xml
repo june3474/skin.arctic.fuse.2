@@ -366,7 +366,8 @@
         <include content="Settings_Label">
             <param name="id">8010</param>
             <param name="dialog">true</param>
-            <label>Buttons</label>
+            <!-- Localized section header -->
+            <label>$LOCALIZE[31914]</label>
         </include>
         <include content="Settings_Button">
             <param name="id">8011</param>
@@ -764,7 +765,8 @@
             <param name="id">8001</param>
             <param name="control">radiobutton</param>
             <param name="dialog">true</param>
-            <label>Artist slideshow</label>
+            <!-- Music visualisation options use skin strings, so they follow the UI language -->
+            <label>$LOCALIZE[31911]</label>
             <onclick>Skin.ToggleSetting(Visualisation.HideSlideshow)</onclick>
             <selected>!Skin.HasSetting(Visualisation.HideSlideshow)</selected>
         </include>
@@ -772,7 +774,7 @@
             <param name="id">8002</param>
             <param name="control">radiobutton</param>
             <param name="dialog">true</param>
-            <label>Background colours</label>
+            <label>$LOCALIZE[31912]</label>
             <onclick>Skin.ToggleSetting(Visualisation.EnableColours)</onclick>
             <selected>Skin.HasSetting(Visualisation.EnableColours)</selected>
         </include>
@@ -780,7 +782,7 @@
             <param name="id">8003</param>
             <param name="control">radiobutton</param>
             <param name="dialog">true</param>
-            <label>Scrolling text</label>
+            <label>$LOCALIZE[31913]</label>
             <onclick>Skin.ToggleSetting(Visualisation.EnableScrollingText)</onclick>
             <selected>Skin.HasSetting(Visualisation.EnableScrollingText)</selected>
         </include>
@@ -1890,14 +1892,16 @@
         </include>
         <include content="Items_Dialog_RatingType_Template">
             <param name="id">8010</param>
-            <param name="label">Awards</param>
+            <!-- Shown name only; type is the stored value -->
+            <param name="label">$LOCALIZE[31064]</param>
             <param name="type">Awards</param>
             <param name="item">$PARAM[item]</param>
             <param name="content">$PARAM[content]</param>
         </include>
         <include content="Items_Dialog_RatingType_Template">
             <param name="id">8011</param>
-            <param name="label">User</param>
+            <!-- Shown name only; type is the stored value -->
+            <param name="label">$LOCALIZE[31919]</param>
             <param name="type">User</param>
             <param name="item">$PARAM[item]</param>
             <param name="content">$PARAM[content]</param>
@@ -2139,6 +2143,8 @@
         </definition>
     </include>
 
+    <!-- The country names are localized, but mpaa_country keeps the untranslated name in SetString: it is read -->
+    <!-- outside the skin, by TMDbHelper. -->
     <include name="Items_Settings_MPAACountries">
         <include content="Settings_Button">
             <param name="id">8001</param>
@@ -2154,7 +2160,7 @@
             <param name="dialog">true</param>
             <onclick>Skin.SetString(mpaa_country,USA)</onclick>
             <onclick>Close</onclick>
-            <label>USA</label>
+            <label>$LOCALIZE[31930]</label>
         </include>
         <include content="Settings_Button">
             <param name="id">8003</param>
@@ -2162,7 +2168,7 @@
             <param name="dialog">true</param>
             <onclick>Skin.SetString(mpaa_country,Australia)</onclick>
             <onclick>Close</onclick>
-            <label>Australia</label>
+            <label>$LOCALIZE[31931]</label>
         </include>
         <include content="Settings_Button">
             <param name="id">8004</param>
@@ -2170,7 +2176,7 @@
             <param name="dialog">true</param>
             <onclick>Skin.SetString(mpaa_country,Brazil)</onclick>
             <onclick>Close</onclick>
-            <label>Brazil</label>
+            <label>$LOCALIZE[31932]</label>
         </include>
         <include content="Settings_Button">
             <param name="id">8005</param>
@@ -2178,7 +2184,7 @@
             <param name="dialog">true</param>
             <onclick>Skin.SetString(mpaa_country,Canada)</onclick>
             <onclick>Close</onclick>
-            <label>Canada</label>
+            <label>$LOCALIZE[31933]</label>
         </include>
         <include content="Settings_Button">
             <param name="id">8006</param>
@@ -2186,7 +2192,7 @@
             <param name="dialog">true</param>
             <onclick>Skin.SetString(mpaa_country,Denmark)</onclick>
             <onclick>Close</onclick>
-            <label>Denmark</label>
+            <label>$LOCALIZE[31934]</label>
         </include>
         <include content="Settings_Button">
             <param name="id">8007</param>
@@ -2194,7 +2200,7 @@
             <param name="dialog">true</param>
             <onclick>Skin.SetString(mpaa_country,Deutschland)</onclick>
             <onclick>Close</onclick>
-            <label>Deutschland</label>
+            <label>$LOCALIZE[31935]</label>
         </include>
         <include content="Settings_Button">
             <param name="id">8008</param>
@@ -2202,7 +2208,7 @@
             <param name="dialog">true</param>
             <onclick>Skin.SetString(mpaa_country,España)</onclick>
             <onclick>Close</onclick>
-            <label>España</label>
+            <label>$LOCALIZE[31936]</label>
         </include>
         <include content="Settings_Button">
             <param name="id">8009</param>
@@ -2210,7 +2216,7 @@
             <param name="dialog">true</param>
             <onclick>Skin.SetString(mpaa_country,Finland)</onclick>
             <onclick>Close</onclick>
-            <label>Finland</label>
+            <label>$LOCALIZE[31937]</label>
         </include>
         <include content="Settings_Button">
             <param name="id">8010</param>
@@ -2218,7 +2224,7 @@
             <param name="dialog">true</param>
             <onclick>Skin.SetString(mpaa_country,France)</onclick>
             <onclick>Close</onclick>
-            <label>France</label>
+            <label>$LOCALIZE[31938]</label>
         </include>
         <include content="Settings_Button">
             <param name="id">8011</param>
@@ -2226,7 +2232,7 @@
             <param name="dialog">true</param>
             <onclick>Skin.SetString(mpaa_country,Hong Kong)</onclick>
             <onclick>Close</onclick>
-            <label>Hong Kong</label>
+            <label>$LOCALIZE[31939]</label>
         </include>
         <include content="Settings_Button">
             <param name="id">8012</param>
@@ -2234,7 +2240,7 @@
             <param name="dialog">true</param>
             <onclick>Skin.SetString(mpaa_country,Hungary)</onclick>
             <onclick>Close</onclick>
-            <label>Hungary</label>
+            <label>$LOCALIZE[31940]</label>
         </include>
         <include content="Settings_Button">
             <param name="id">8013</param>
@@ -2242,7 +2248,7 @@
             <param name="dialog">true</param>
             <onclick>Skin.SetString(mpaa_country,India)</onclick>
             <onclick>Close</onclick>
-            <label>India</label>
+            <label>$LOCALIZE[31941]</label>
         </include>
         <include content="Settings_Button">
             <param name="id">8014</param>
@@ -2250,7 +2256,7 @@
             <param name="dialog">true</param>
             <onclick>Skin.SetString(mpaa_country,Ireland)</onclick>
             <onclick>Close</onclick>
-            <label>Ireland</label>
+            <label>$LOCALIZE[31942]</label>
         </include>
         <include content="Settings_Button">
             <param name="id">8015</param>
@@ -2258,7 +2264,7 @@
             <param name="dialog">true</param>
             <onclick>Skin.SetString(mpaa_country,Italia)</onclick>
             <onclick>Close</onclick>
-            <label>Italia</label>
+            <label>$LOCALIZE[31943]</label>
         </include>
         <include content="Settings_Button">
             <param name="id">8016</param>
@@ -2266,7 +2272,7 @@
             <param name="dialog">true</param>
             <onclick>Skin.SetString(mpaa_country,Japan)</onclick>
             <onclick>Close</onclick>
-            <label>Japan</label>
+            <label>$LOCALIZE[31944]</label>
         </include>
         <include content="Settings_Button">
             <param name="id">8017</param>
@@ -2274,7 +2280,7 @@
             <param name="dialog">true</param>
             <onclick>Skin.SetString(mpaa_country,Korea)</onclick>
             <onclick>Close</onclick>
-            <label>Korea</label>
+            <label>$LOCALIZE[31945]</label>
         </include>
         <include content="Settings_Button">
             <param name="id">8018</param>
@@ -2282,7 +2288,7 @@
             <param name="dialog">true</param>
             <onclick>Skin.SetString(mpaa_country,Netherlands)</onclick>
             <onclick>Close</onclick>
-            <label>Netherlands</label>
+            <label>$LOCALIZE[31946]</label>
         </include>
         <include content="Settings_Button">
             <param name="id">8019</param>
@@ -2290,7 +2296,7 @@
             <param name="dialog">true</param>
             <onclick>Skin.SetString(mpaa_country,New Zealand)</onclick>
             <onclick>Close</onclick>
-            <label>New Zealand</label>
+            <label>$LOCALIZE[31947]</label>
         </include>
         <include content="Settings_Button">
             <param name="id">8020</param>
@@ -2298,7 +2304,7 @@
             <param name="dialog">true</param>
             <onclick>Skin.SetString(mpaa_country,Norway)</onclick>
             <onclick>Close</onclick>
-            <label>Norway</label>
+            <label>$LOCALIZE[31948]</label>
         </include>
         <include content="Settings_Button">
             <param name="id">8021</param>
@@ -2306,7 +2312,7 @@
             <param name="dialog">true</param>
             <onclick>Skin.SetString(mpaa_country,Russia)</onclick>
             <onclick>Close</onclick>
-            <label>Russia</label>
+            <label>$LOCALIZE[31949]</label>
         </include>
         <include content="Settings_Button">
             <param name="id">8022</param>
@@ -2314,7 +2320,7 @@
             <param name="dialog">true</param>
             <onclick>Skin.SetString(mpaa_country,Schweiz)</onclick>
             <onclick>Close</onclick>
-            <label>Schweiz</label>
+            <label>$LOCALIZE[31950]</label>
         </include>
         <include content="Settings_Button">
             <param name="id">8023</param>
@@ -2322,7 +2328,7 @@
             <param name="dialog">true</param>
             <onclick>Skin.SetString(mpaa_country,Taiwan)</onclick>
             <onclick>Close</onclick>
-            <label>Taiwan</label>
+            <label>$LOCALIZE[31951]</label>
         </include>
         <include content="Settings_Button">
             <param name="id">8024</param>
@@ -2330,7 +2336,7 @@
             <param name="dialog">true</param>
             <onclick>Skin.SetString(mpaa_country,UK)</onclick>
             <onclick>Close</onclick>
-            <label>UK</label>
+            <label>$LOCALIZE[31952]</label>
         </include>
         <include content="Settings_Button">
             <param name="id">8025</param>
@@ -2338,7 +2344,7 @@
             <param name="dialog">true</param>
             <onclick>Skin.SetString(mpaa_country,Vietnam)</onclick>
             <onclick>Close</onclick>
-            <label>Vietnam</label>
+            <label>$LOCALIZE[31953]</label>
         </include>
     </include>
 

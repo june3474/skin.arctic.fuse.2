@@ -10,7 +10,8 @@
             <bottom>200</bottom>
 
             <include content="Info_Viewline">
-                <param name="label">Albums</param>
+                <!-- Kodi core string for Albums, so it follows the UI language -->
+                <param name="label">$LOCALIZE[132]</param>
                 <param name="top">10</param>
             </include>
 

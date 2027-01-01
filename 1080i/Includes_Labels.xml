@@ -254,8 +254,21 @@
         <value>$LOCALIZE[584]</value>
     </variable>
 
+    <!-- spotlight_label of a category as shown: the header of its spotlight and the Label row of Edit spotlight. -->
+    <!-- The default menus keep these names in English: the editor gets the property straight from script.skinvariables, -->
+    <!-- so a $LOCALIZE in the menu file would be shown as text there. The shipped names are translated here by value -->
+    <!-- instead, which also covers menus already saved in the profile. Any other name is shown as it is. -->
+    <variable name="Label_Spotlight_CategoryName">
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_label),Random Movies)">$LOCALIZE[31408]</value>
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_label),Random Tv Shows)">$LOCALIZE[31409]</value>
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_label),Random Artists)">$LOCALIZE[31417]</value>
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_label),Random Pictures)">$LOCALIZE[31909]</value>
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_label),Last Played Channels)">$LOCALIZE[31910]</value>
+        <value>$INFO[Container(300).ListItem.Property(spotlight_label)]</value>
+    </variable>
+
     <variable name="Label_Spotlight_Name">
-        <value condition="!String.IsEmpty(Container(300).ListItem.Property(spotlight_path)) + !String.IsEmpty(Container(300).ListItem.Property(spotlight_label))">$INFO[Container(300).ListItem.Property(spotlight_label)]</value>
+        <value condition="!String.IsEmpty(Container(300).ListItem.Property(spotlight_path)) + !String.IsEmpty(Container(300).ListItem.Property(spotlight_label))">$VAR[Label_Spotlight_CategoryName]</value>
         <!-- Pictures Hub item on Home: its random pictures must not carry a label set for the common Home spotlight.
              Inside the Pictures Hub the hub's own label still applies. -->
         <value condition="$EXP[Exp_PicturesHub_Spotlight_IsDefaultItem] + $EXP[Exp_HomeHub_IsVisible]">$LOCALIZE[31105]</value>
@@ -312,9 +325,10 @@
         <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),1109)">$INFO[Skin.String(Hub.1109.Spotlight.SortBy)]</value>
     </variable>
 
-    <!-- Info 1 and Info 2 rows of Edit spotlight: the picked name, or the default (Last Folder / None) if never set. -->
+    <!-- Stored Info 1 and Info 2 names of the selected hub, or the default (Last Folder / None) if never set. Not shown: -->
+    <!-- the hidden controls 33062 and 33064 in Shortcuts_Options hold them for the row variables below. -->
     <!-- The defaults must match Label_Spotlight_Picture_Info1/2, which decide what the spotlight really shows. -->
-    <variable name="Label_Shortcut_HubSpotlight_Info1">
+    <variable name="Label_Shortcut_HubSpotlight_Info1_Name">
         <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),Home) + !String.IsEmpty(Skin.String(Hub.Home.Spotlight.Info1))">$INFO[Skin.String(Hub.Home.Spotlight.Info1)]</value>
         <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),1101) + !String.IsEmpty(Skin.String(Hub.1101.Spotlight.Info1))">$INFO[Skin.String(Hub.1101.Spotlight.Info1)]</value>
         <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),1102) + !String.IsEmpty(Skin.String(Hub.1102.Spotlight.Info1))">$INFO[Skin.String(Hub.1102.Spotlight.Info1)]</value>
@@ -327,7 +341,7 @@
         <value>Last Folder</value>
     </variable>
 
-    <variable name="Label_Shortcut_HubSpotlight_Info2">
+    <variable name="Label_Shortcut_HubSpotlight_Info2_Name">
         <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),Home) + !String.IsEmpty(Skin.String(Hub.Home.Spotlight.Info2))">$INFO[Skin.String(Hub.Home.Spotlight.Info2)]</value>
         <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),1101) + !String.IsEmpty(Skin.String(Hub.1101.Spotlight.Info2))">$INFO[Skin.String(Hub.1101.Spotlight.Info2)]</value>
         <value condition="String.IsEqual(Container(30000).ListItem.Property(hub_prefix),1102) + !String.IsEmpty(Skin.String(Hub.1102.Spotlight.Info2))">$INFO[Skin.String(Hub.1102.Spotlight.Info2)]</value>
@@ -340,14 +354,64 @@
         <value>None</value>
     </variable>
 
+    <!-- Info 1 and Info 2 rows of Edit spotlight: the stored value, shown in the UI language. The stored values stay -->
+    <!-- English because Label_Spotlight_Picture_Info1/2 compare them. The last value of each variable is the default -->
+    <!-- (Last Folder / None), which also covers never set. One condition per value covers all hubs, as the hub name -->
+    <!-- comes from the hidden controls 33062 and 33064; the category name is read from the category item directly. -->
+    <variable name="Label_Shortcut_HubSpotlight_Info1">
+        <value condition="String.IsEqual(Control.GetLabel(33062),None)">$LOCALIZE[231]</value>
+        <value condition="String.IsEqual(Control.GetLabel(33062),Year)">$LOCALIZE[345]</value>
+        <value condition="String.IsEqual(Control.GetLabel(33062),Date)">$LOCALIZE[552]</value>
+        <value condition="String.IsEqual(Control.GetLabel(33062),Country)">$LOCALIZE[574]</value>
+        <value condition="String.IsEqual(Control.GetLabel(33062),City)">$LOCALIZE[21873]</value>
+        <value condition="String.IsEqual(Control.GetLabel(33062),1st Folder)">$LOCALIZE[31903]</value>
+        <value condition="String.IsEqual(Control.GetLabel(33062),2nd Folder)">$LOCALIZE[31904]</value>
+        <value condition="String.IsEqual(Control.GetLabel(33062),3rd Folder)">$LOCALIZE[31905]</value>
+        <value condition="String.IsEqual(Control.GetLabel(33062),4th Folder)">$LOCALIZE[31906]</value>
+        <value condition="String.IsEqual(Control.GetLabel(33062),5th Folder)">$LOCALIZE[31907]</value>
+        <value>$LOCALIZE[31902]</value>
+    </variable>
+
+    <variable name="Label_Shortcut_HubSpotlight_Info2">
+        <value condition="String.IsEqual(Control.GetLabel(33064),Year)">$LOCALIZE[345]</value>
+        <value condition="String.IsEqual(Control.GetLabel(33064),Date)">$LOCALIZE[552]</value>
+        <value condition="String.IsEqual(Control.GetLabel(33064),Country)">$LOCALIZE[574]</value>
+        <value condition="String.IsEqual(Control.GetLabel(33064),City)">$LOCALIZE[21873]</value>
+        <value condition="String.IsEqual(Control.GetLabel(33064),Last Folder)">$LOCALIZE[31902]</value>
+        <value condition="String.IsEqual(Control.GetLabel(33064),1st Folder)">$LOCALIZE[31903]</value>
+        <value condition="String.IsEqual(Control.GetLabel(33064),2nd Folder)">$LOCALIZE[31904]</value>
+        <value condition="String.IsEqual(Control.GetLabel(33064),3rd Folder)">$LOCALIZE[31905]</value>
+        <value condition="String.IsEqual(Control.GetLabel(33064),4th Folder)">$LOCALIZE[31906]</value>
+        <value condition="String.IsEqual(Control.GetLabel(33064),5th Folder)">$LOCALIZE[31907]</value>
+        <value>$LOCALIZE[231]</value>
+    </variable>
+
     <variable name="Label_Shortcut_CategorySpotlight_Info1">
-        <value condition="!String.IsEmpty(Container(300).ListItem.Property(spotlight_info1))">$INFO[Container(300).ListItem.Property(spotlight_info1)]</value>
-        <value>Last Folder</value>
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_info1),None)">$LOCALIZE[231]</value>
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_info1),Year)">$LOCALIZE[345]</value>
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_info1),Date)">$LOCALIZE[552]</value>
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_info1),Country)">$LOCALIZE[574]</value>
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_info1),City)">$LOCALIZE[21873]</value>
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_info1),1st Folder)">$LOCALIZE[31903]</value>
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_info1),2nd Folder)">$LOCALIZE[31904]</value>
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_info1),3rd Folder)">$LOCALIZE[31905]</value>
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_info1),4th Folder)">$LOCALIZE[31906]</value>
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_info1),5th Folder)">$LOCALIZE[31907]</value>
+        <value>$LOCALIZE[31902]</value>
     </variable>
 
     <variable name="Label_Shortcut_CategorySpotlight_Info2">
-        <value condition="!String.IsEmpty(Container(300).ListItem.Property(spotlight_info2))">$INFO[Container(300).ListItem.Property(spotlight_info2)]</value>
-        <value>None</value>
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_info2),Year)">$LOCALIZE[345]</value>
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_info2),Date)">$LOCALIZE[552]</value>
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_info2),Country)">$LOCALIZE[574]</value>
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_info2),City)">$LOCALIZE[21873]</value>
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_info2),Last Folder)">$LOCALIZE[31902]</value>
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_info2),1st Folder)">$LOCALIZE[31903]</value>
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_info2),2nd Folder)">$LOCALIZE[31904]</value>
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_info2),3rd Folder)">$LOCALIZE[31905]</value>
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_info2),4th Folder)">$LOCALIZE[31906]</value>
+        <value condition="String.IsEqual(Container(300).ListItem.Property(spotlight_info2),5th Folder)">$LOCALIZE[31907]</value>
+        <value>$LOCALIZE[231]</value>
     </variable>
 
     <variable name="Label_Shortcut_HubSpotlight_Fallback">

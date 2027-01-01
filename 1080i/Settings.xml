@@ -159,7 +159,8 @@
                                             <control type="label">
                                                 <height>40</height>
                                                 <textcolor>main_fg_70</textcolor>
-                                                <label fallback="19055">$INFO[system.memory(used.percent),Used memory: ,]</label>
+                                                <!-- Skin string for the prefix, as Kodi has no core string for Used memory -->
+                                                <label fallback="19055">$INFO[system.memory(used.percent),$LOCALIZE[31921]: ,]</label>
                                             </control>
                                             <control type="group">
                                                 <height>12</height>

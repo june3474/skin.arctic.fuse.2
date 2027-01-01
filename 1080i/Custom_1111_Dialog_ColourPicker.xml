@@ -147,10 +147,11 @@
                         </control>
                     </control>
 
+                    <!-- The slider labels are localized; the color param is the channel name used by the code and stays English -->
                     <!-- Alpha -->
                     <include content="Object_ColorSlider">
                         <param name="id">1</param>
-                        <param name="label">Alpha</param>
+                        <param name="label">$LOCALIZE[31920]</param>
                         <param name="color">Alpha</param>
                         <param name="ondown">8002</param>
                         <param name="onback">9000</param>
@@ -159,7 +160,7 @@
                     <!-- Red -->
                     <include content="Object_ColorSlider">
                         <param name="id">2</param>
-                        <param name="label">Red</param>
+                        <param name="label">$LOCALIZE[13343]</param>
                         <param name="color">Red</param>
                         <param name="onup">8001</param>
                         <param name="ondown">8003</param>
@@ -169,7 +170,7 @@
                     <!-- Green -->
                     <include content="Object_ColorSlider">
                         <param name="id">3</param>
-                        <param name="label">Green</param>
+                        <param name="label">$LOCALIZE[13341]</param>
                         <param name="color">Green</param>
                         <param name="onup">8002</param>
                         <param name="ondown">8004</param>
@@ -179,7 +180,7 @@
                     <!-- Blue -->
                     <include content="Object_ColorSlider">
                         <param name="id">4</param>
-                        <param name="label">Blue</param>
+                        <param name="label">$LOCALIZE[762]</param>
                         <param name="color">Blue</param>
                         <param name="onup">8003</param>
                         <param name="ondown">9000</param>

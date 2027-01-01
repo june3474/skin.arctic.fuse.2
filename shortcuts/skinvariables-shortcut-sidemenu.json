@@ -1,6 +1,6 @@
 [
     {
-        "label": "Discover",
+        "label": "$LOCALIZE[31066]",
         "icon": "special://skin/extras/icons/binoculars.png",
         "path": "ActivateWindow(1105)",
         "target": "",
@@ -118,7 +118,7 @@
                 "guid": "guid-b906470e"
             },
             {
-                "label": "Top 100",
+                "label": "$LOCALIZE[271]",
                 "path": "musicdb://top100/albums/",
                 "widget_style": "Square",
                 "target": "music",
@@ -153,21 +153,21 @@
         "target": "",
         "widgets": [
             {
-                "label": "Recently Added Albums",
+                "label": "$LOCALIZE[359]",
                 "path": "plugin://script.picturelib/v1/albums?id=system.recently-added-albums&reload=$INFO[Window(Home).Property(PictureLib.LibraryVersion)]",
                 "widget_style": "Square",
                 "target": "pictures",
                 "guid": "guid-452cad39"
             },
             {
-                "label": "Albums by Years",
+                "label": "$LOCALIZE[31908]",
                 "path": "plugin://script.picturelib/v1/albums?id=system.albums-by-years&reload=$INFO[Window(Home).Property(PictureLib.LibraryVersion)]",
                 "widget_style": "Square",
                 "target": "pictures",
                 "guid": "guid-f3df8b0a"
             },
             {
-                "label": "All Albums",
+                "label": "$LOCALIZE[358]",
                 "path": "plugin://script.picturelib/v1/albums?id=system.all-albums&reload=$INFO[Window(Home).Property(PictureLib.LibraryVersion)]",
                 "widget_style": "Square",
                 "target": "pictures",

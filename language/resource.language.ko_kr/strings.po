@@ -1,0 +1,3127 @@
+# Kodi Media Center language file
+# Addon Name: Arctic Fuse
+# Addon Name: skin.arctic.fuse
+# Addon Provider: jurialmunkey
+# Korean translation, added by the june3474 fork so that the skin's own strings follow a Korean Kodi.
+# Terms follow the Korean language pack of Kodi, as many labels show core and skin strings side by side.
+# Korean word order differs from English in strings that the skin joins with values (31054 to 31056, 31373,
+# 31448, 31500), so those are not literal translations.
+# Hangul needs a skin font that has it, such as "CJK - Chinese / Japanese / Korean".
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ko_KR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "#31000"
+msgid "Live TV / PVR"
+msgstr "라이브 TV / PVR"
+
+#: /1080i/Includes_MediaFilter.xml
+msgctxt "#31001"
+msgid "In-Progress Episodes"
+msgstr "시청 중인 에피소드"
+
+#: /1080i/Includes_Shortcuts_Window.xml
+msgctxt "#31002"
+msgid "Hub window selector"
+msgstr "허브 창 선택기"
+
+#: /1080i/Custom_1115_Dialog_WindowShortcuts.xml
+msgctxt "#31003"
+msgid "Submenu list"
+msgstr "하위 메뉴 목록"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts_Window.xml
+msgctxt "#31004"
+msgid "Sets the current hub to be used as the default home window."
+msgstr "현재 허브를 기본 홈 창으로 사용하도록 설정합니다."
+
+#: /1080i/Custom_1115_Dialog_Shortcuts_Window.xml
+msgctxt "#31005"
+msgid "Choose global spotlight"
+msgstr "전역 스포트라이트 선택"
+
+msgctxt "#31006"
+msgid "Location"
+msgstr "위치"
+
+#: /1080i/Includes_Shortcuts_Window.xml
+msgctxt "#31007"
+msgid "Changes the header label shown at the top of the hub window."
+msgstr "허브 창 위쪽에 표시되는 머리글 라벨을 변경합니다."
+
+#: /1080i/Includes_Shortcuts_Window.xml
+msgctxt "#31008"
+msgid "Switches the hub between a classic widget-only layout and a complex layout of widget categories and spotlights."
+msgstr "허브를 위젯만 있는 클래식 레이아웃과, 위젯 카테고리 및 스포트라이트가 있는 복합 레이아웃 중에서 전환합니다."
+
+#: /1080i/Includes_Shortcuts_Window.xml
+msgctxt "#31009"
+msgid "Widget Customisation"
+msgstr "위젯 사용자 설정"
+
+#: /1080i/Includes_Shortcuts_Window.xml
+msgctxt "#31010"
+msgid "Welcome to the Arctic Fuse widget customisation screen!"
+msgstr "Arctic Fuse 위젯 사용자 설정 화면에 오신 것을 환영합니다!"
+
+#: /1080i/Includes_Shortcuts_Window.xml
+msgctxt "#31011"
+msgid "Edit menu"
+msgstr "메뉴 편집"
+
+#: /1080i/Includes_Shortcuts_Window.xml
+msgctxt "#31012"
+msgid "Use the hub window selector to change which window is being customised."
+msgstr "허브 창 선택기로 어느 창을 설정할지 바꿉니다."
+
+#: /1080i/Includes_Shortcuts_Window.xml
+msgctxt "#31013"
+msgid "Your changes are automatically saved."
+msgstr "변경 내용은 자동으로 저장됩니다."
+
+#: /1080i/Includes_Shortcuts_Window.xml
+msgctxt "#31014"
+msgid "Prebuilt default widget sets are available from the \"Prebuilt\" icon."
+msgstr "\"사전 구성\" 아이콘에서 미리 준비된 기본 위젯 구성을 선택할 수 있습니다."
+
+msgctxt "#31015"
+msgid "Order"
+msgstr "순서"
+
+msgctxt "#31016"
+msgid "Sort by"
+msgstr "정렬 기준"
+
+#: /1080i/Includes_Shortcuts_Window.xml
+msgctxt "#31017"
+msgid "Widget Groups"
+msgstr "위젯 그룹"
+
+msgctxt "#31018"
+msgid "Recommendations"
+msgstr "추천"
+
+#: /shortcuts/842.DATA.xml
+msgctxt "#31019"
+msgid "Next Aired Trakt"
+msgstr "다음 방영 (Trakt)"
+
+#: /shortcuts/842.DATA.xml
+msgctxt "#31020"
+msgid "Next Aired Library"
+msgstr "다음 방영 (라이브러리)"
+
+#: /1080i/Custom_1132_Window_Addons.xml
+msgctxt "#31021"
+msgid "Repositories"
+msgstr "저장소"
+
+msgctxt "#31022"
+msgid "items"
+msgstr "개 항목"
+
+msgctxt "#31023"
+msgid "Loading"
+msgstr "불러오는 중"
+
+msgctxt "#31024"
+msgid "Critics Consensus"
+msgstr "평론가 총평"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31025"
+msgid "Item"
+msgstr "항목"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31026"
+msgid "Hub"
+msgstr "허브"
+
+#: /1080i/Includes_Shortcuts_Window.xml
+msgctxt "#31027"
+msgid "Edit the widgets used in the search window."
+msgstr "검색 창에서 사용하는 위젯을 편집합니다."
+
+msgctxt "#31028"
+msgid "Outline"
+msgstr "개요"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31029"
+msgid "Images"
+msgstr "이미지"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31030"
+msgid "Critics"
+msgstr "평론가"
+
+#: /1080i/Includes_Shortcuts_Window.xml
+msgctxt "#31031"
+msgid "Edit the options and power menu."
+msgstr "옵션 및 전원 메뉴를 편집합니다."
+
+#: /1080i/DialogPVRChannelManager.xml
+msgctxt "#31032"
+msgid "Apply"
+msgstr "적용"
+
+msgctxt "#31033"
+msgid "People"
+msgstr "인물"
+
+msgctxt "#31034"
+msgid "Cast member"
+msgstr "출연진"
+
+msgctxt "#31035"
+msgid "Crew member"
+msgstr "제작진"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31036"
+msgid "Mouse-friendly widgets"
+msgstr "마우스용 위젯"
+
+#: /1080i/Includes_Shortcuts_Window.xml
+msgctxt "#31037"
+msgid "Complex"
+msgstr "복합"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31038"
+msgid "Directing"
+msgstr "연출"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31039"
+msgid "Writing"
+msgstr "각본"
+
+msgctxt "#31040"
+msgid "Use as widget"
+msgstr "위젯으로 사용"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31041"
+msgid "Similar"
+msgstr "비슷한 작품"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31042"
+msgid "Clock"
+msgstr "시계"
+
+msgctxt "#31043"
+msgid "Flat (No Gradient)"
+msgstr "단색 (그라데이션 없음)"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31044"
+msgid "Viewtypes"
+msgstr "보기 형식"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31045"
+msgid "Landscape"
+msgstr "가로형"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31046"
+msgid "No Results"
+msgstr "결과 없음"
+
+#: /1080i/Custom_1154_Dialog_SearchDiscover_Sort.xml
+msgctxt "#31047"
+msgid "Popularity"
+msgstr "인기"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31048"
+msgid "Sort"
+msgstr "정렬"
+
+msgctxt "#31049"
+msgid "Default Widgets"
+msgstr "기본 위젯"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31050"
+msgid "Crew"
+msgstr "제작진"
+
+#: /1080i/Custom_1153_Dialog_SearchDiscover_Actors.xml
+msgctxt "#31051"
+msgid "Person"
+msgstr "인물"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31052"
+msgid "Sound"
+msgstr "사운드"
+
+msgctxt "#31053"
+msgid "Profile"
+msgstr "프로필"
+
+msgctxt "#31054"
+msgid "Liked by"
+msgstr "호평"
+
+msgctxt "#31055"
+msgid "out of"
+msgstr "/ 평론가"
+
+msgctxt "#31056"
+msgid "critics"
+msgstr "명"
+
+msgctxt "#31057"
+msgid "Years Old"
+msgstr "세"
+
+#: /1080i/Includes_Views_Wall.xml
+msgctxt "#31058"
+msgid "Wall Ring"
+msgstr "격자 링"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31059"
+msgid "Vertical"
+msgstr "세로"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31060"
+msgid "Horizontal"
+msgstr "가로"
+
+#: /shortcuts/template.xml
+msgctxt "#31061"
+msgid "User rating"
+msgstr "사용자 평점"
+
+#: /shortcuts/template.xml
+msgctxt "#31062"
+msgid "Playlist order"
+msgstr "재생목록 순서"
+
+#: /shortcuts/template.xml
+msgctxt "#31063"
+msgid "Watched episodes"
+msgstr "시청한 에피소드"
+
+msgctxt "#31064"
+msgid "Awards"
+msgstr "어워드"
+
+msgctxt "#31065"
+msgid "Creator"
+msgstr "제작자"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31066"
+msgid "Discover"
+msgstr "탐색"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31067"
+msgid "Cinematography"
+msgstr "촬영"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31068"
+msgid "Experimental"
+msgstr "실험 기능"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31069"
+msgid "Background video"
+msgstr "배경 비디오"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31070"
+msgid "Fixed aspect ratio"
+msgstr "고정 화면비"
+
+msgctxt "#31071"
+msgid "Playback Speed"
+msgstr "재생 속도"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31072"
+msgid "Art Department"
+msgstr "미술"
+
+msgctxt "#31073"
+msgid "mins"
+msgstr "분"
+
+msgctxt "#31074"
+msgid "hr"
+msgstr "시간"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31075"
+msgid "Editing"
+msgstr "편집"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31076"
+msgid "Starring"
+msgstr "출연"
+
+msgctxt "#31077"
+msgid "More Information"
+msgstr "추가 정보"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31078"
+msgid "The prebuilt icon provides options to install various different default widget and menu sets."
+msgstr "사전 구성 아이콘에서 여러 가지 기본 위젯 및 메뉴 구성을 설치할 수 있습니다."
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31079"
+msgid "Using this option will override parts of your existing configuration."
+msgstr "이 옵션을 사용하면 기존 설정의 일부를 덮어씁니다."
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31080"
+msgid "Rebuilding forces Skin Variables to generate the skin XML files for your current configuration."
+msgstr "다시 만들기를 실행하면 Skin Variables가 현재 설정에 맞춰 스킨 XML 파일을 생성합니다."
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31081"
+msgid "Rebuilding is required to make your changes visible in the skin."
+msgstr "변경 내용을 스킨에 반영하려면 다시 만들어야 합니다."
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31082"
+msgid "Wall orientation"
+msgstr "격자 방향"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31083"
+msgid "Combined"
+msgstr "결합"
+
+#: /1080i/Includes_Shortcuts_Window.xml
+msgctxt "#31084"
+msgid "Categories using a submenu to select widgets will not use global widgets because submenu widgets disable the widget stack."
+msgstr "하위 메뉴로 위젯을 선택하는 카테고리에서는 전역 위젯을 사용하지 않습니다. 하위 메뉴 위젯을 사용하면 위젯 스택이 비활성화되기 때문입니다."
+
+msgctxt "#31085"
+msgid "Live TV"
+msgstr "라이브 TV"
+
+msgctxt "#31086"
+msgid "Customise options"
+msgstr "옵션 사용자 설정"
+
+#: /1080i/Includes_Shortcuts_Window.xml
+msgctxt "#31087"
+msgid "Global widgets are displayed for all categories at the end of the widget stack."
+msgstr "전역 위젯은 모든 카테고리의 위젯 스택 끝에 표시됩니다."
+
+#: /1080i/VideoOSDBookmarks.xml
+msgctxt "#31088"
+msgid "No bookmarks"
+msgstr "책갈피 없음"
+
+#: /1080i/VideoOSDBookmarks.xml
+msgctxt "#31089"
+msgid "Add a bookmark here"
+msgstr "여기에 책갈피 추가"
+
+msgctxt "#31090"
+msgid "In-Progress"
+msgstr "시청 중"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31091"
+msgid "Add a \"more items\" folder to widgets with item limits"
+msgstr "항목 수가 제한된 위젯에 \"더 보기\" 폴더 추가"
+
+#: /1080i/SkinSettings.xml /1080i/Includes_Shortcuts_Window.xml
+msgctxt "#31092"
+msgid "Detailed information"
+msgstr "상세 정보"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31093"
+msgid "Border style"
+msgstr "테두리 스타일"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31094"
+msgid "Mouse pointer size"
+msgstr "마우스 포인터 크기"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31095"
+msgid "Translations"
+msgstr "번역"
+
+#: /1080i/Includes_Shortcuts_Options.xml
+msgctxt "#31096"
+msgid "Use spotlight"
+msgstr "스포트라이트 사용"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31097"
+msgid "Customise ratings"
+msgstr "평점 사용자 설정"
+
+#: /1080i/SkinSettings.xml /1080i/Includes_Items.xml
+msgctxt "#31098"
+msgid "Gallery"
+msgstr "갤러리"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31099"
+msgid "Last aired"
+msgstr "최근 방영"
+
+#: /1080i/Includes_Views_Row.xml
+msgctxt "#31100"
+msgid "Board Row"
+msgstr "보드 행"
+
+#: /1080i/Includes_Views_Wall.xml
+msgctxt "#31101"
+msgid "Wall Board"
+msgstr "격자 보드"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31102"
+msgid "Prebuilt Configuration"
+msgstr "사전 구성 설정"
+
+msgctxt "#31103"
+msgid "Widgets"
+msgstr "위젯"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31104"
+msgid "Rebuild XML"
+msgstr "XML 다시 만들기"
+
+msgctxt "#31105"
+msgid "Spotlight"
+msgstr "스포트라이트"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31106"
+msgid "Viewmode"
+msgstr "보기 모드"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31107"
+msgid "Combine widgets"
+msgstr "위젯 결합"
+
+msgctxt "#31108"
+msgid "Collections"
+msgstr "컬렉션"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31109"
+msgid "Viewline"
+msgstr "뷰라인"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31110"
+msgid "Use combined list"
+msgstr "결합 목록 사용"
+
+msgctxt "#31111"
+msgid "Poster Row"
+msgstr "포스터 행"
+
+msgctxt "#31112"
+msgid "Landscape Row"
+msgstr "가로형 행"
+
+msgctxt "#31113"
+msgid "Square Row"
+msgstr "정사각형 행"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31114"
+msgid "Hubs"
+msgstr "허브"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31115"
+msgid "Australian summer"
+msgstr "호주의 여름"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31116"
+msgid "Winter frost"
+msgstr "겨울 서리"
+
+#: /1080i/DialogPlayerProcessInfo.xml
+msgctxt "#31117"
+msgid "RAM"
+msgstr "RAM"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31118"
+msgid "Expanded"
+msgstr "확장"
+
+#: /1080i/DialogPlayerProcessInfo.xml
+msgctxt "#31119"
+msgid "EOTF and Gamut"
+msgstr "EOTF 및 색 영역"
+
+#: /1080i/Includes_Views_List.xml
+msgctxt "#31120"
+msgid "List Basic"
+msgstr "기본 목록"
+
+msgctxt "#31121"
+msgid "Square List"
+msgstr "정사각형 목록"
+
+#: /1080i/Includes_MediaFilter.xml
+msgctxt "#31122"
+msgid "Watchlist"
+msgstr "관심 목록"
+
+#: /1080i/Includes_MediaFilter.xml
+msgctxt "#31123"
+msgid "On Deck"
+msgstr "다음에 볼 항목"
+
+msgctxt "#31124"
+msgid "Indicator"
+msgstr "표시기"
+
+msgctxt "#31125"
+msgid "Invert Text Colour"
+msgstr "텍스트 색 반전"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31126"
+msgid "Options menu"
+msgstr "옵션 메뉴"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31127"
+msgid "Left footer"
+msgstr "왼쪽 바닥글"
+
+#: /1080i/Includes_MediaFilter.xml
+msgctxt "#31128"
+msgid "Trending"
+msgstr "인기 급상승"
+
+msgctxt "#31129"
+msgid "Up next in"
+msgstr "다음 재생까지"
+
+msgctxt "#31130"
+msgid "seconds"
+msgstr "초"
+
+msgctxt "#31131"
+msgid "Continue watching in"
+msgstr "자동 이어보기까지"
+
+#: /1080i/Includes_MediaFilter.xml
+msgctxt "#31132"
+msgid "History"
+msgstr "기록"
+
+msgctxt "#31133"
+msgid "Set the type and add rules to create a smart playlist. These playlists are dynamic and include all media items from your database which apply to your chosen rules."
+msgstr "유형을 정하고 규칙을 추가해 스마트 재생목록을 만듭니다. 이 재생목록은 동적으로 구성되며, 선택한 규칙에 맞는 데이터베이스의 모든 미디어가 포함됩니다."
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31134"
+msgid "Playing"
+msgstr "재생 중"
+
+#: /1080i/Includes_Views.xml
+msgctxt "#31135"
+msgid "Page"
+msgstr "페이지"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31136"
+msgid "Slide"
+msgstr "슬라이드"
+
+#: /1080i/SkinSettings.xml /1080i/Includes_Labels.xml
+msgctxt "#31137"
+msgid "Detailed"
+msgstr "상세"
+
+msgctxt "#31138"
+msgid "Aqua Classic"
+msgstr "아쿠아 클래식"
+
+msgctxt "#31139"
+msgid "Tropical Sunset"
+msgstr "트로피컬 선셋"
+
+msgctxt "#31140"
+msgid "Miami Vaporwave"
+msgstr "마이애미 베이퍼웨이브"
+
+msgctxt "#31141"
+msgid "Plain Monochrome"
+msgstr "플레인 모노크롬"
+
+msgctxt "#31142"
+msgid "Total Duration"
+msgstr "총 재생 시간"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31143"
+msgid "Classic"
+msgstr "클래식"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31144"
+msgid "Initial focus"
+msgstr "초기 포커스"
+
+msgctxt "#31145"
+msgid "Initialising Skin"
+msgstr "스킨 초기화 중"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31146"
+msgid "Profile image and logo"
+msgstr "프로필 이미지 및 로고"
+
+#: /1080i/Includes_Shortcuts_Window.xml
+msgctxt "#31147"
+msgid "More"
+msgstr "더보기"
+
+#: /1080i/Includes_DialogInfo.xml
+msgctxt "#31148"
+msgid "Explore"
+msgstr "둘러보기"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts_Window.xml
+msgctxt "#31149"
+msgid "Edit spotlight"
+msgstr "스포트라이트 편집"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31150"
+msgid "Categories"
+msgstr "카테고리"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31151"
+msgid "Search and options"
+msgstr "검색 및 옵션"
+
+#: /1080i/DialogAddonSettings.xml
+msgctxt "#31152"
+msgid "Combined Square"
+msgstr "결합 정사각형"
+
+#: /1080i/DialogAddonSettings.xml
+msgctxt "#31153"
+msgid "Combined Landscape"
+msgstr "결합 가로형"
+
+msgctxt "#31154"
+msgid "Misc options"
+msgstr "기타 옵션"
+
+#: /1080i/DialogAddonSettings.xml
+msgctxt "#31155"
+msgid "Combined Poster"
+msgstr "결합 포스터"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts_Window.xml
+msgctxt "#31156"
+msgid "Edit categories and widgets"
+msgstr "카테고리 및 위젯 편집"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts_Window.xml
+msgctxt "#31157"
+msgid "Category items appear as a vertical menu at the left of the home screen."
+msgstr "카테고리 항목이 홈 화면 왼쪽에 세로 메뉴로 표시됩니다."
+
+#: /1080i/Includes_Keyboard_Mini.xml
+msgctxt "#31158"
+msgid "Layout"
+msgstr "레이아웃"
+
+#: /1080i/Custom_1120_VideoInfo_Details.xml
+msgctxt "#31159"
+msgid "Version"
+msgstr "버전"
+
+msgctxt "#31160"
+msgid "REC"
+msgstr "녹화"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts_Window.xml
+msgctxt "#31161"
+msgid "Edit the widgets shown in the hub."
+msgstr "허브에 표시할 위젯을 편집합니다."
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31162"
+msgid "Hide"
+msgstr "숨기기"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts_Window.xml
+msgctxt "#31163"
+msgid "Customise hubs"
+msgstr "허브 사용자 설정"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts_Window.xml
+msgctxt "#31164"
+msgid "Global widgets are shown at the end of the widget stack for all categories in the hub."
+msgstr "전역 위젯은 허브의 모든 카테고리에서 위젯 스택 끝에 표시됩니다."
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31165"
+msgid "Seekbar behaviour on delayed pause"
+msgstr "지연 일시정지 시 탐색 막대 동작"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31166"
+msgid "Back"
+msgstr "뒤로"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31167"
+msgid "Logo"
+msgstr "로고"
+
+#: /1080i/Includes_Views_List.xml
+msgctxt "#31168"
+msgid "List Square"
+msgstr "정사각형 목록"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31169"
+msgid "Birthday"
+msgstr "생일"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts_Window.xml
+msgctxt "#31170"
+msgid "Note"
+msgstr "참고"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31171"
+msgid "On-screen keyboard size"
+msgstr "화상 키보드 크기"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts_Window.xml
+msgctxt "#31172"
+msgid "Global widgets are not shown for categories in combined widget mode."
+msgstr "위젯 결합 모드에서는 카테고리에 전역 위젯을 표시하지 않습니다."
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31173"
+msgid "Scroll"
+msgstr "스크롤"
+
+msgctxt "#31174"
+msgid "Navigation"
+msgstr "탐색"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts_Window.xml
+msgctxt "#31175"
+msgid "These widgets are in addition to any widgets for the specific category."
+msgstr "이 위젯은 각 카테고리의 위젯에 추가로 표시됩니다."
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31176"
+msgid "Home focus and navigation"
+msgstr "홈 포커스 및 탐색"
+
+msgctxt "#31177"
+msgid "Menus"
+msgstr "메뉴"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31178"
+msgid "Info line"
+msgstr "정보 줄"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31179"
+msgid "Keyword"
+msgstr "키워드"
+
+msgctxt "#31180"
+msgid "Furniture"
+msgstr "화면 구성 요소"
+
+#: /1080i/Includes_DialogInfo.xml
+msgctxt "#31181"
+msgid "Scheduled"
+msgstr "예약됨"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31182"
+msgid "EPG and channels style"
+msgstr "EPG 및 채널 스타일"
+
+#: /1080i/Includes_Info.xml
+msgctxt "#31183"
+msgid "times"
+msgstr "회"
+
+#: /1080i/Includes_Info.xml
+msgctxt "#31184"
+msgid "Ends"
+msgstr "종료"
+
+msgctxt "#31185"
+msgid "Autoscroll"
+msgstr "자동 스크롤"
+
+msgctxt "#31186"
+msgid "Behaviour"
+msgstr "동작"
+
+msgctxt "#31187"
+msgid "Autoscroll time interval"
+msgstr "자동 스크롤 간격"
+
+msgctxt "#31188"
+msgid "Limit"
+msgstr "제한"
+
+msgctxt "#31189"
+msgid "Autoclose OSD after X seconds"
+msgstr "X초 후 OSD 자동 닫기"
+
+#: /1080i/Includes_Info.xml
+msgctxt "#31190"
+msgid "time"
+msgstr "시간"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31191"
+msgid "Optional details"
+msgstr "추가 정보 표시"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31192"
+msgid "Ends at time"
+msgstr "종료 시각"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31193"
+msgid "Expanding clock"
+msgstr "확장 시계"
+
+#: /1080i/Includes_Info.xml
+msgctxt "#31194"
+msgid "Album duration"
+msgstr "앨범 재생 시간"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31195"
+msgid "Light"
+msgstr "밝게"
+
+msgctxt "#31196"
+msgid "Up Next"
+msgstr "다음 재생"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31197"
+msgid "Skin theme"
+msgstr "스킨 테마"
+
+#: /1080i/Includes_Info.xml
+msgctxt "#31198"
+msgid "Track duration"
+msgstr "트랙 재생 시간"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31199"
+msgid "Date and time"
+msgstr "날짜 및 시간"
+
+#: /1080i/Includes_Info.xml
+msgctxt "#31200"
+msgid "Added on"
+msgstr "추가한 날짜"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts_Window.xml
+msgctxt "#31201"
+msgid "Use a label to differentiate this hub from others."
+msgstr "이 허브를 다른 허브와 구별할 라벨을 지정합니다."
+
+msgctxt "#31202"
+msgid "Ratings"
+msgstr "평점"
+
+msgctxt "#31203"
+msgid "Customise"
+msgstr "사용자 설정"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31204"
+msgid "Customise dialog background"
+msgstr "대화상자 배경 사용자 설정"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31205"
+msgid "Codecs and providers"
+msgstr "코덱 및 제공자"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31206"
+msgid "Item count"
+msgstr "항목 수"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31207"
+msgid "Codecs"
+msgstr "코덱"
+
+#: /1080i/SkinSettings.xml /1080i/SkinSettings.xml
+msgctxt "#31208"
+msgid "Header"
+msgstr "머리글"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31209"
+msgid "Boxes"
+msgstr "상자"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31210"
+msgid "Series Premiere"
+msgstr "시리즈 첫 방송"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31211"
+msgid "Season Premiere"
+msgstr "시즌 첫 방송"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31212"
+msgid "Mid-Season Premiere"
+msgstr "시즌 중반 첫 방송"
+
+msgctxt "#31213"
+msgid "Visualisation settings"
+msgstr "시각화 설정"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31214"
+msgid "Series Finale"
+msgstr "시리즈 최종회"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31215"
+msgid "Season Finale"
+msgstr "시즌 최종회"
+
+msgctxt "#31216"
+msgid "Video decoder"
+msgstr "비디오 디코더"
+
+msgctxt "#31217"
+msgid "Pixel format"
+msgstr "픽셀 형식"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31218"
+msgid "Mid-Season Finale"
+msgstr "시즌 중반 최종회"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31219"
+msgid "Left header"
+msgstr "왼쪽 머리글"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31220"
+msgid "Purple"
+msgstr "보라"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31221"
+msgid "Slate"
+msgstr "슬레이트"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31222"
+msgid "Coal"
+msgstr "석탄"
+
+msgctxt "#31223"
+msgid "Gridlines"
+msgstr "눈금선"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31224"
+msgid "Pink"
+msgstr "분홍"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31225"
+msgid "Chalk"
+msgstr "초크"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31226"
+msgid "Blush"
+msgstr "블러시"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31227"
+msgid "Premiere"
+msgstr "첫 방송"
+
+#: /1080i/Custom_1115_Dialog_ColourPresets.xml
+msgctxt "#31228"
+msgid "Aqua"
+msgstr "아쿠아"
+
+#: /1080i/Custom_1115_Dialog_ColourPresets.xml
+msgctxt "#31229"
+msgid "Vaporwave"
+msgstr "베이퍼웨이브"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31230"
+msgid "Calendar"
+msgstr "달력"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31231"
+msgid "Customise highlight colours"
+msgstr "강조 색상 사용자 설정"
+
+#: /1080i/Custom_1111_Dialog_ColourPicker.xml
+msgctxt "#31232"
+msgid "Gradient"
+msgstr "그라데이션"
+
+msgctxt "#31233"
+msgid "Seek to"
+msgstr "이동 위치"
+
+msgctxt "#31234"
+msgid "Customise indicators"
+msgstr "표시기 사용자 설정"
+
+msgctxt "#31235"
+msgid "Indicators"
+msgstr "표시기"
+
+msgctxt "#31236"
+msgid "Collection"
+msgstr "컬렉션"
+
+msgctxt "#31237"
+msgid "Progress"
+msgstr "진행률"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31238"
+msgid "Coral"
+msgstr "코랄"
+
+msgctxt "#31239"
+msgid "Footer"
+msgstr "바닥글"
+
+#: /1080i/Custom_1115_Dialog_ColourPresets.xml
+msgctxt "#31240"
+msgid "Tropical"
+msgstr "트로피컬"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31241"
+msgid "Colour scheme"
+msgstr "색 구성"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31242"
+msgid "Blue Slate"
+msgstr "블루 슬레이트"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31243"
+msgid "Midnight Purple"
+msgstr "미드나이트 퍼플"
+
+msgctxt "#31244"
+msgid "Now playing"
+msgstr "지금 재생 중"
+
+msgctxt "#31245"
+msgid "Autoscroll labels"
+msgstr "라벨 자동 스크롤"
+
+msgctxt "#31246"
+msgid "Autoscroll textboxes"
+msgstr "글상자 자동 스크롤"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31247"
+msgid "Colour highlight"
+msgstr "색상 강조"
+
+msgctxt "#31248"
+msgid "Building includes"
+msgstr "include 파일 생성 중"
+
+msgctxt "#31249"
+msgid "Waiting for PVR"
+msgstr "PVR 대기 중"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31250"
+msgid "Highlight"
+msgstr "강조"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31251"
+msgid "Analog clock"
+msgstr "아날로그 시계"
+
+msgctxt "#31252"
+msgid "Catch-up"
+msgstr "지난 방송 다시보기"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31253"
+msgid "Move between widget groups"
+msgstr "위젯 그룹 간 이동"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31254"
+msgid "Performance"
+msgstr "성능"
+
+msgctxt "#31255"
+msgid "Customise startup image"
+msgstr "시작 이미지 사용자 설정"
+
+msgctxt "#31256"
+msgid "Resource Usage"
+msgstr "자원 사용량"
+
+msgctxt "#31257"
+msgid "Memory"
+msgstr "메모리"
+
+msgctxt "#31258"
+msgid "CPU"
+msgstr "CPU"
+
+msgctxt "#31259"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "#31260"
+msgid "AR"
+msgstr "화면비"
+
+msgctxt "#31261"
+msgid "px"
+msgstr "px"
+
+msgctxt "#31262"
+msgid "Hz"
+msgstr "Hz"
+
+msgctxt "#31263"
+msgid "bits"
+msgstr "비트"
+
+msgctxt "#31264"
+msgid "Revenue"
+msgstr "수익"
+
+msgctxt "#31265"
+msgid "Budget"
+msgstr "예산"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31266"
+msgid "Menu expands to display labels"
+msgstr "메뉴가 펼쳐지며 라벨을 표시합니다"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31267"
+msgid "Quality"
+msgstr "품질"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31268"
+msgid "Fake"
+msgstr "가짜"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31269"
+msgid "Real"
+msgstr "진짜"
+
+msgctxt "#31270"
+msgid "Single image"
+msgstr "단일 이미지"
+
+msgctxt "#31271"
+msgid "Image folder"
+msgstr "이미지 폴더"
+
+#: /1080i/Includes_Search_View.xml
+msgctxt "#31272"
+msgid "Searching"
+msgstr "검색 중"
+
+#: /1080i/SkinSettings.xml /1080i/Includes_MediaFilter.xml
+msgctxt "#31273"
+msgid "Access scrollbar"
+msgstr "스크롤바 사용"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31274"
+msgid "Icon"
+msgstr "아이콘"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31275"
+msgid "Customise search"
+msgstr "검색 사용자 설정"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31276"
+msgid "Widgets mode sets navigation to loop on left and right."
+msgstr "위젯 모드에서는 좌우 탐색이 순환합니다."
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31277"
+msgid "Ensure that your device has an alternative mode of accessing the menu and settings before selecting this option."
+msgstr "이 옵션을 선택하기 전에 메뉴와 설정에 접근할 다른 방법이 있는지 확인하세요."
+
+#: /1080i/Custom_1115_Dialog_Shortcuts_Window.xml
+msgctxt "#31278"
+msgid "Switch the hub from a basic widgets-only layout to more advanced modes with additional features."
+msgstr "허브를 위젯만 있는 기본 레이아웃에서 추가 기능이 있는 고급 모드로 전환합니다."
+
+msgctxt "#31279"
+msgid "Studio icons"
+msgstr "스튜디오 아이콘"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts_Window.xml
+msgctxt "#31280"
+msgid "Basic is a simple widgets-only mode."
+msgstr "기본은 위젯만 있는 간단한 모드입니다."
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31281"
+msgid "Welcome"
+msgstr "환영합니다"
+
+#: /1080i/Includes_Shortcuts_Pallette.xml
+msgctxt "#31282"
+msgid "Widget"
+msgstr "위젯"
+
+#: /1080i/Includes_Info.xml
+msgctxt "#31283"
+msgid "Played"
+msgstr "재생함"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31284"
+msgid "Discover movies and tvshows on TMDb."
+msgstr "TMDb에서 영화와 TV 쇼를 탐색합니다."
+
+msgctxt "#31285"
+msgid "Classification (MPAA)"
+msgstr "관람 등급 (MPAA)"
+
+msgctxt "#31286"
+msgid "Won"
+msgstr "수상"
+
+msgctxt "#31287"
+msgid "Nominated for"
+msgstr "후보"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31288"
+msgid "Explore now."
+msgstr "지금 둘러보기."
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31289"
+msgid "Touch mode"
+msgstr "터치 모드"
+
+#: /1080i/script-wikipedia.xml
+msgctxt "#31290"
+msgid "Attribution"
+msgstr "저작자 표시"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31291"
+msgid "Search for movies$COMMA tvshows$COMMA and more."
+msgstr "영화$COMMA TV 쇼 등을 검색합니다."
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31292"
+msgid "Text labels"
+msgstr "텍스트 라벨"
+
+msgctxt "#31293"
+msgid "Cast and more info"
+msgstr "출연진 및 추가 정보"
+
+msgctxt "#31294"
+msgid "Bookmarks and chapters"
+msgstr "책갈피 및 챕터"
+
+msgctxt "#31295"
+msgid "Channels"
+msgstr "채널"
+
+msgctxt "#31296"
+msgid "Playlist"
+msgstr "재생목록"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31297"
+msgid "Extra fanart"
+msgstr "추가 팬아트"
+
+msgctxt "#31298"
+msgid "Movies and tv shows starring this actor"
+msgstr "이 배우가 출연한 영화와 TV 쇼"
+
+msgctxt "#31299"
+msgid "Information is loading"
+msgstr "정보를 불러오는 중"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31300"
+msgid "Customise window background"
+msgstr "창 배경 사용자 설정"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31301"
+msgid "Crew"
+msgstr "제작진"
+
+msgctxt "#31302"
+msgid "Management options"
+msgstr "관리 옵션"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31303"
+msgid "Customise fallback image folder"
+msgstr "대체 이미지 폴더 사용자 설정"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31304"
+msgid "lists"
+msgstr "목록"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts_Window.xml
+msgctxt "#31305"
+msgid "Detailed adds an information panel."
+msgstr "상세는 정보 패널을 추가합니다."
+
+#: /1080i/Custom_1115_Dialog_Shortcuts_Window.xml
+msgctxt "#31306"
+msgid "Advanced adds categories and spotlights."
+msgstr "고급은 카테고리와 스포트라이트를 추가합니다."
+
+#: /1080i/Includes_DialogInfo.xml
+msgctxt "#31307"
+msgid "Instrument"
+msgstr "악기"
+
+#: /1080i/Includes_DialogInfo.xml
+msgctxt "#31308"
+msgid "Mood"
+msgstr "분위기"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31309"
+msgid "Glass"
+msgstr "유리"
+
+#: /1080i/Custom_1161_Dialog_Weather.xml
+msgctxt "#31310"
+msgid "Expand"
+msgstr "펼치기"
+
+#: /1080i/Custom_1161_Dialog_Weather.xml
+msgctxt "#31311"
+msgid "Weekly"
+msgstr "주간"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31312"
+msgid "Spinner"
+msgstr "회전 표시기"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31313"
+msgid "Always visible"
+msgstr "항상 표시"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts_Window.xml
+msgctxt "#31314"
+msgid "Advanced mode is only available in horizontal hub windows."
+msgstr "고급 모드는 가로 허브 창에서만 사용할 수 있습니다."
+
+#: /1080i/Custom_1115_Dialog_Shortcuts_Window.xml
+msgctxt "#31315"
+msgid "Hub windows other than classic home may not have access to the settings window in their default configuration."
+msgstr "클래식 홈이 아닌 허브 창은 기본 설정에서 설정 창에 접근하지 못할 수 있습니다."
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31316"
+msgid "Dark glass"
+msgstr "어두운 유리"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31317"
+msgid "Ribbon"
+msgstr "리본"
+
+#: /1080i/Includes_Views.xml
+msgctxt "#31318"
+msgid "Combined Circle"
+msgstr "결합 원형"
+
+#: /1080i/Includes_MediaFilter.xml
+msgctxt "#31319"
+msgid "View"
+msgstr "보기"
+
+#: /1080i/Includes_Views.xml
+msgctxt "#31320"
+msgid "Square"
+msgstr "정사각형"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31321"
+msgid "Select viewtypes"
+msgstr "보기 형식 선택"
+
+#: /1080i/SkinSettings.xml /1080i/Includes_Labels.xml
+msgctxt "#31322"
+msgid "Age"
+msgstr "나이"
+
+#: /1080i/Includes_Views.xml
+msgctxt "#31323"
+msgid "Combined Card"
+msgstr "결합 카드"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31324"
+msgid "Content"
+msgstr "콘텐츠"
+
+#: /1080i/Includes_Views.xml
+msgctxt "#31325"
+msgid "Combined Board"
+msgstr "결합 보드"
+
+#: /1080i/Includes_Views_Row.xml
+msgctxt "#31326"
+msgid "Quad Row"
+msgstr "쿼드 행"
+
+#: /1080i/Includes_Shortcuts_Options.xml
+msgctxt "#31327"
+msgid "Choose category spotlight"
+msgstr "카테고리 스포트라이트 선택"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31328"
+msgid "Edit widgets"
+msgstr "위젯 편집"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31329"
+msgid "Text"
+msgstr "텍스트"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31330"
+msgid "Crop"
+msgstr "자르기"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31331"
+msgid "Background style"
+msgstr "배경 스타일"
+
+#: /1080i/Includes_Search_Filter.xml
+msgctxt "#31332"
+msgid "New search"
+msgstr "새 검색"
+
+#: /1080i/Includes_Lists.xml
+msgctxt "#31333"
+msgid "Quad"
+msgstr "쿼드"
+
+msgctxt "#31334"
+msgid "Comments"
+msgstr "댓글"
+
+#: /1080i/GameOSD.xml
+msgctxt "#31335"
+msgid "Game menu"
+msgstr "게임 메뉴"
+
+#: /1080i/GameOSD.xml
+msgctxt "#31336"
+msgid "Select + X"
+msgstr "Select + X"
+
+#: /1080i/GameOSD.xml
+msgctxt "#31337"
+msgid "Select + Start"
+msgstr "Select + Start"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31338"
+msgid "Select + Right Stick"
+msgstr "Select + 오른쪽 스틱"
+
+#: /1080i/Includes_Views_Wall.xml
+msgctxt "#31339"
+msgid "Wall Quad"
+msgstr "격자 쿼드"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31340"
+msgid "Reset skin to defaults"
+msgstr "스킨을 기본값으로 초기화"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31341"
+msgid "Combined Quad"
+msgstr "결합 쿼드"
+
+#: /1080i/Includes_Views_Row.xml
+msgctxt "#31342"
+msgid "Disc Row"
+msgstr "디스크 행"
+
+#: /1080i/Includes_Views_Wall.xml
+msgctxt "#31343"
+msgid "Wall Disc"
+msgstr "격자 디스크"
+
+#: /1080i/Includes_Widgets.xml
+msgctxt "#31344"
+msgid "Combined Disc"
+msgstr "결합 디스크"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts_Window.xml
+msgctxt "#31345"
+msgid "Advanced mode applies a horizontal category layout."
+msgstr "고급 모드는 가로 카테고리 레이아웃을 적용합니다."
+
+msgctxt "#31346"
+msgid "More by this artist"
+msgstr "이 아티스트의 다른 작품"
+
+#: /1080i/Includes_DialogInfo.xml
+msgctxt "#31347"
+msgid "Photography"
+msgstr "사진"
+
+msgctxt "#31348"
+msgid "Channel EPG"
+msgstr "채널 EPG"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31349"
+msgid "Up"
+msgstr "위"
+
+msgctxt "#31350"
+msgid "Thanks"
+msgstr "감사의 말"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31351"
+msgid "Kodi forces content to refresh on playback start and stop."
+msgstr "Kodi는 재생을 시작하고 멈출 때 콘텐츠를 강제로 새로 고칩니다."
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31352"
+msgid "Autoplaying trailers will trigger frequent plugin reloading."
+msgstr "예고편을 자동 재생하면 플러그인을 자주 다시 불러오게 됩니다."
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31353"
+msgid "Elapsed"
+msgstr "경과 시간"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31354"
+msgid "Remaining"
+msgstr "남은 시간"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31355"
+msgid "Seekbar time display"
+msgstr "탐색 막대 시간 표시"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31356"
+msgid "Use online cast"
+msgstr "온라인 출연진 사용"
+
+#: /1080i/SkinSettings.xml /1080i/Includes_Items.xml
+msgctxt "#31357"
+msgid "Artwork Overlay"
+msgstr "아트워크 오버레이"
+
+msgctxt "#31358"
+msgid "Waiting for plugins"
+msgstr "플러그인 대기 중"
+
+#: /shortcuts/generator/data/setup/powermainmenu_item.xml
+msgctxt "#31359"
+msgid "Switch user"
+msgstr "사용자 전환"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31360"
+msgid "No support is provided. Use at your own risk."
+msgstr "지원을 제공하지 않습니다. 사용에 따른 책임은 사용자에게 있습니다."
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31361"
+msgid "Do NOT report issues while this setting is enabled."
+msgstr "이 설정을 켠 상태에서는 문제를 보고하지 마세요."
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31362"
+msgid "Side items"
+msgstr "측면 항목"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31363"
+msgid "Menu items"
+msgstr "메뉴 항목"
+
+#: /shortcuts/powersubmenu.DATA.xml
+msgctxt "#31364"
+msgid "Reload"
+msgstr "다시 불러오기"
+
+#: /1080i/DialogContextMenu.xml
+msgctxt "#31365"
+msgid "Node"
+msgstr "노드"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31366"
+msgid "Uncropped"
+msgstr "자르지 않음"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31367"
+msgid "This feature is experimental and may cause degraded system performance or other issues."
+msgstr "이 기능은 실험적이며 시스템 성능 저하 등의 문제가 생길 수 있습니다."
+
+#: /1080i/Includes_Search_View.xml
+msgctxt "#31368"
+msgid "Searching for"
+msgstr "검색 중:"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31369"
+msgid "Video file"
+msgstr "비디오 파일"
+
+#: /1080i/Custom_1172_Dialog_SideMenu.xml
+msgctxt "#31370"
+msgid "Switch profile"
+msgstr "프로필 전환"
+
+msgctxt "#31371"
+msgid "Sorted by"
+msgstr "정렬 기준:"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31372"
+msgid "Options tray"
+msgstr "옵션 트레이"
+
+#: /1080i/Includes_DialogInfo.xml
+msgctxt "#31373"
+msgid "from"
+msgstr "/ 예산"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31374"
+msgid "Reset skin settings to defaults"
+msgstr "스킨 설정을 기본값으로 초기화"
+
+msgctxt "#31375"
+msgid "Install zip"
+msgstr "zip 설치"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31376"
+msgid "Reset discover search history"
+msgstr "탐색 검색 기록 초기화"
+
+#: /1080i/Includes_Shortcuts_Window.xml
+msgctxt "#31377"
+msgid "Next window"
+msgstr "다음 창"
+
+msgctxt "#31378"
+msgid "Foreign"
+msgstr "외국"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31379"
+msgid "Edit categories"
+msgstr "카테고리 편집"
+
+msgctxt "#31380"
+msgid "Forecast"
+msgstr "예보"
+
+msgctxt "#31381"
+msgid "Returning"
+msgstr "방영 재개"
+
+msgctxt "#31382"
+msgid "All items"
+msgstr "모든 항목"
+
+msgctxt "#31383"
+msgid "Production"
+msgstr "제작"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31384"
+msgid "Tray labels"
+msgstr "트레이 라벨"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31385"
+msgid "Secondary"
+msgstr "보조"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31386"
+msgid "Primary"
+msgstr "주요"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31387"
+msgid "Contextual"
+msgstr "상황별"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31388"
+msgid "Seed"
+msgstr "기준 항목"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31389"
+msgid "Parent widget"
+msgstr "상위 위젯"
+
+msgctxt "#31390"
+msgid "Release Year"
+msgstr "출시 연도"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31391"
+msgid "Minimal"
+msgstr "미니멀"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31392"
+msgid "Explore Widgets"
+msgstr "위젯 둘러보기"
+
+#: /1080i/Includes_Items.xml Shorter label for use in info dialog buttons
+msgctxt "#31393"
+msgid "Trailer"
+msgstr "예고편"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31394"
+msgid "Picture-in-picture video"
+msgstr "화면 속 화면(PIP) 비디오"
+
+#: /1080i/Custom_1180_Wizard.xml
+msgctxt "#31395"
+msgid "Choose prebuilt widget configuration"
+msgstr "사전 구성 위젯 설정 선택"
+
+msgctxt "#31396"
+msgid "Recent Movies"
+msgstr "최근 영화"
+
+msgctxt "#31397"
+msgid "Recent Tv Shows"
+msgstr "최근 TV 쇼"
+
+msgctxt "#31398"
+msgid "New Movies"
+msgstr "새 영화"
+
+msgctxt "#31399"
+msgid "New TV Shows"
+msgstr "새 TV 쇼"
+
+msgctxt "#31400"
+msgid "New Episodes"
+msgstr "새 에피소드"
+
+msgctxt "#31401"
+msgid "New Artists"
+msgstr "새 아티스트"
+
+msgctxt "#31402"
+msgid "New Albums"
+msgstr "새 앨범"
+
+msgctxt "#31403"
+msgid "In-Progress TV Shows"
+msgstr "시청 중인 TV 쇼"
+
+msgctxt "#31404"
+msgid "In-Progress Movies"
+msgstr "시청 중인 영화"
+
+msgctxt "#31405"
+msgid "Top Albums"
+msgstr "인기 앨범"
+
+msgctxt "#31406"
+msgid "Top Rated Movies"
+msgstr "평점 높은 영화"
+
+msgctxt "#31407"
+msgid "Top Rated TV Shows"
+msgstr "평점 높은 TV 쇼"
+
+msgctxt "#31408"
+msgid "Random Movies"
+msgstr "무작위 영화"
+
+msgctxt "#31409"
+msgid "Random TV Shows"
+msgstr "무작위 TV 쇼"
+
+msgctxt "#31410"
+msgid "Random Episodes"
+msgstr "무작위 에피소드"
+
+msgctxt "#31411"
+msgid "Random Songs"
+msgstr "무작위 노래"
+
+msgctxt "#31412"
+msgid "Random Albums"
+msgstr "무작위 앨범"
+
+msgctxt "#31413"
+msgid "All Movies"
+msgstr "모든 영화"
+
+msgctxt "#31414"
+msgid "All TV Shows"
+msgstr "모든 TV 쇼"
+
+msgctxt "#31415"
+msgid "Movies and TV Shows"
+msgstr "영화 및 TV 쇼"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31416"
+msgid "Secondary button"
+msgstr "보조 버튼"
+
+msgctxt "#31417"
+msgid "Random Artists"
+msgstr "무작위 아티스트"
+
+#: /1080i/Includes_Views_Row.xml
+msgctxt "#31418"
+msgid "Circle Row"
+msgstr "원형 행"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31419"
+msgid "Overview"
+msgstr "개요"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31420"
+msgid "Apps"
+msgstr "앱"
+
+msgctxt "#31421"
+msgid "Choose submenu list"
+msgstr "하위 메뉴 목록 선택"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31422"
+msgid "Categories style"
+msgstr "카테고리 스타일"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31423"
+msgid "Card"
+msgstr "카드"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31424"
+msgid "Board"
+msgstr "보드"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31425"
+msgid "Labels"
+msgstr "라벨"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31426"
+msgid "Light dialogs"
+msgstr "밝은 대화상자"
+
+#: /1080i/Home.xml
+msgctxt "#31427"
+msgid "Initialising"
+msgstr "초기화 중"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31428"
+msgid "Hide widget initialisation behind splash"
+msgstr "위젯 초기화 과정을 시작 화면 뒤에 숨기기"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31429"
+msgid "Chapters"
+msgstr "챕터"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31430"
+msgid "Customise style"
+msgstr "스타일 사용자 설정"
+
+#: /1080i/SkinSettings.xml /1080i/Includes_Views_Row.xml
+msgctxt "#31431"
+msgid "Circle"
+msgstr "원형"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31432"
+msgid "Adaptive"
+msgstr "자동 적응"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31433"
+msgid "Additional tags"
+msgstr "추가 태그"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31434"
+msgid "Video OSD"
+msgstr "비디오 OSD"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31435"
+msgid "TMDbHelper lookups"
+msgstr "TMDbHelper 조회"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31436"
+msgid "Cycle background extrafanart"
+msgstr "배경 추가 팬아트 순환"
+
+msgctxt "#31437"
+msgid "Choose spotlight"
+msgstr "스포트라이트 선택"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31438"
+msgid "Simple"
+msgstr "간단"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31439"
+msgid "Large"
+msgstr "크게"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31440"
+msgid "Extra Large"
+msgstr "아주 크게"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31441"
+msgid "FlixArt Size"
+msgstr "FlixArt 크기"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31442"
+msgid "Parent"
+msgstr "상위"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31443"
+msgid "Open path in dialog"
+msgstr "경로를 대화상자로 열기"
+
+#: /1080i/Settings.xml
+msgctxt "#31444"
+msgid "Customisation"
+msgstr "사용자 설정"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31445"
+msgid "Replace search with discover"
+msgstr "검색을 탐색으로 대체"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31446"
+msgid "Bump"
+msgstr "튕김"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31447"
+msgid "Kodi logo"
+msgstr "Kodi 로고"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31448"
+msgid "This category contains customisation options for"
+msgstr "이 분류에서 설정할 수 있는 항목:"
+
+#: /1080i/Custom_1180_Wizard.xml
+msgctxt "#31449"
+msgid "Setup wizard"
+msgstr "설정 마법사"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31450"
+msgid "Text only"
+msgstr "텍스트만"
+
+#: /1080i/Custom_1180_Wizard.xml
+msgctxt "#31451"
+msgid "Compound"
+msgstr "복합"
+
+#: /1080i/Custom_1180_Wizard.xml
+msgctxt "#31452"
+msgid "Composite"
+msgstr "합성"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31453"
+msgid "Choose colour theme"
+msgstr "색상 테마 선택"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31454"
+msgid "Choose dialog style"
+msgstr "대화상자 스타일 선택"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31455"
+msgid "Choose layout style"
+msgstr "레이아웃 스타일 선택"
+
+#: /1080i/Custom_1115_Dialog_WideSettings.xml
+msgctxt "#31456"
+msgid "Prebuilt"
+msgstr "사전 구성"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31457"
+msgid "Scrollbar"
+msgstr "스크롤바"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31458"
+msgid "Monochrome"
+msgstr "흑백"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31459"
+msgid "Letter"
+msgstr "글자"
+
+#: /1080i/SkinSettings.xml /1080i/MusicOSD.xml
+msgctxt "#31460"
+msgid "Customise visualisation"
+msgstr "시각화 사용자 설정"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31461"
+msgid "Choose preset"
+msgstr "프리셋 선택"
+
+#: /1080i/Includes_Views_Wall.xml
+msgctxt "#31462"
+msgid "Wall Banner"
+msgstr "격자 배너"
+
+#: /1080i/Includes_Views.xml
+msgctxt "#31463"
+msgid "Filter and view options"
+msgstr "필터 및 보기 옵션"
+
+#: /1080i/Includes_Views.xml
+msgctxt "#31464"
+msgid "Filter and view options"
+msgstr "필터 및 보기 옵션"
+
+#: /1080i/Custom_1161_Dialog_Weather.xml
+msgctxt "#31465"
+msgid "Rain chance"
+msgstr "강수 확률"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31466"
+msgid "Blur background"
+msgstr "배경 흐림"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31467"
+msgid "Tiles configuration"
+msgstr "타일 구성"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31468"
+msgid "Tile layout"
+msgstr "타일 레이아웃"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31469"
+msgid "Choose shortcut"
+msgstr "바로가기 선택"
+
+#: /1080i/Custom_1161_Dialog_Weather.xml
+msgctxt "#31470"
+msgid "Wind gusts"
+msgstr "돌풍"
+
+#: /1080i/Custom_1161_Dialog_Weather.xml
+msgctxt "#31471"
+msgid "Fire danger"
+msgstr "화재 위험"
+
+#: /1080i/Custom_1161_Dialog_Weather.xml
+msgctxt "#31472"
+msgid "Rain since 9am"
+msgstr "오전 9시 이후 강수량"
+
+#: /1080i/Custom_1161_Dialog_Weather.xml
+msgctxt "#31473"
+msgid "Radar"
+msgstr "레이더"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31474"
+msgid "Each menu item has its own widget group."
+msgstr "메뉴 항목마다 별도의 위젯 그룹을 가집니다."
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31475"
+msgid "The spotlight is a special fullscreen widget designed to showcase one item at a time."
+msgstr "스포트라이트는 한 번에 한 항목을 전체 화면으로 보여 주는 특별한 위젯입니다."
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31476"
+msgid "This category contains acknowledgements, contributions, and thanks."
+msgstr "이 분류에는 감사의 말과 기여한 분들이 담겨 있습니다."
+
+#: /1080i/SkinSettings.xml /1080i/Includes_Items.xml
+msgctxt "#31477"
+msgid "Progress percentage"
+msgstr "진행률 백분율"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31478"
+msgid "by"
+msgstr "제작:"
+
+#: /1080i/Includes_Views_List.xml
+msgctxt "#31479"
+msgid "List Media"
+msgstr "미디어 목록"
+
+#: /1080i/Includes_Views_List.xml
+msgctxt "#31480"
+msgid "List Flixart"
+msgstr "Flixart 목록"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31481"
+msgid "Play trailers automatically"
+msgstr "예고편 자동 재생"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31482"
+msgid "Trailers"
+msgstr "예고편"
+
+#: /1080i/Custom_1123_Dialog_Trailer.xml
+msgctxt "#31483"
+msgid "Replay"
+msgstr "다시 재생"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31484"
+msgid "Pause"
+msgstr "일시정지"
+
+#: /1080i/Custom_1123_Dialog_Trailer.xml
+msgctxt "#31485"
+msgid "Stop"
+msgstr "정지"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31486"
+msgid "Dialog"
+msgstr "대화상자"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31487"
+msgid "and"
+msgstr "그리고"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31488"
+msgid "Category items appear as a horizontal menu at the top of the hub window."
+msgstr "카테고리 항목이 허브 창 위쪽에 가로 메뉴로 표시됩니다."
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31489"
+msgid "Each category can define its own set of vertically stacked widgets OR use a submenu as a horizontal widget selector."
+msgstr "카테고리마다 세로로 쌓는 위젯을 따로 정하거나, 하위 메뉴를 가로 위젯 선택기로 사용할 수 있습니다."
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31490"
+msgid "Cancelled"
+msgstr "취소됨"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31491"
+msgid "Miscellaneous"
+msgstr "기타"
+
+#: /1080i/Includes_Actions.xml
+msgctxt "#31492"
+msgid "Add-ons hub"
+msgstr "애드온 허브"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31493"
+msgid "Ended"
+msgstr "종영"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts.xml
+msgctxt "#31494"
+msgid "Rebuild"
+msgstr "다시 만들기"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31495"
+msgid "Unlocked"
+msgstr "잠금 해제됨"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31496"
+msgid "Customise widgets"
+msgstr "위젯 사용자 설정"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31497"
+msgid "Minimise menu"
+msgstr "메뉴 최소화"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31498"
+msgid "Released"
+msgstr "출시됨"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31499"
+msgid "In-Production"
+msgstr "제작 중"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31500"
+msgid "There were no [LOWERCASE]$VAR[Label_SearchStyle][/LOWERCASE] results found for"
+msgstr "[LOWERCASE]$VAR[Label_SearchStyle][/LOWERCASE]에서 결과를 찾지 못한 검색어:"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31501"
+msgid "Please try another search"
+msgstr "다른 검색어를 입력해 보세요"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31502"
+msgid "More Options"
+msgstr "추가 옵션"
+
+#: /1080i/DialogVideoVersion.xml
+msgctxt "#31503"
+msgid "Extras"
+msgstr "부가 기능"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31504"
+msgid "Planned"
+msgstr "제작 예정"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31505"
+msgid "Skin user login screen on startup"
+msgstr "시작할 때 스킨 사용자 로그인 화면 표시"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31506"
+msgid "Individual skin user widget configurations"
+msgstr "스킨 사용자별 위젯 설정"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31507"
+msgid "pseudo profiles"
+msgstr "유사 프로필"
+
+#: /1080i/Custom_1195_SkinUserLoginScreen.xml
+msgctxt "#31508"
+msgid "Loading skin user profiles"
+msgstr "스킨 사용자 프로필을 불러오는 중"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31509"
+msgid "Holiday"
+msgstr "기념일"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31510"
+msgid "Holiday themes"
+msgstr "기념일 테마"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts.xml
+msgctxt "#31511"
+msgid "Shortcut"
+msgstr "바로가기"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31512"
+msgid "Classic mode"
+msgstr "클래식 모드"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31513"
+msgid "Side Menu Icons"
+msgstr "측면 메뉴 아이콘"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31514"
+msgid "Global Widgets"
+msgstr "전역 위젯"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31515"
+msgid "Main Items"
+msgstr "주 메뉴 항목"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts.xml
+msgctxt "#31516"
+msgid "Edit items"
+msgstr "항목 편집"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts.xml
+msgctxt "#31517"
+msgid "Reverse order"
+msgstr "역순"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts.xml
+msgctxt "#31518"
+msgid "Highlight type"
+msgstr "강조 유형"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31519"
+msgid "Empty widget placeholder"
+msgstr "빈 위젯 자리 표시"
+
+#: /1080i/Includes_Weather_Radar.xml
+msgctxt "#31520"
+msgid "Cloudiness"
+msgstr "구름양"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts.xml
+msgctxt "#31521"
+msgid "Edit global widgets"
+msgstr "전역 위젯 편집"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31522"
+msgid "Hiding empty widgets may cause positioning issues after video playback."
+msgstr "빈 위젯을 숨기면 비디오 재생 후 위치가 어긋날 수 있습니다."
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31523"
+msgid "It is recommended to delete any unused widgets from your configuration instead of hiding them."
+msgstr "사용하지 않는 위젯은 숨기기보다 설정에서 삭제하는 것이 좋습니다."
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31524"
+msgid "There is also an overhead refresh cost to performance associated with hiding empty widgets."
+msgstr "또한 빈 위젯을 숨기면 새로 고침에 따른 성능 부담이 추가됩니다."
+
+#: /1080i/Includes_Weather_Radar.xml
+msgctxt "#31525"
+msgid "Visibility"
+msgstr "가시거리"
+
+#: /1080i/Includes_Weather_Forecast.xml
+msgctxt "#31526"
+msgid "Hour"
+msgstr "시간"
+
+#: /1080i/Includes_Weather_Forecast.xml
+msgctxt "#31527"
+msgid "Later"
+msgstr "이후"
+
+#: /1080i/Includes_Weather_Forecast.xml
+msgctxt "#31528"
+msgid "Particulate"
+msgstr "미세먼지"
+
+#: /1080i/Includes_Weather_Forecast.xml
+msgctxt "#31529"
+msgid "Ozone"
+msgstr "오존"
+
+#: /1080i/Includes_Weather_Forecast.xml
+msgctxt "#31530"
+msgid "Solar radiation"
+msgstr "일사량"
+
+#: /1080i/Includes_Weather_Forecast.xml
+msgctxt "#31531"
+msgid "Carbon monoxide"
+msgstr "일산화탄소"
+
+#: /1080i/Includes_Weather.xml
+msgctxt "#31532"
+msgid "Charts"
+msgstr "차트"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts.xml
+msgctxt "#31533"
+msgid "Add list"
+msgstr "목록 추가"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts.xml
+msgctxt "#31534"
+msgid "Del list"
+msgstr "목록 삭제"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts.xml
+msgctxt "#31535"
+msgid "Restore"
+msgstr "복원"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts.xml
+msgctxt "#31536"
+msgid "Choose fallback image folder"
+msgstr "대체 이미지 폴더 선택"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts.xml
+msgctxt "#31537"
+msgid "Edit submenu items"
+msgstr "하위 메뉴 항목 편집"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31538"
+msgid "Customise viewtypes"
+msgstr "보기 형식 사용자 설정"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31539"
+msgid "Use online gallery"
+msgstr "온라인 갤러리 사용"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31540"
+msgid "Use online collection"
+msgstr "온라인 컬렉션 사용"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31541"
+msgid "Next episode"
+msgstr "다음 에피소드"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31542"
+msgid "Last episode"
+msgstr "마지막 에피소드"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31543"
+msgid "Anticipated"
+msgstr "기대작"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31544"
+msgid "Airing"
+msgstr "방영"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31545"
+msgid "Premiering"
+msgstr "첫 방영"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31546"
+msgid "TBC"
+msgstr "미정"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31547"
+msgid "Yesterday"
+msgstr "어제"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31548"
+msgid "Use detailed status"
+msgstr "상세 상태 사용"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts_Window.xml
+msgctxt "#31549"
+msgid "Choose which hub window to use as the home screen."
+msgstr "홈 화면으로 사용할 허브 창을 선택합니다."
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31550"
+msgid "Change the visibility level of skin settings."
+msgstr "스킨 설정의 표시 수준을 변경합니다."
+
+#: /1080i/Custom_1115_Dialog_Shortcuts_Window.xml
+msgctxt "#31551"
+msgid "Use as home"
+msgstr "홈으로 사용"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31552"
+msgid "Settings level"
+msgstr "설정 수준"
+
+#: /1080i/Custom_1175_Dialog_Discover.xml
+msgctxt "#31553"
+msgid "Query"
+msgstr "검색어"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31554"
+msgid "Wall Poster"
+msgstr "격자 포스터"
+
+#: /1080i/Includes_Views_Wall.xml
+msgctxt "#31555"
+msgid "Wall Landscape"
+msgstr "격자 가로형"
+
+#: /1080i/Includes_Views_Wall.xml
+msgctxt "#31556"
+msgid "Wall Square"
+msgstr "격자 정사각형"
+
+#: /1080i/Includes_Views_Wall.xml
+msgctxt "#31557"
+msgid "Wall Circle"
+msgstr "격자 원형"
+
+#: /1080i/Includes_Actions.xml
+msgctxt "#31558"
+msgid "Signpost"
+msgstr "이정표"
+
+#: /1080i/Includes_Views_List.xml
+msgctxt "#31559"
+msgid "List Details"
+msgstr "상세 목록"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31560"
+msgid "Bright White"
+msgstr "밝은 흰색"
+
+#: /1080i/Includes_Views_Wall.xml
+msgctxt "#31561"
+msgid "Wall Overview"
+msgstr "격자 개요"
+
+#: /1080i/Includes_Views_Row.xml
+msgctxt "#31562"
+msgid "Overview Row"
+msgstr "개요 행"
+
+#: /1080i/Includes_Views_Row.xml
+msgctxt "#31563"
+msgid "Card Row"
+msgstr "카드 행"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31564"
+msgid "General appearance and widget layout customisations."
+msgstr "전반적인 화면 모양과 위젯 레이아웃을 설정합니다."
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31565"
+msgid "Detailed adjustments and additional hub customisations."
+msgstr "세부 조정 및 추가 허브 설정입니다."
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31566"
+msgid "Development tools and experimental options."
+msgstr "개발 도구 및 실험 옵션입니다."
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31567"
+msgid "Add a single item or a list of several items?"
+msgstr "항목 하나를 추가할까요, 여러 항목의 목록을 추가할까요?"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31568"
+msgid "Add new item(s)"
+msgstr "새 항목 추가"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31569"
+msgid "Add item"
+msgstr "항목 추가"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31570"
+msgid "Delete item(s)"
+msgstr "항목 삭제"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31571"
+msgid "Delete a single item or a list of several items?"
+msgstr "항목 하나를 삭제할까요, 여러 항목의 목록을 삭제할까요?"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31572"
+msgid "Delete item"
+msgstr "항목 삭제"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31573"
+msgid "Delete list"
+msgstr "목록 삭제"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts_Window.xml
+msgctxt "#31574"
+msgid "Unhide hubs"
+msgstr "허브 숨김 해제"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts_Window.xml
+msgctxt "#31575"
+msgid "Click to toggle hub window customisation options."
+msgstr "클릭하면 허브 창 사용자 설정 옵션을 켜거나 끕니다."
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31576"
+msgid "Seekbar delayed pause time"
+msgstr "탐색 막대 지연 일시정지 시간"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31577"
+msgid "Expanded info on OSD controls"
+msgstr "OSD 컨트롤에서 확장 정보 표시"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31578"
+msgid "Expanded info landscape art"
+msgstr "확장 정보에 가로형 아트 표시"
+
+#: /1080i/Includes_ButtonMenu.xml
+msgctxt "#31579"
+msgid "Prev"
+msgstr "이전"
+
+#: /1080i/Includes_Views_List.xml
+msgctxt "#31580"
+msgid "Combined List"
+msgstr "결합 목록"
+
+#: /1080i/Includes_Views_List.xml
+msgctxt "#31581"
+msgid "List Expanded"
+msgstr "확장 목록"
+
+#: /1080i/Includes_Views_List.xml
+msgctxt "#31582"
+msgid "List Information"
+msgstr "정보 목록"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31583"
+msgid "Prevent reload"
+msgstr "다시 불러오기 방지"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31584"
+msgid "Edit background"
+msgstr "배경 편집"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31585"
+msgid "Overlay"
+msgstr "오버레이"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31586"
+msgid "Customise shortcuts"
+msgstr "바로가기 사용자 설정"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31587"
+msgid "Flip"
+msgstr "플립"
+
+#: /1080i/Includes_Info.xml
+msgctxt "#31588"
+msgid "Updating ratings"
+msgstr "평점 업데이트 중"
+
+#: /1080i/Includes_DialogManage.xml
+msgctxt "#31589"
+msgid "Apply new settings"
+msgstr "새 설정 적용"
+
+#: /1080i/Includes_DialogManage.xml
+msgctxt "#31590"
+msgid "Changes made to settings have not been applied."
+msgstr "변경한 설정이 적용되지 않았습니다."
+
+#: /1080i/Includes_DialogManage.xml
+msgctxt "#31591"
+msgid "Pressing back again closes the dialog without applying changes."
+msgstr "뒤로 가기를 한 번 더 누르면 변경 내용을 적용하지 않고 대화상자를 닫습니다."
+
+#: /1080i/Includes_Dialogs.xml
+msgctxt "#31592"
+msgid "Options menu"
+msgstr "옵션 메뉴"
+
+#: /1080i/Includes_DialogManage.xml
+msgctxt "#31593"
+msgid "Apply your changes?"
+msgstr "변경 내용을 적용할까요?"
+
+#: /1080i/Includes_OSD.xml
+msgctxt "#31594"
+msgid "Press down"
+msgstr "아래 누르기"
+
+#: /1080i/Includes_OSD.xml
+msgctxt "#31595"
+msgid "Press right"
+msgstr "오른쪽 누르기"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31596"
+msgid "Additional icons"
+msgstr "추가 아이콘"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31597"
+msgid "Confirmation"
+msgstr "확인"
+
+# Strings added by this fork start at #31900, so that strings added upstream after #31597 do not collide with them.
+#: /1080i/Includes_Shortcuts_Options.xml
+msgctxt "#31900"
+msgid "Info 1"
+msgstr "정보 1"
+
+#: /1080i/Includes_Shortcuts_Options.xml
+msgctxt "#31901"
+msgid "Info 2"
+msgstr "정보 2"
+
+#: /1080i/Includes_Shortcuts_Options.xml
+msgctxt "#31902"
+msgid "Last Folder"
+msgstr "마지막 폴더"
+
+#: /1080i/Includes_Shortcuts_Options.xml
+msgctxt "#31903"
+msgid "1st Folder"
+msgstr "1번째 폴더"
+
+#: /1080i/Includes_Shortcuts_Options.xml
+msgctxt "#31904"
+msgid "2nd Folder"
+msgstr "2번째 폴더"
+
+#: /1080i/Includes_Shortcuts_Options.xml
+msgctxt "#31905"
+msgid "3rd Folder"
+msgstr "3번째 폴더"
+
+#: /1080i/Includes_Shortcuts_Options.xml
+msgctxt "#31906"
+msgid "4th Folder"
+msgstr "4번째 폴더"
+
+#: /1080i/Includes_Shortcuts_Options.xml
+msgctxt "#31907"
+msgid "5th Folder"
+msgstr "5번째 폴더"
+
+#: /shortcuts/skinvariables-shortcut-sidemenu.json
+msgctxt "#31908"
+msgid "Albums by Years"
+msgstr "연도별 앨범"
+
+#: /shortcuts/skinvariables-shortcut-sidemenu.json
+msgctxt "#31909"
+msgid "Random Pictures"
+msgstr "무작위 사진"
+
+#: /shortcuts/skinvariables-shortcut-sidemenu.json
+msgctxt "#31910"
+msgid "Last Played Channels"
+msgstr "최근 재생 채널"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31911"
+msgid "Artist slideshow"
+msgstr "아티스트 슬라이드쇼"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31912"
+msgid "Background colours"
+msgstr "배경색"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31913"
+msgid "Scrolling text"
+msgstr "텍스트 스크롤"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31914"
+msgid "Buttons"
+msgstr "버튼"
+
+#: /1080i/Custom_1117_Dialog_Shortcuts_IconSelector.xml
+msgctxt "#31915"
+msgid "Arrow"
+msgstr "화살표"
+
+#: /1080i/Custom_1117_Dialog_Shortcuts_IconSelector.xml
+msgctxt "#31916"
+msgid "Shapes"
+msgstr "도형"
+
+#: /1080i/Custom_1117_Dialog_Shortcuts_IconSelector.xml
+msgctxt "#31917"
+msgid "Faces"
+msgstr "얼굴"
+
+#: /1080i/Custom_1117_Dialog_Shortcuts_IconSelector.xml
+msgctxt "#31918"
+msgid "Gestures"
+msgstr "손동작"
+
+#: /1080i/Custom_1117_Dialog_Shortcuts_IconSelector.xml
+msgctxt "#31919"
+msgid "User"
+msgstr "사용자"
+
+#: /1080i/Custom_1111_Dialog_ColourPicker.xml
+msgctxt "#31920"
+msgid "Alpha"
+msgstr "알파"
+
+#: /1080i/Settings.xml
+msgctxt "#31921"
+msgid "Used memory"
+msgstr "사용 중인 메모리"
+
+#: /shortcuts/prebuilt/tmdb-basic
+msgctxt "#31922"
+msgid "Best Movies Last Decade"
+msgstr "지난 10년 최고의 영화"
+
+#: /shortcuts/prebuilt/tmdb-basic
+msgctxt "#31923"
+msgid "Highly Rated TV Shows"
+msgstr "호평받은 TV 쇼"
+
+#: /shortcuts/prebuilt/tmdb-basic
+msgctxt "#31924"
+msgid "Random Movies Genre"
+msgstr "무작위 장르 영화"
+
+# Title of a list in the tmdb-basic prebuilt menu, translated in its casual tone rather than word for word.
+#: /shortcuts/prebuilt/tmdb-basic
+msgctxt "#31925"
+msgid "Shut Up, And Watch"
+msgstr "닥치고 그냥 보기"
+
+# Country names of the MPAA country setting. Only the shown name is translated, the stored value stays as it was.
+#: /1080i/Includes_Items.xml
+msgctxt "#31930"
+msgid "USA"
+msgstr "미국"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31931"
+msgid "Australia"
+msgstr "호주"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31932"
+msgid "Brazil"
+msgstr "브라질"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31933"
+msgid "Canada"
+msgstr "캐나다"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31934"
+msgid "Denmark"
+msgstr "덴마크"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31935"
+msgid "Deutschland"
+msgstr "독일"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31936"
+msgid "España"
+msgstr "스페인"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31937"
+msgid "Finland"
+msgstr "핀란드"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31938"
+msgid "France"
+msgstr "프랑스"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31939"
+msgid "Hong Kong"
+msgstr "홍콩"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31940"
+msgid "Hungary"
+msgstr "헝가리"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31941"
+msgid "India"
+msgstr "인도"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31942"
+msgid "Ireland"
+msgstr "아일랜드"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31943"
+msgid "Italia"
+msgstr "이탈리아"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31944"
+msgid "Japan"
+msgstr "일본"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31945"
+msgid "Korea"
+msgstr "대한민국"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31946"
+msgid "Netherlands"
+msgstr "네덜란드"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31947"
+msgid "New Zealand"
+msgstr "뉴질랜드"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31948"
+msgid "Norway"
+msgstr "노르웨이"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31949"
+msgid "Russia"
+msgstr "러시아"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31950"
+msgid "Schweiz"
+msgstr "스위스"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31951"
+msgid "Taiwan"
+msgstr "대만"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31952"
+msgid "UK"
+msgstr "영국"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31953"
+msgid "Vietnam"
+msgstr "베트남"
