@@ -5,11 +5,15 @@
     <menucontrol>30000</menucontrol>
     <include>Action_Blur_Onload</include>
     <onload condition="String.IsEmpty(Window(Home).Property(SettingsChanger.Switch))">SetFocus(6000,0,absolute)</onload>
+    <!-- At the root, start on "Available updates" (index 2) when there is one. The count is current here, as listing the
+         root computes it before the onload actions run -->
+    <onload condition="String.IsEmpty(Window(Home).Property(SettingsChanger.Switch)) + String.IsEqual(Container.FolderPath,addons://) + Integer.IsGreater(System.AddonUpdateCount,0)">SetFocus(6000,2,absolute)</onload>
     <onload condition="String.IsEmpty(Window(Home).Property(SettingsChanger.Switch)) + String.IsEqual(Container.FolderPath,addons://recently_updated/)">SetFocus(6000,1,absolute)</onload>
-    <onload condition="String.IsEmpty(Window(Home).Property(SettingsChanger.Switch)) + String.IsEqual(Container.FolderPath,addons://dependencies/) + Integer.IsEqual(Container(6301).NumItems,0)">SetFocus(6000,2,absolute)</onload>
-    <onload condition="String.IsEmpty(Window(Home).Property(SettingsChanger.Switch)) + String.IsEqual(Container.FolderPath,addons://dependencies/) + !Integer.IsEqual(Container(6301).NumItems,0)">SetFocus(6000,3,absolute)</onload>
-    <onload condition="String.IsEmpty(Window(Home).Property(SettingsChanger.Switch)) + String.IsEqual(Container.FolderPath,addons://running/) + Integer.IsEqual(Container(6301).NumItems,0)">SetFocus(6000,3,absolute)</onload>
-    <onload condition="String.IsEmpty(Window(Home).Property(SettingsChanger.Switch)) + String.IsEqual(Container.FolderPath,addons://running/) + !Integer.IsEqual(Container(6301).NumItems,0)">SetFocus(6000,4,absolute)</onload>
+    <!-- The index of the items below "Available updates" follows the visibility condition of that item -->
+    <onload condition="String.IsEmpty(Window(Home).Property(SettingsChanger.Switch)) + String.IsEqual(Container.FolderPath,addons://dependencies/) + String.IsEqual(System.AddonUpdateCount,0)">SetFocus(6000,2,absolute)</onload>
+    <onload condition="String.IsEmpty(Window(Home).Property(SettingsChanger.Switch)) + String.IsEqual(Container.FolderPath,addons://dependencies/) + !String.IsEqual(System.AddonUpdateCount,0)">SetFocus(6000,3,absolute)</onload>
+    <onload condition="String.IsEmpty(Window(Home).Property(SettingsChanger.Switch)) + String.IsEqual(Container.FolderPath,addons://running/) + String.IsEqual(System.AddonUpdateCount,0)">SetFocus(6000,3,absolute)</onload>
+    <onload condition="String.IsEmpty(Window(Home).Property(SettingsChanger.Switch)) + String.IsEqual(Container.FolderPath,addons://running/) + !String.IsEqual(System.AddonUpdateCount,0)">SetFocus(6000,4,absolute)</onload>
     <onload condition="String.IsEmpty(Window(Home).Property(SettingsChanger.Switch)) + [String.IsEqual(Container.FolderPath,addons://recently_updated/) | String.IsEqual(Container.FolderPath,addons://dependencies/) | String.IsEqual(Container.FolderPath,addons://running/)]">SetFocus(50,0,absolute)</onload>
     <onload condition="Integer.IsEqual(Window(Home).Property(SettingsChanger.Switch),50)">SetFocus(6000,0,absolute)</onload>
     <onload condition="!String.IsEmpty(Window(Home).Property(SettingsChanger.Switch))">SetFocus($INFO[Window(Home).Property(SettingsChanger.Switch)])</onload>
@@ -24,14 +28,14 @@
             <include content="Settings_Main_Group">
                 <include content="Settings_Left_Group">
 
+                    <!-- A plain list, not a fixedlist. The repositories are added after the window has opened: a fixedlist
+                         centres the few items it has until then, and the selection moved two rows down when the list grew -->
                     <include content="List_AddonCategories">
                         <param name="id">6000</param>
                         <param name="altfocus">Control.HasFocus(50)</param>
                         <param name="width">settings_category_w</param>
-                        <param name="control">fixedlist</param>
+                        <param name="control">list</param>
                         <param name="textcolor">main_fg</param>
-                        <focusposition>4</focusposition>
-                        <movement>4</movement>
                         <onback>Action(PreviousMenu)</onback>
 
                         <onright condition="String.IsEmpty(Container(6000).ListItem.Property(folderpath))">Container.Update($INFO[Container(6000).ListItem.FolderPath],replace)</onright>
@@ -57,7 +61,9 @@
                                 <label>$LOCALIZE[24043]$INFO[System.AddonUpdateCount, (,)]</label>
                                 <property name="folderpath">addons://outdated/</property>
                                 <icon>DefaultAddonsUpdates.png</icon>
-                                <visible>!Integer.IsEqual(Container(6301).NumItems,0)</visible>
+                                <!-- The item must already be there when the onload actions focus it. The count is empty until
+                                     Kodi first computes it, so hide only on a known 0; the hidden list 6301 computes it too -->
+                                <visible>!String.IsEqual(System.AddonUpdateCount,0)</visible>
                             </item>
                             <item>
                                 <label>$LOCALIZE[24996]</label>

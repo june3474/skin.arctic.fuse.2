@@ -113,7 +113,10 @@
                                         <label>$LOCALIZE[24001]</label>
                                         <label2>$LOCALIZE[13000]</label2>
                                         <icon>special://skin/extras/icons/addon.png</icon>
-                                        <onclick>ActivateWindow(addonbrowser)</onclick>
+                                        <!-- Open at the add-on root rather than the folder Kodi remembers, so that AddonBrowser.xml
+                                             focuses "Available updates" or "My add-ons". Without "return", which would keep the
+                                             remembered folder from the second opening on -->
+                                        <onclick>ActivateWindow(addonbrowser,addons://)</onclick>
                                     </item>
                                     <item>
                                         <label>$LOCALIZE[19033]</label>

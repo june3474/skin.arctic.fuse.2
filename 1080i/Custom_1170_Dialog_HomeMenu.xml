@@ -2,7 +2,9 @@
 <window type="dialog" id="1170">
 
     <defaultcontrol>7000</defaultcontrol>
-    <onload>AlarmClock(refocus,SetFocus(7021),00:00,silent)</onload>
+    <!-- Open on the first options tile. 7011 is tile 01 in every OptionsTiles layout (ButtonMenu_Layout_Two/Three/Four);
+         the alarm applies it after the defaultcontrol 7000 group has taken focus -->
+    <onload>AlarmClock(refocus,SetFocus(7011),00:00,silent)</onload>
     <onload>SetProperty(TMDbHelper.ContextMenu,True)</onload>
     <controls>
 
