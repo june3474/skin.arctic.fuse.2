@@ -259,11 +259,19 @@
                 <animation effect="fade" time="400" start="100" end="0" reversible="false" condition="Window.IsVisible(1163)">WindowClose</animation>
             </control>
 
-            <include content="Object_Hidden_List">
+            <!-- The condition is on the list, not on an include inside content: Kodi leaves an include whose condition is false
+                 where it is. The listcheck include of an empty hub adds nothing, so that leftover was all the content had,
+                 and Kodi loaded its tag name "include" as a path and logged "Error getting include". -->
+            <include content="Object_Hidden_List" condition="Skin.HasSetting(Hub.$PARAM[window_id].EnableDetailedInformation)">
                 <param name="id">480</param>
                 <content>
-                    <include condition="Skin.HasSetting(Hub.$PARAM[window_id].EnableDetailedInformation)">$PARAM[widgets_include]-listcheck</include>
-                    <include condition="!Skin.HasSetting(Hub.$PARAM[window_id].EnableDetailedInformation)">skinvariables-$PARAM[categories]-widgets-listcheck</include>
+                    <include>$PARAM[widgets_include]-listcheck</include>
+                </content>
+            </include>
+            <include content="Object_Hidden_List" condition="!Skin.HasSetting(Hub.$PARAM[window_id].EnableDetailedInformation)">
+                <param name="id">480</param>
+                <content>
+                    <include>skinvariables-$PARAM[categories]-widgets-listcheck</include>
                 </content>
             </include>
 

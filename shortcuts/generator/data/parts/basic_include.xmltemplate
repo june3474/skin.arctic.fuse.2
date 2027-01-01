@@ -1,5 +1,9 @@
 <!-- {comments} -->
 <include name="{includes_name}">
+    <!-- Keeps an include with nothing in it defined, e.g. the menu of an empty hub. Kodi skips a definition without any child
+         node, and each reference then logs "invalid include" and, inside a content tag, loads "include" as a path. A comment
+         counts as a child and adds nothing where the include is used. Bump buildv in skinvariables-generator.json when
+         changing this file, as the rebuild check does not read it. -->
     {includes_part}
     {includes_misc}
 </include>
