@@ -73,6 +73,10 @@
     </variable>
 
     <variable name="Path_Spotlight_Fallback_Content">
+        <!-- Pictures Hub defaults, ahead of the saved settings so that the item one wins over the common Home spotlight.
+             Cursor on the "Pictures Hub" item: random pictures. Inside the hub: all albums. -->
+        <value condition="$EXP[Exp_PicturesHub_Spotlight_IsDefaultItem]">plugin://script.picturelib/v1/albums?id=system.random</value>
+        <value condition="$EXP[Exp_PicturesHub_Spotlight_IsDefaultHub]">plugin://script.picturelib/v2/albums?id=system.all-albums</value>
         <value condition="$EXP[Exp_HomeHub_IsVisible] + !String.IsEmpty(Skin.String(Hub.Home.Spotlight.Path))">$INFO[Skin.String(Hub.Home.Spotlight.Path)]</value>
         <value condition="$EXP[Exp_1101Hub_IsVisible] + !String.IsEmpty(Skin.String(Hub.1101.Spotlight.Path))">$INFO[Skin.String(Hub.1101.Spotlight.Path)]</value>
         <value condition="$EXP[Exp_1102Hub_IsVisible] + !String.IsEmpty(Skin.String(Hub.1102.Spotlight.Path))">$INFO[Skin.String(Hub.1102.Spotlight.Path)]</value>
@@ -85,6 +89,9 @@
     </variable>
 
     <variable name="Path_Spotlight_Fallback_Target">
+        <!-- Goes with the Pictures Hub defaults in Path_Spotlight_Fallback_Content: pictures and album folders open in the
+             Pictures window -->
+        <value condition="$EXP[Exp_PicturesHub_Spotlight_IsDefaultItem] | $EXP[Exp_PicturesHub_Spotlight_IsDefaultHub]">pictures</value>
         <value condition="$EXP[Exp_HomeHub_IsVisible] + !String.IsEmpty(Skin.String(Hub.Home.Spotlight.Target))">$INFO[Skin.String(Hub.Home.Spotlight.Target)]</value>
         <value condition="$EXP[Exp_1101Hub_IsVisible] + !String.IsEmpty(Skin.String(Hub.1101.Spotlight.Target))">$INFO[Skin.String(Hub.1101.Spotlight.Target)]</value>
         <value condition="$EXP[Exp_1102Hub_IsVisible] + !String.IsEmpty(Skin.String(Hub.1102.Spotlight.Target))">$INFO[Skin.String(Hub.1102.Spotlight.Target)]</value>
@@ -103,6 +110,10 @@
     </variable>
 
     <variable name="Path_Spotlight_Fallback_SortBy">
+        <!-- Go with the Pictures Hub defaults and keep a saved sort order off them: random pictures stay shuffled, all albums
+             keep PictureLib's own order ("default" is no sort method, so Kodi does not sort) -->
+        <value condition="$EXP[Exp_PicturesHub_Spotlight_IsDefaultItem]">random</value>
+        <value condition="$EXP[Exp_PicturesHub_Spotlight_IsDefaultHub]">default</value>
         <value condition="$EXP[Exp_HomeHub_IsVisible] + !String.IsEmpty(Skin.String(Hub.Home.Spotlight.SortBy))">$INFO[Skin.String(Hub.Home.Spotlight.SortBy)]</value>
         <value condition="$EXP[Exp_1101Hub_IsVisible] + !String.IsEmpty(Skin.String(Hub.1101.Spotlight.SortBy))">$INFO[Skin.String(Hub.1101.Spotlight.SortBy)]</value>
         <value condition="$EXP[Exp_1102Hub_IsVisible] + !String.IsEmpty(Skin.String(Hub.1102.Spotlight.SortBy))">$INFO[Skin.String(Hub.1102.Spotlight.SortBy)]</value>

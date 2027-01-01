@@ -128,6 +128,16 @@
     <!-- The spotlight item is a PictureLib picture or clip: PictureLib gives every picture item a last_folder property, and other items do not have it. -->
     <!-- Picks the picture info panel, the picture background mask and the picture buttons (Play starts a slideshow, no More Information). -->
     <expression name="Exp_Hubs_Spotlight_IsPicture">[!String.IsEmpty(Container(301).ListItem.Property(picturelib.last_folder))]</expression>
+    <!-- Default spotlights of the Pictures Hub, from the PictureLib add-on and only while it is installed and enabled.
+         Checked live rather than saved as a skin setting at startup, so they stop as soon as the add-on is disabled or
+         removed. The Path_Spotlight_Fallback_* variables read them, and Label_Spotlight_Name reads the item one. -->
+    <expression name="Exp_PictureLib_IsEnabled">[System.HasAddon(script.picturelib) + System.AddonIsEnabled(script.picturelib)]</expression>
+    <!-- Cursor on the "Pictures Hub" item of a hub menu (a link to window 1106) that has no spotlight of its own: random
+         pictures. On Home also only while the layout builds a spotlight: "Advanced" (submenu not disabled) with the
+         spotlight not switched off, the same two settings that decide whether Hub_Controls includes it. -->
+    <expression name="Exp_PicturesHub_Spotlight_IsDefaultItem">[$EXP[Exp_PictureLib_IsEnabled] + String.IsEqual(Container(300).ListItem.Property(path),ActivateWindow(1106)) + String.IsEmpty(Container(300).ListItem.Property(spotlight_path)) + [!$EXP[Exp_HomeHub_IsVisible] | [!Skin.HasSetting(Hub.Home.DisableSubmenu) + !Skin.HasSetting(Hub.Home.DisableSpotlight)]]]</expression>
+    <!-- Inside the Pictures Hub, while neither the hub nor the focused menu item has a spotlight path: all albums. -->
+    <expression name="Exp_PicturesHub_Spotlight_IsDefaultHub">[$EXP[Exp_PictureLib_IsEnabled] + $EXP[Exp_1106Hub_IsVisible] + String.IsEmpty(Skin.String(Hub.1106.Spotlight.Path)) + String.IsEmpty(Container(300).ListItem.Property(spotlight_path))]</expression>
 
     <expression name="Exp_Hubs_Categories_SlideDown">[String.IsEmpty(Window.Property(Slide.WidgetContainer))]</expression>
 

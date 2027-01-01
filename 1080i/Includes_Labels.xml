@@ -256,6 +256,9 @@
 
     <variable name="Label_Spotlight_Name">
         <value condition="!String.IsEmpty(Container(300).ListItem.Property(spotlight_path)) + !String.IsEmpty(Container(300).ListItem.Property(spotlight_label))">$INFO[Container(300).ListItem.Property(spotlight_label)]</value>
+        <!-- Pictures Hub item on Home: its random pictures must not carry a label set for the common Home spotlight.
+             Inside the Pictures Hub the hub's own label still applies. -->
+        <value condition="$EXP[Exp_PicturesHub_Spotlight_IsDefaultItem] + $EXP[Exp_HomeHub_IsVisible]">$LOCALIZE[31105]</value>
         <value condition="$EXP[Exp_HomeHub_IsVisible] + !String.IsEmpty(Skin.String(Hub.Home.Spotlight.Label))">$INFO[Skin.String(Hub.Home.Spotlight.Label)]</value>
         <value condition="$EXP[Exp_1101Hub_IsVisible] + !String.IsEmpty(Skin.String(Hub.1101.Spotlight.Label))">$INFO[Skin.String(Hub.1101.Spotlight.Label)]</value>
         <value condition="$EXP[Exp_1102Hub_IsVisible] + !String.IsEmpty(Skin.String(Hub.1102.Spotlight.Label))">$INFO[Skin.String(Hub.1102.Spotlight.Label)]</value>
