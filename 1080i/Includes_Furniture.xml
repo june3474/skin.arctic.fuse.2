@@ -352,7 +352,8 @@
     </include>
 
     <include name="Furniture_Busy_Reposition">
-        <animation effect="slide" start="0" end="notification_reposition" condition="$EXP[Exp_HasActiveDialog]">Conditional</animation>
+        <!-- Move notification to left when a dialog window is open -->
+        <!-- <animation effect="slide" start="0" end="notification_reposition" condition="$EXP[Exp_HasActiveDialog]">Conditional</animation> -->
         <animation type="Conditional" reversible="false" condition="$EXP[Exp_HasActiveDialog]">
             <effect type="fade" start="0" end="100" time="300" delay="400"/>
             <effect type="slide" start="0,-48" end="0" center="auto" tween="back" easing="out" time="400" delay="400"/>
